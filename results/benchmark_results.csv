@@ -1,0 +1,253 @@
+case,candidate,generation,status,n,median_ns,p95_ns,variance_ns2,stable,speedup_vs_fastest_o3,compile_seconds,flags
+elementwise-1,o0,conventional compiler,BENCHMARK_COMPLETED,63,161.2703335,185.913333,242.5212922009232,True,0.070903722661428,0.1786,-O0 -ffp-contract=off -fno-fast-math
+elementwise-1,o0,conventional compiler,BENCHMARK_COMPLETED,1024,2700.4092465000003,3901.965753,156186.07179290047,True,0.02426192366394713,0.1786,-O0 -ffp-contract=off -fno-fast-math
+elementwise-1,o0,conventional compiler,BENCHMARK_COMPLETED,16381,37615.111111,54998.055556,34825887.595266044,False,0.058211682069434896,0.1786,-O0 -ffp-contract=off -fno-fast-math
+elementwise-1,o3,conventional compiler,BENCHMARK_COMPLETED,63,11.434667,13.398,0.5632319935271253,False,1.0,0.1856,-O3 -ffp-contract=off -fno-fast-math
+elementwise-1,o3,conventional compiler,BENCHMARK_COMPLETED,1024,126.125,265.907534,1452.0962879414492,True,0.5194618275520317,0.1856,-O3 -ffp-contract=off -fno-fast-math
+elementwise-1,o3,conventional compiler,BENCHMARK_COMPLETED,16381,2189.638889,5902.666667,1067949.862418337,True,1.0,0.1856,-O3 -ffp-contract=off -fno-fast-math
+elementwise-1,native,conventional compiler,ACCEPTED,63,13.592,13.718667,0.0016179390349289901,True,0.8412792083578575,0.1943,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-1,native,conventional compiler,ACCEPTED,1024,65.517123,68.383562,773.4313990648502,True,1.0,0.1943,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-1,native,conventional compiler,ACCEPTED,16381,2254.4722225,3369.111111,365314.1242235024,True,0.9712423453911062,0.1943,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-1,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,15.4453335,15.555333,0.0012807752097943514,True,0.7403315053054698,0.2199,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-1,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,78.5188355,81.900685,11894.467549758438,True,0.8344128206027712,0.2199,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-1,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,2226.9444445,2474.611111,115224.82907394756,True,0.9832480978175564,0.2199,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-1,alternative-2,deterministic template,INCONCLUSIVE,63,9.331333,10.78,9.779030629827242,False,1.2254055235195227,1.2478,-O3 -march=native -mavx2 -ffp-contract=off -fno-fast-math
+elementwise-1,alternative-2,deterministic template,INCONCLUSIVE,1024,90.030822,92.910959,289.93069435122374,True,0.7277188138968674,1.2478,-O3 -march=native -mavx2 -ffp-contract=off -fno-fast-math
+elementwise-1,alternative-2,deterministic template,INCONCLUSIVE,16381,2312.944444,3973.0,228210.58200149477,True,0.946688924881068,1.2478,-O3 -march=native -mavx2 -ffp-contract=off -fno-fast-math
+elementwise-2,o0,conventional compiler,BENCHMARK_COMPLETED,63,174.325,232.914667,532.8180709767878,True,0.0691199368994694,0.15,-O0 -ffp-contract=off -fno-fast-math
+elementwise-2,o0,conventional compiler,BENCHMARK_COMPLETED,1024,2906.6335615,3504.958904,54570.84096868221,True,0.030177781837327076,0.15,-O0 -ffp-contract=off -fno-fast-math
+elementwise-2,o0,conventional compiler,BENCHMARK_COMPLETED,16381,45577.722222,49645.333333,9440936.191232454,True,0.04497080078983506,0.15,-O0 -ffp-contract=off -fno-fast-math
+elementwise-2,o3,conventional compiler,BENCHMARK_COMPLETED,63,12.049333,12.122667,0.0007307741197293028,True,1.0,0.1822,-O3 -ffp-contract=off -fno-fast-math
+elementwise-2,o3,conventional compiler,BENCHMARK_COMPLETED,1024,126.760274,247.65411,3067.977257378611,True,0.6919814128833455,0.1822,-O3 -ffp-contract=off -fno-fast-math
+elementwise-2,o3,conventional compiler,BENCHMARK_COMPLETED,16381,2553.888889,3746.444444,155449.1719783698,True,0.8025668913507695,0.1822,-O3 -ffp-contract=off -fno-fast-math
+elementwise-2,native,conventional compiler,ACCEPTED,63,15.041333,15.168,19.782828487079623,True,0.8010814600009188,0.1796,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-2,native,conventional compiler,ACCEPTED,1024,87.7157535,109.760274,1816.5362944086767,True,1.0,0.1796,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-2,native,conventional compiler,ACCEPTED,16381,2049.6666665000002,4287.944444,414584.86192769563,True,1.0,0.1796,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,16.063333,36.147333,26.711135903365413,False,0.7501141263771348,0.2206,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,78.142123,158.414384,517.1606934109888,True,1.1225156181129097,0.2206,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,2158.7222220000003,3840.5,257877.00285649888,True,0.949481431937564,0.2206,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-2,alternative-2,deterministic template,REJECTED,63,7.420667,7.480667,0.0006757031124985266,True,1.6237533634105938,0.9518,-O3 -march=native -mavx2 -ffp-contract=off -fno-fast-math
+elementwise-2,alternative-2,deterministic template,REJECTED,1024,68.8253425,88.277397,1337.5654104223972,True,1.274468826653496,0.9518,-O3 -march=native -mavx2 -ffp-contract=off -fno-fast-math
+elementwise-2,alternative-2,deterministic template,REJECTED,16381,2342.1666665000002,3763.111111,1237172.2431254461,True,0.8751156336636388,0.9518,-O3 -march=native -mavx2 -ffp-contract=off -fno-fast-math
+elementwise-3,o0,conventional compiler,BENCHMARK_COMPLETED,63,142.9363335,194.148667,284.40537933966203,True,0.07995168002542896,0.1333,-O0 -ffp-contract=off -fno-fast-math
+elementwise-3,o0,conventional compiler,BENCHMARK_COMPLETED,1024,2380.6523975,2583.034247,9688.957918714668,True,0.033018749012895324,0.1333,-O0 -ffp-contract=off -fno-fast-math
+elementwise-3,o0,conventional compiler,BENCHMARK_COMPLETED,16381,37705.277778,44029.833333,5364898.296023863,True,0.05441177553655523,0.1333,-O0 -ffp-contract=off -fno-fast-math
+elementwise-3,o3,conventional compiler,BENCHMARK_COMPLETED,63,11.428,11.501333,0.0009198959303860856,True,1.0,0.1859,-O3 -ffp-contract=off -fno-fast-math
+elementwise-3,o3,conventional compiler,BENCHMARK_COMPLETED,1024,125.917808,226.243151,1938.936325414842,True,0.624265663836842,0.1859,-O3 -ffp-contract=off -fno-fast-math
+elementwise-3,o3,conventional compiler,BENCHMARK_COMPLETED,16381,2051.611111,4068.722222,853439.5361742467,False,1.0,0.1859,-O3 -ffp-contract=off -fno-fast-math
+elementwise-3,native,conventional compiler,ACCEPTED,63,13.585333,13.658667,0.0007834656897633208,True,0.841201316154709,0.1895,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-3,native,conventional compiler,ACCEPTED,1024,78.606164,221.921233,1823.5991723327575,False,1.0,0.1895,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-3,native,conventional compiler,ACCEPTED,16381,2217.4722220000003,4264.611111,419920.0276139952,True,0.925202620644147,0.1895,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,15.4453335,15.515333,0.009990193192717423,True,0.7398998538943818,0.219,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,75.311644,75.794521,8.38021376267425,True,1.0437451611068271,0.219,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,2156.5,2606.5,638813.7794328082,True,0.9513615168096453,0.219,-O3 -march=native -ffp-contract=off -fno-fast-math
+elementwise-3,alternative-2,deterministic template,INCONCLUSIVE,63,7.5306665,24.512,48.07810689368054,True,1.5175283621974232,1.2052,-O3 -march=native -mavx2 -ffp-contract=off -fno-fast-math
+elementwise-3,alternative-2,deterministic template,INCONCLUSIVE,1024,69.3767125,146.438356,1342.009208681369,True,1.1330338548399799,1.2052,-O3 -march=native -mavx2 -ffp-contract=off -fno-fast-math
+elementwise-3,alternative-2,deterministic template,INCONCLUSIVE,16381,2382.75,3440.833333,118147.8719000509,True,0.8610265915433848,1.2052,-O3 -march=native -mavx2 -ffp-contract=off -fno-fast-math
+reduction-1,o0,conventional compiler,BENCHMARK_COMPLETED,63,243.01666649999999,612.929333,30393.594230237148,True,0.09164529050932398,0.1893,-O0 -ffp-contract=off -fno-fast-math
+reduction-1,o0,conventional compiler,BENCHMARK_COMPLETED,1024,3905.688356,4639.743151,71764.17726745059,True,0.22871978972097995,0.1893,-O0 -ffp-contract=off -fno-fast-math
+reduction-1,o0,conventional compiler,BENCHMARK_COMPLETED,16381,62281.888889,67195.777778,8148705.492470159,True,0.24293891393477515,0.1893,-O0 -ffp-contract=off -fno-fast-math
+reduction-1,o3,conventional compiler,ACCEPTED,63,22.362,35.940667,16.13834957682847,True,0.995945487881227,0.1863,-O3 -ffp-contract=off -fno-fast-math
+reduction-1,o3,conventional compiler,ACCEPTED,1024,893.3082195,1071.482877,238354.57764763653,True,1.0,0.1863,-O3 -ffp-contract=off -fno-fast-math
+reduction-1,o3,conventional compiler,ACCEPTED,16381,15130.6944445,18802.277778,55803268.57648391,True,1.0,0.1863,-O3 -ffp-contract=off -fno-fast-math
+reduction-1,native,conventional compiler,BENCHMARK_COMPLETED,63,22.271333,44.262667,47.354642204699616,True,1.0,0.1796,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-1,native,conventional compiler,BENCHMARK_COMPLETED,1024,893.910959,1215.520548,43023.41725174405,True,0.9993257275862527,0.1796,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-1,native,conventional compiler,BENCHMARK_COMPLETED,16381,15678.666667,20616.222222,2207761.3395760544,True,0.9650498199790576,0.1796,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-1,alternative-1,agent-assisted offline synthesis,REJECTED,63,22.545333499999998,22.562,6.833680075833069,True,0.9878466867655784,0.247,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-1,alternative-1,agent-assisted offline synthesis,REJECTED,1024,893.633562,1053.849315,2342.381831729364,True,0.9996359329888284,0.247,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-1,alternative-1,agent-assisted offline synthesis,REJECTED,16381,15104.833333,17930.666667,791785.1697213813,True,1.0017121083649099,0.247,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-2,o0,conventional compiler,BENCHMARK_COMPLETED,63,239.62966699999998,291.71,539.896226514663,True,0.14890894122888382,0.1797,-O0 -ffp-contract=off -fno-fast-math
+reduction-2,o0,conventional compiler,BENCHMARK_COMPLETED,1024,4118.47774,4449.35274,52157.065743094885,True,0.22310078492739405,0.1797,-O0 -ffp-contract=off -fno-fast-math
+reduction-2,o0,conventional compiler,BENCHMARK_COMPLETED,16381,64813.833333,72589.166667,16533199.643382093,True,0.23353039346144486,0.1797,-O0 -ffp-contract=off -fno-fast-math
+reduction-2,o3,conventional compiler,BENCHMARK_COMPLETED,63,35.683,50.046667,28.18823006289686,True,1.0,0.1859,-O3 -ffp-contract=off -fno-fast-math
+reduction-2,o3,conventional compiler,BENCHMARK_COMPLETED,1024,985.465753,2305.119863,160738.52934596065,False,0.9323871618093663,0.1859,-O3 -ffp-contract=off -fno-fast-math
+reduction-2,o3,conventional compiler,BENCHMARK_COMPLETED,16381,15136.0,20328.388889,2836361.7335067173,True,1.0,0.1859,-O3 -ffp-contract=off -fno-fast-math
+reduction-2,native,conventional compiler,ACCEPTED,63,35.699333,60.226,272.22663804558323,True,0.9995424844492192,0.1787,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-2,native,conventional compiler,ACCEPTED,1024,918.8356165,6541.914384,2828996.482624741,True,1.0,0.1787,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-2,native,conventional compiler,ACCEPTED,16381,15137.916666500001,17148.666667,591868.1217813237,True,0.9998733863752703,0.1787,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,22.508667,42.185333,37.86352263102175,True,1.5853004533764705,0.2217,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,893.4452055,1054.702055,4418.932616413771,True,1.02841854301047,0.2217,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,15105.666667,18787.833333,1645795.9418435362,True,1.0020080764171944,0.2217,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-3,o0,conventional compiler,BENCHMARK_COMPLETED,63,231.35000000000002,320.862667,767.4169460715076,True,0.10478351847849578,0.1797,-O0 -ffp-contract=off -fno-fast-math
+reduction-3,o0,conventional compiler,BENCHMARK_COMPLETED,1024,3866.828767,4554.561644,58611.77234487985,True,0.2307641212652642,0.1797,-O0 -ffp-contract=off -fno-fast-math
+reduction-3,o0,conventional compiler,BENCHMARK_COMPLETED,16381,62430.5277775,69606.055556,10766335.269828739,True,0.24195427895203495,0.1797,-O0 -ffp-contract=off -fno-fast-math
+reduction-3,o3,conventional compiler,BENCHMARK_COMPLETED,63,33.3616665,82.554,376.0079294169415,True,0.7266323761134654,0.1356,-O3 -ffp-contract=off -fno-fast-math
+reduction-3,o3,conventional compiler,BENCHMARK_COMPLETED,1024,893.202055,1217.332192,10766.968079846176,True,0.9990184611700206,0.1356,-O3 -ffp-contract=off -fno-fast-math
+reduction-3,o3,conventional compiler,BENCHMARK_COMPLETED,16381,15127.861111499999,18788.833333,118030310.84829366,True,0.9985108417948871,0.1356,-O3 -ffp-contract=off -fno-fast-math
+reduction-3,native,conventional compiler,ACCEPTED,63,24.241667,50.307333,261.41949756092714,True,1.0,0.1827,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-3,native,conventional compiler,ACCEPTED,1024,892.3253425,1187.893836,12456.664587237245,True,1.0,0.1827,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-3,native,conventional compiler,ACCEPTED,16381,15105.333333,18477.666667,1666071.1248185108,True,1.0,0.1827,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,22.549,36.421333,23.881287463172338,True,1.0750661670140582,0.1719,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,919.5907535,1306.339041,13615.030426283773,True,0.9703504946127104,0.1719,-O3 -march=native -ffp-contract=off -fno-fast-math
+reduction-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,16060.5,50884.833333,318428381.203396,False,0.9405269657233586,0.1719,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-1,o0,conventional compiler,BENCHMARK_COMPLETED,63,234.193333,259.103333,175.27764269747027,True,0.15539013444076138,0.1506,-O0 -ffp-contract=off -fno-fast-math
+dot_product-1,o0,conventional compiler,BENCHMARK_COMPLETED,1024,3881.337329,4271.643836,20159.30966894677,True,0.2365455346125624,0.1506,-O0 -ffp-contract=off -fno-fast-math
+dot_product-1,o0,conventional compiler,BENCHMARK_COMPLETED,16381,62242.4444445,66373.888889,3059260.810988296,True,0.24315445694770346,0.1506,-O0 -ffp-contract=off -fno-fast-math
+dot_product-1,o3,conventional compiler,BENCHMARK_COMPLETED,63,36.3913335,54.334667,55.67179978050237,True,1.0,0.1459,-O3 -ffp-contract=off -fno-fast-math
+dot_product-1,o3,conventional compiler,BENCHMARK_COMPLETED,1024,918.1130135,1077.726027,3907.1507813923554,True,1.0,0.1459,-O3 -ffp-contract=off -fno-fast-math
+dot_product-1,o3,conventional compiler,BENCHMARK_COMPLETED,16381,15819.972222,22799.666667,88353954.00403808,True,0.9566722093830994,0.1459,-O3 -ffp-contract=off -fno-fast-math
+dot_product-1,native,conventional compiler,ACCEPTED,63,37.082,56.210667,39.25748460206582,True,0.9813746157165202,0.1819,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-1,native,conventional compiler,ACCEPTED,1024,918.780822,1122.054795,3950.467462254167,True,0.99927315798936,0.1819,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-1,native,conventional compiler,ACCEPTED,16381,15134.527778,17965.111111,24888068.587350614,True,1.0,0.1819,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-1,alternative-1,agent-assisted offline synthesis,REJECTED,63,36.428,57.787333,97.86002864128281,True,0.9989934528384761,0.2457,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-1,alternative-1,agent-assisted offline synthesis,REJECTED,1024,918.19863,1066.541096,12492.809857956352,True,0.9999067560142189,0.2457,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-1,alternative-1,agent-assisted offline synthesis,REJECTED,16381,15139.0,41921.333333,50825487.73672768,True,0.9997045893387938,0.2457,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-2,o0,conventional compiler,BENCHMARK_COMPLETED,63,236.831333,271.539333,400.8310135501968,True,0.1539126307244152,0.15,-O0 -ffp-contract=off -fno-fast-math
+dot_product-2,o0,conventional compiler,BENCHMARK_COMPLETED,1024,3969.1455475000002,4808.996575,122751.9172413932,True,0.2314341662473389,0.15,-O0 -ffp-contract=off -fno-fast-math
+dot_product-2,o0,conventional compiler,BENCHMARK_COMPLETED,16381,64911.527778,89624.833333,96335207.31326233,True,0.23320374098682795,0.15,-O0 -ffp-contract=off -fno-fast-math
+dot_product-2,o3,conventional compiler,BENCHMARK_COMPLETED,63,36.468,36.916,64.17496557250632,True,0.9995429828891083,0.1795,-O3 -ffp-contract=off -fno-fast-math
+dot_product-2,o3,conventional compiler,BENCHMARK_COMPLETED,1024,945.0993149999999,1032.092466,1898.0095903309857,True,0.9719569953344005,0.1795,-O3 -ffp-contract=off -fno-fast-math
+dot_product-2,o3,conventional compiler,BENCHMARK_COMPLETED,16381,15137.611111,16383.277778,205473.4816005463,True,1.0,0.1795,-O3 -ffp-contract=off -fno-fast-math
+dot_product-2,native,conventional compiler,ACCEPTED,63,36.451333500000004,36.995333,47.909248608117096,True,1.0,0.1784,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-2,native,conventional compiler,ACCEPTED,1024,918.5958905,1202.205479,10216.407167204465,True,1.0,0.1784,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-2,native,conventional compiler,ACCEPTED,16381,15144.5555555,27258.0,17347090.22833442,True,0.9995414560384721,0.1784,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-2,alternative-1,agent-assisted offline synthesis,REJECTED,63,36.434667,61.347333,50.0492258716687,True,1.0004574352223394,0.2151,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-2,alternative-1,agent-assisted offline synthesis,REJECTED,1024,918.114726,1031.64726,2060.8410931544004,True,1.0005240788393583,0.2151,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-2,alternative-1,agent-assisted offline synthesis,REJECTED,16381,15137.666667,17012.777778,457634.2431442539,True,0.999996329949574,0.2151,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-3,o0,conventional compiler,BENCHMARK_COMPLETED,63,241.4026665,326.855333,901.056394622209,True,0.15140125430221787,0.1801,-O0 -ffp-contract=off -fno-fast-math
+dot_product-3,o0,conventional compiler,BENCHMARK_COMPLETED,1024,4000.020548,5033.893836,284154.73249736545,True,0.24261305169675346,0.1801,-O0 -ffp-contract=off -fno-fast-math
+dot_product-3,o0,conventional compiler,BENCHMARK_COMPLETED,16381,63509.9444445,70902.666667,11993350.151790436,True,0.23833800306230402,0.1801,-O0 -ffp-contract=off -fno-fast-math
+dot_product-3,o3,conventional compiler,ACCEPTED,63,36.548666499999996,54.408,184.4211190553019,True,1.0,0.1859,-O3 -ffp-contract=off -fno-fast-math
+dot_product-3,o3,conventional compiler,ACCEPTED,1024,975.068493,1472.541096,22587.925356100375,False,0.9952707927359931,0.1859,-O3 -ffp-contract=off -fno-fast-math
+dot_product-3,o3,conventional compiler,ACCEPTED,16381,15136.833333499999,16406.111111,720784.17107201,True,1.0,0.1859,-O3 -ffp-contract=off -fno-fast-math
+dot_product-3,native,conventional compiler,BENCHMARK_COMPLETED,63,36.936,57.847333,47.71167209841164,True,0.9895133880225253,0.1783,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-3,native,conventional compiler,BENCHMARK_COMPLETED,1024,970.4571920000001,1186.561644,18707.37310445635,True,1.0,0.1783,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-3,native,conventional compiler,BENCHMARK_COMPLETED,16381,15734.055556,20175.388889,2950286.472463334,True,0.9620427028254481,0.1783,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,36.434667,73.19,239.24566431418282,True,1.0031288744864884,0.1756,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,990.6643835,1778.452055,75215.71893431444,True,0.9796023841812015,0.1756,-O3 -march=native -ffp-contract=off -fno-fast-math
+dot_product-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,17025.5833335,22388.944444,5907149.402933167,True,0.8890640066185783,0.1756,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,o0,conventional compiler,BENCHMARK_COMPLETED,15,12491.7329545,14210.681818,292479.5955093829,True,0.09582792254366712,0.1864,-O0 -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,o0,conventional compiler,BENCHMARK_COMPLETED,48,423932.25,495618.0,708308533.4411982,True,0.14304290367151826,0.1864,-O0 -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,o0,conventional compiler,BENCHMARK_COMPLETED,95,3337242.0,3945374.5,40408021313.63795,True,0.16716543181465413,0.1864,-O0 -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,o3,conventional compiler,BENCHMARK_COMPLETED,15,1197.056818,1876.795455,42419.10296030085,True,1.0,0.1871,-O3 -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,o3,conventional compiler,BENCHMARK_COMPLETED,48,60640.5,101529.0,203910708.6789941,True,1.0,0.1871,-O3 -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,o3,conventional compiler,BENCHMARK_COMPLETED,95,564248.5,687821.0,3489499378.245562,True,0.988698241997985,0.1871,-O3 -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,native,conventional compiler,BENCHMARK_COMPLETED,15,1373.920455,2235.068182,132719.4430838484,True,0.8712708320511904,0.1797,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,native,conventional compiler,BENCHMARK_COMPLETED,48,61139.0,111016.5,325452279.12463015,True,0.9918464482572499,0.1797,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,native,conventional compiler,BENCHMARK_COMPLETED,95,557871.5,893639.5,164050554933.1927,True,1.0,0.1797,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,alternative-1,agent-assisted offline synthesis,ACCEPTED,15,590.4204545,592.693182,2930.9975428638727,True,2.0274650189985923,0.3479,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,alternative-1,agent-assisted offline synthesis,ACCEPTED,48,15506.25,25457.0,24236758.417159762,True,3.9107134220072552,0.3479,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,alternative-1,agent-assisted offline synthesis,ACCEPTED,95,143009.0,175772.5,276600641.74556214,True,3.9009537861253487,0.3479,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,alternative-2,deterministic template,REJECTED,15,1554.1477275,1857.784091,10326.82755840853,True,0.7702336121712086,0.2199,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,alternative-2,deterministic template,REJECTED,48,20605.75,35160.5,18844883427.443787,True,2.942892153889084,0.2199,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-1,alternative-2,deterministic template,REJECTED,95,139054.0,169756.5,129579787.77366863,True,4.011905446804838,0.2199,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,o0,conventional compiler,BENCHMARK_COMPLETED,15,12614.6420455,13681.977273,179664.92165922147,True,0.09658193919459004,0.1392,-O0 -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,o0,conventional compiler,BENCHMARK_COMPLETED,48,415394.0,440335.0,87147640.73076923,True,0.14630266686567453,0.1392,-O0 -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,o0,conventional compiler,BENCHMARK_COMPLETED,95,3307444.75,3630810.0,29272524359.909763,True,0.15801669854046693,0.1392,-O0 -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,o3,conventional compiler,ACCEPTED,15,1218.346591,1563.477273,20500.608306004026,True,1.0,0.1854,-O3 -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,o3,conventional compiler,ACCEPTED,48,60773.25,73216.5,21971675.402366865,True,1.0,0.1854,-O3 -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,o3,conventional compiler,ACCEPTED,95,536900.25,623041.0,7933599313.245563,True,0.9734238343155921,0.1854,-O3 -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,native,conventional compiler,BENCHMARK_COMPLETED,15,1382.8579545,1616.079545,10347.380449409162,True,0.8810352408469296,0.1871,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,native,conventional compiler,BENCHMARK_COMPLETED,48,61705.0,158240.0,4503386734.899737,False,0.9848999270723604,0.1871,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,native,conventional compiler,BENCHMARK_COMPLETED,95,522631.5,690291.5,2562903515.2015533,True,1.0,0.1871,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,15,587.7954545,591.329545,3392.714802074155,True,2.0727390483758836,0.2555,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,48,15496.5,17577.5,10679184.448594674,True,3.921740392991966,0.2555,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,95,143617.75,190154.5,253019426.90828404,True,3.639045312992301,0.2555,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,alternative-2,deterministic template,INCONCLUSIVE,15,1557.5625,2197.284091,63045.614570402555,True,0.782213613257895,0.2234,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,alternative-2,deterministic template,INCONCLUSIVE,48,19343.5,37816.0,32666294.380177516,True,3.1417918163724248,0.2234,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-2,alternative-2,deterministic template,INCONCLUSIVE,95,139257.0,203093.5,783187054.5177515,True,3.752999849199681,0.2234,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,o0,conventional compiler,BENCHMARK_COMPLETED,15,12772.664773,14878.75,867973.0652911708,True,0.11655217172433027,0.1788,-O0 -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,o0,conventional compiler,BENCHMARK_COMPLETED,48,427652.0,652741.0,7014277617.748521,True,0.1522704208094432,0.1788,-O0 -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,o0,conventional compiler,BENCHMARK_COMPLETED,95,3351329.5,4262111.5,128599372593.44563,True,0.16309743640546237,0.1788,-O0 -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,o3,conventional compiler,BENCHMARK_COMPLETED,15,1488.681818,2280.045455,81994.27088292938,True,1.0,0.1826,-O3 -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,o3,conventional compiler,BENCHMARK_COMPLETED,48,65118.75,78801.5,25415100.522559173,True,1.0,0.1826,-O3 -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,o3,conventional compiler,BENCHMARK_COMPLETED,95,559760.5,679280.5,2761406264.31213,True,0.9764769932855212,0.1826,-O3 -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,native,conventional compiler,BENCHMARK_COMPLETED,15,1804.556818,2169.261364,42349.17005038631,True,0.8249570216635872,0.1823,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,native,conventional compiler,BENCHMARK_COMPLETED,48,66979.5,83265.0,58912326.61982249,True,0.972219111817795,0.1823,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,native,conventional compiler,BENCHMARK_COMPLETED,95,546593.25,608419.0,515567642.8701923,True,1.0,0.1823,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,alternative-1,agent-assisted offline synthesis,ACCEPTED,15,587.2329545,2992.056818,3276253.6510222787,True,2.535078807468391,0.3006,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,alternative-1,agent-assisted offline synthesis,ACCEPTED,48,15524.0,15624.0,31635045.698224854,True,4.194714635403247,0.3006,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,alternative-1,agent-assisted offline synthesis,ACCEPTED,95,144186.25,157889.0,27545348.803254437,True,3.790883319317896,0.3006,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,alternative-2,deterministic template,REJECTED,15,1551.2386365,2532.227273,547843.0031383102,True,0.959672988392589,0.3008,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,alternative-2,deterministic template,REJECTED,48,19346.0,19491.0,18697471.402366865,True,3.3660058926909957,0.3008,-O3 -march=native -ffp-contract=off -fno-fast-math
+matrix_multiplication-3,alternative-2,deterministic template,REJECTED,95,139299.5,153967.0,30070519.887943786,True,3.923870868165356,0.3008,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-1,o0,conventional compiler,BENCHMARK_COMPLETED,63,158.926,204.908667,222.47548503452475,True,0.07678206838402779,0.1941,-O0 -ffp-contract=off -fno-fast-math
+stencil-1,o0,conventional compiler,BENCHMARK_COMPLETED,1024,2721.1832195,3010.678082,12779.640609394351,True,0.05806297748265237,0.1941,-O0 -ffp-contract=off -fno-fast-math
+stencil-1,o0,conventional compiler,BENCHMARK_COMPLETED,16381,38958.166667,42837.055556,4829336.280898092,False,0.08092155830757847,0.1941,-O0 -ffp-contract=off -fno-fast-math
+stencil-1,o3,conventional compiler,ACCEPTED,63,12.202667,27.958667,29.541006898499738,True,1.0,0.1857,-O3 -ffp-contract=off -fno-fast-math
+stencil-1,o3,conventional compiler,ACCEPTED,1024,181.4863015,269.510274,763.3560686559473,True,0.8705891226727104,0.1857,-O3 -ffp-contract=off -fno-fast-math
+stencil-1,o3,conventional compiler,ACCEPTED,16381,3436.111111,5199.722222,444680.19342516985,True,0.9174777688089726,0.1857,-O3 -ffp-contract=off -fno-fast-math
+stencil-1,native,conventional compiler,BENCHMARK_COMPLETED,63,18.003667,20.438667,24.61527005021112,True,0.6777878639945962,0.1818,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-1,native,conventional compiler,BENCHMARK_COMPLETED,1024,158.0,237.702055,916.770588750602,False,1.0,0.1818,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-1,native,conventional compiler,BENCHMARK_COMPLETED,16381,3152.5555555,5216.944444,744510.2406327252,True,1.0,0.1818,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-1,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,15.919667,26.328667,126.94602996722428,True,0.7665152166813539,0.2138,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-1,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,235.30137,318.94863,1035.6146556596884,True,0.6714793033291732,0.2138,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-1,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,3749.75,5495.777778,808856.6906751854,True,0.8407375306353757,0.2138,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-2,o0,conventional compiler,BENCHMARK_COMPLETED,63,140.982667,249.297333,1399.8150225772217,True,0.10815987046123904,0.1797,-O0 -ffp-contract=off -fno-fast-math
+stencil-2,o0,conventional compiler,BENCHMARK_COMPLETED,1024,2494.150685,2743.400685,23276.73639479016,True,0.04888355231833156,0.1797,-O0 -ffp-contract=off -fno-fast-math
+stencil-2,o0,conventional compiler,BENCHMARK_COMPLETED,16381,39233.666666499994,41401.0,1452324.3079182403,True,0.04675193923605897,0.1797,-O0 -ffp-contract=off -fno-fast-math
+stencil-2,o3,conventional compiler,BENCHMARK_COMPLETED,63,15.248667,38.912667,43.51020991184608,False,1.0,0.1784,-O3 -ffp-contract=off -fno-fast-math
+stencil-2,o3,conventional compiler,BENCHMARK_COMPLETED,1024,183.26883600000002,351.784247,3962.695546213664,True,0.6652682919860963,0.1784,-O3 -ffp-contract=off -fno-fast-math
+stencil-2,o3,conventional compiler,BENCHMARK_COMPLETED,16381,2811.888889,5098.944444,1776510.716942475,True,0.6523195163135765,0.1784,-O3 -ffp-contract=off -fno-fast-math
+stencil-2,native,conventional compiler,ACCEPTED,63,22.9326665,23.243333,10.640616182292,True,0.6649321394875733,0.1838,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-2,native,conventional compiler,ACCEPTED,1024,121.9229455,307.25,4859.365777155873,True,1.0,0.1838,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-2,native,conventional compiler,ACCEPTED,16381,1834.25,1884.666667,417050.5294401223,True,1.0,0.1838,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,15.936,46.219333,155.91032115503623,True,0.9568691641566265,0.2112,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,235.354452,299.188356,323.0239277819835,True,0.5180396821216706,0.2112,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,3914.7777775,5563.666667,481010668.93572134,True,0.46854511398891274,0.2112,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-3,o0,conventional compiler,BENCHMARK_COMPLETED,63,172.11733299999997,214.846667,274.75965157266734,True,0.08300345613651823,0.1784,-O0 -ffp-contract=off -fno-fast-math
+stencil-3,o0,conventional compiler,BENCHMARK_COMPLETED,1024,2932.7739725,3528.630137,239443.69627659654,True,0.06054801074514105,0.1784,-O0 -ffp-contract=off -fno-fast-math
+stencil-3,o0,conventional compiler,BENCHMARK_COMPLETED,16381,47121.4166665,63269.555556,46701170.37164065,True,0.07382995819336864,0.1784,-O0 -ffp-contract=off -fno-fast-math
+stencil-3,o3,conventional compiler,ACCEPTED,63,14.2863335,28.940667,86.68231974181995,True,1.0,0.1858,-O3 -ffp-contract=off -fno-fast-math
+stencil-3,o3,conventional compiler,ACCEPTED,1024,216.32705449999997,282.034247,1362.4990006891833,True,0.8208572451117067,0.1858,-O3 -ffp-contract=off -fno-fast-math
+stencil-3,o3,conventional compiler,ACCEPTED,16381,3677.3888885,5770.777778,46534820.587924935,True,0.9460441438161482,0.1858,-O3 -ffp-contract=off -fno-fast-math
+stencil-3,native,conventional compiler,BENCHMARK_COMPLETED,63,19.2493335,19.784,23.732882216380073,True,0.7421728913367313,0.1789,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-3,native,conventional compiler,BENCHMARK_COMPLETED,1024,177.57363,273.010274,5570.263708319885,True,1.0,0.1789,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-3,native,conventional compiler,BENCHMARK_COMPLETED,16381,3478.9722224999996,5819.722222,616338.7129963457,True,1.0,0.1789,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-3,alternative-1,agent-assisted offline synthesis,REJECTED,63,15.916333,28.366,31.621691082693065,True,0.8975895075831851,0.2524,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-3,alternative-1,agent-assisted offline synthesis,REJECTED,1024,235.2842465,287.520548,336.8237185870436,True,0.7547195897792504,0.2524,-O3 -march=native -ffp-contract=off -fno-fast-math
+stencil-3,alternative-1,agent-assisted offline synthesis,REJECTED,16381,3810.6944445,5736.222222,451566.88013785117,True,0.9129496665683136,0.2524,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-1,o0,conventional compiler,BENCHMARK_COMPLETED,63,232.844,264.706667,249.20926022127358,True,0.14544644912473587,0.1826,-O0 -ffp-contract=off -fno-fast-math
+prefix_sum-1,o0,conventional compiler,BENCHMARK_COMPLETED,1024,4442.284246499999,11207.455479,5377017.911111649,True,0.20738667245929918,0.1826,-O0 -ffp-contract=off -fno-fast-math
+prefix_sum-1,o0,conventional compiler,BENCHMARK_COMPLETED,16381,86517.888889,161784.777778,371154733.7710729,False,0.17499784886596995,0.1826,-O0 -ffp-contract=off -fno-fast-math
+prefix_sum-1,o3,conventional compiler,BENCHMARK_COMPLETED,63,33.876,916.768,1698134.863542058,True,0.9997146357303105,0.1859,-O3 -ffp-contract=off -fno-fast-math
+prefix_sum-1,o3,conventional compiler,BENCHMARK_COMPLETED,1024,921.270548,1076.938356,2219.2388297962902,True,1.0,0.1859,-O3 -ffp-contract=off -fno-fast-math
+prefix_sum-1,o3,conventional compiler,BENCHMARK_COMPLETED,16381,16111.138889,20241.055556,3587799.7536937743,True,0.9397501038450641,0.1859,-O3 -ffp-contract=off -fno-fast-math
+prefix_sum-1,native,conventional compiler,ACCEPTED,63,33.866333,34.384,153861.36851180953,True,1.0,0.1857,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-1,native,conventional compiler,ACCEPTED,1024,923.193493,1156.09589,8366.328464376413,True,0.9979170726239076,0.1857,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-1,native,conventional compiler,ACCEPTED,16381,15140.444444,18500.611111,1438299.7746779455,True,1.0,0.1857,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-1,alternative-1,agent-assisted offline synthesis,REJECTED,63,34.310667,52.264,13076.801994195452,True,0.987049683411867,0.2204,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-1,alternative-1,agent-assisted offline synthesis,REJECTED,1024,921.0839040000001,995.691781,823.3604889133135,True,1.0002026351770879,0.2204,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-1,alternative-1,agent-assisted offline synthesis,REJECTED,16381,15142.083333,16882.0,355915.40182239533,True,0.9998917659503017,0.2204,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-2,o0,conventional compiler,BENCHMARK_COMPLETED,63,238.77499999999998,306.344667,660.0504361949061,True,0.14184762433253062,0.1899,-O0 -ffp-contract=off -fno-fast-math
+prefix_sum-2,o0,conventional compiler,BENCHMARK_COMPLETED,1024,4134.246575,4419.674658,71268.34887451986,True,0.23121272368714488,0.1899,-O0 -ffp-contract=off -fno-fast-math
+prefix_sum-2,o0,conventional compiler,BENCHMARK_COMPLETED,16381,76501.944444,103366.5,92187613.13382475,False,0.21394772101487008,0.1899,-O0 -ffp-contract=off -fno-fast-math
+prefix_sum-2,o3,conventional compiler,BENCHMARK_COMPLETED,63,33.876667,51.67,65.05662471956616,True,0.9997933533425822,0.179,-O3 -ffp-contract=off -fno-fast-math
+prefix_sum-2,o3,conventional compiler,BENCHMARK_COMPLETED,1024,992.9623285,1387.174658,23964.44517730273,True,0.962665333380772,0.179,-O3 -ffp-contract=off -fno-fast-math
+prefix_sum-2,o3,conventional compiler,BENCHMARK_COMPLETED,16381,16688.333333,36037.166667,67546022.85749012,False,0.9807699990408625,0.179,-O3 -ffp-contract=off -fno-fast-math
+prefix_sum-2,native,conventional compiler,ACCEPTED,63,33.869666499999994,57.547333,191.0799216210579,True,1.0,0.1794,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-2,native,conventional compiler,ACCEPTED,1024,955.8904110000001,1500.226027,57738.24699080073,True,1.0,0.1794,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-2,native,conventional compiler,ACCEPTED,16381,16367.416667000001,34897.277778,51621712.717781805,True,1.0,0.1794,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,34.307,34.364,0.010573187098687703,True,0.9872523537470485,0.2509,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,921.1849315,1013.017123,1670.2749148192086,True,1.037674823277328,0.2509,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-2,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,15167.416666500001,17407.444444,699866.0125855166,True,1.0791169667772376,0.2509,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-3,o0,conventional compiler,BENCHMARK_COMPLETED,63,239.018667,263.891333,145.20603648943532,True,0.15637272380905715,0.1783,-O0 -ffp-contract=off -fno-fast-math
+prefix_sum-3,o0,conventional compiler,BENCHMARK_COMPLETED,1024,3886.0941780000003,4040.575342,6869.669003252637,True,0.2392804691312347,0.1783,-O0 -ffp-contract=off -fno-fast-math
+prefix_sum-3,o0,conventional compiler,BENCHMARK_COMPLETED,16381,63180.5,207271.277778,4071120246.168502,False,0.2401224358069341,0.1783,-O0 -ffp-contract=off -fno-fast-math
+prefix_sum-3,o3,conventional compiler,ACCEPTED,63,37.382667,60.68,52.493162733474136,True,0.9998216553142129,0.1847,-O3 -ffp-contract=off -fno-fast-math
+prefix_sum-3,o3,conventional compiler,ACCEPTED,1024,929.866438,1143.5,44089.41500430105,True,1.0,0.1847,-O3 -ffp-contract=off -fno-fast-math
+prefix_sum-3,o3,conventional compiler,ACCEPTED,16381,15171.0555555,19736.222222,2127698.475162112,True,1.0,0.1847,-O3 -ffp-contract=off -fno-fast-math
+prefix_sum-3,native,conventional compiler,BENCHMARK_COMPLETED,63,37.376,62.089333,254.74655243628408,True,1.0,0.186,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-3,native,conventional compiler,BENCHMARK_COMPLETED,1024,969.753425,1234.835616,11257.528303188434,False,0.9588689392873245,0.186,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-3,native,conventional compiler,BENCHMARK_COMPLETED,16381,15752.722222,23143.111111,5673998.56871924,True,0.9630751651490652,0.186,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,63,34.310666499999996,47.181333,95.29727538023478,True,1.0893405407907188,0.2478,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,1024,972.0684934999999,1255.592466,10904.181319354295,True,0.9565853067122374,0.2478,-O3 -march=native -ffp-contract=off -fno-fast-math
+prefix_sum-3,alternative-1,agent-assisted offline synthesis,INCONCLUSIVE,16381,15258.138888500001,19867.555556,2511212.3939979514,True,0.9942926635000264,0.2478,-O3 -march=native -ffp-contract=off -fno-fast-math
+unknown-1,o0,conventional compiler,BENCHMARK_COMPLETED,63,179.608,223.643333,213.5674139625024,True,0.6591799919825397,0.1786,-O0 -ffp-contract=off -fno-fast-math
+unknown-1,o0,conventional compiler,BENCHMARK_COMPLETED,1024,2700.8202055,4014.232877,1198826.7256182705,True,0.7234458837804336,0.1786,-O0 -ffp-contract=off -fno-fast-math
+unknown-1,o0,conventional compiler,BENCHMARK_COMPLETED,16381,43569.7777775,48069.555556,5006685.294668652,True,0.7205274808335578,0.1786,-O0 -ffp-contract=off -fno-fast-math
+unknown-1,o3,conventional compiler,ACCEPTED,63,120.164,172.862,393.10511691066154,True,0.9852701308212111,0.1859,-O3 -ffp-contract=off -fno-fast-math
+unknown-1,o3,conventional compiler,ACCEPTED,1024,1953.8972605,2459.445205,55909.73763522772,True,1.0,0.1859,-O3 -ffp-contract=off -fno-fast-math
+unknown-1,o3,conventional compiler,ACCEPTED,16381,31393.2222225,41804.555556,13156172.106872542,True,1.0,0.1859,-O3 -ffp-contract=off -fno-fast-math
+unknown-1,native,conventional compiler,BENCHMARK_COMPLETED,63,118.394,153.286,343.8542517034254,True,1.0,0.1831,-O3 -march=native -ffp-contract=off -fno-fast-math
+unknown-1,native,conventional compiler,BENCHMARK_COMPLETED,1024,1972.837329,2481.30137,33234.827965566394,True,0.9903995792143692,0.1831,-O3 -march=native -ffp-contract=off -fno-fast-math
+unknown-1,native,conventional compiler,BENCHMARK_COMPLETED,16381,38148.888889,70711.777778,139890601.5609078,False,0.8229131473224124,0.1831,-O3 -march=native -ffp-contract=off -fno-fast-math
+unknown-2,o0,conventional compiler,BENCHMARK_COMPLETED,63,167.9563335,241.209333,26694.229670746983,True,0.20967156323402358,0.1864,-O0 -ffp-contract=off -fno-fast-math
+unknown-2,o0,conventional compiler,BENCHMARK_COMPLETED,1024,2906.7003425000003,5525.910959,1045503.9858805111,True,0.17731351679572038,0.1864,-O0 -ffp-contract=off -fno-fast-math
+unknown-2,o0,conventional compiler,BENCHMARK_COMPLETED,16381,55855.472222,65628.944444,26473478.706604306,True,0.22880330535396187,0.1864,-O0 -ffp-contract=off -fno-fast-math
+unknown-2,o3,conventional compiler,BENCHMARK_COMPLETED,63,35.215667,36.054,4.999096947257804,True,1.0,0.1895,-O3 -ffp-contract=off -fno-fast-math
+unknown-2,o3,conventional compiler,BENCHMARK_COMPLETED,1024,676.2585615,918.424658,739757.6732465243,True,0.7621304769240987,0.1895,-O3 -ffp-contract=off -fno-fast-math
+unknown-2,o3,conventional compiler,BENCHMARK_COMPLETED,16381,12779.916666500001,15388.666667,739312.6334326367,True,1.0,0.1895,-O3 -ffp-contract=off -fno-fast-math
+unknown-2,native,conventional compiler,ACCEPTED,63,35.833333,148.930667,19620.75773063429,True,0.9827628091419797,0.1858,-O3 -march=native -ffp-contract=off -fno-fast-math
+unknown-2,native,conventional compiler,ACCEPTED,1024,515.39726,633.373288,301979.8834628658,True,1.0,0.1858,-O3 -march=native -ffp-contract=off -fno-fast-math
+unknown-2,native,conventional compiler,ACCEPTED,16381,14667.888888500001,19005.388889,2223261.2283113487,True,0.871285347444906,0.1858,-O3 -march=native -ffp-contract=off -fno-fast-math

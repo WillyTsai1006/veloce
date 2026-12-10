@@ -1,0 +1,1443 @@
+{
+  "014cc83cf7f2f1176919a3d2935eb31d7e07acd43b87806d7bee099924c3a938": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "stencil",
+      "hypotheses": [
+        {
+          "operation": "stencil",
+          "confidence": 0.85,
+          "evidence": [
+            "%s71, %s74 sum three loaded neighbors before quarter-scale %s75; %s76 is an indexed store."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "fixed neighbor offsets"
+      ],
+      "constraints": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "void kernel(const float *a, const float *b, float *out, int n) {\n    if(n<3)return;\n    int i=1; float left=a[0],mid=a[1];\n    for(;i+2<n;i+=2){\n        const float r=a[i+1], next=a[i+2];\n        out[i]=(left+mid+r)*.25f; out[i+1]=(mid+r+next)*.25f;\n        left=r; mid=next;\n    }\n    if(i+1<n)out[i]=(left+mid+a[i+1])*.25f;\n}\n",
+        "strategy": "Two-output sliding stencil window",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "0e135f42aeb57b6a7a54f4ea8756d2e6313c44c3a2c83584ea15a858e44dad09": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "dot_product",
+      "hypotheses": [
+        {
+          "operation": "dot_product",
+          "confidence": 0.85,
+          "evidence": [
+            "%s44, %s49 combine into %s21; sum of pairs from two load streams reaches a sole store to %s3."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "1"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "ordered product accumulator"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    float s=0.f; int i=0;\n    for(;i+3<n;i+=4){s+=a[i]*b[i]; s+=a[i+1]*b[i+1]; s+=a[i+2]*b[i+2]; s+=a[i+3]*b[i+3];}\n    for(;i<n;++i)s+=a[i]*b[i]; out[0]=s;\n}\n",
+        "strategy": "Four-way multiply/load scheduling with ordered sum",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "13021d0e1d386dcb29dcb851d20dea4c65c8a1636ef9702049dad44513bde671": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "stencil",
+      "hypotheses": [
+        {
+          "operation": "stencil",
+          "confidence": 0.85,
+          "evidence": [
+            "%s86 and %s89 add shifted loads; %s90 scales the three-point sum by a quarter."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "fixed neighbor offsets"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    if(n<3)return;\n    int i=1; float left=a[0],mid=a[1];\n    for(;i+2<n;i+=2){\n        const float r=a[i+1], next=a[i+2];\n        out[i]=(left+mid+r)*.25f; out[i+1]=(mid+r+next)*.25f;\n        left=r; mid=next;\n    }\n    if(i+1<n)out[i]=(left+mid+a[i+1])*.25f;\n}\n",
+        "strategy": "Two-output sliding stencil window",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "132ceb86095ec5af3843950dc8ea5fb619209cfee40eee2687505828cb714fb7": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "matrix_multiplication",
+      "hypotheses": [
+        {
+          "operation": "matrix_multiplication",
+          "confidence": 0.85,
+          "evidence": [
+            "%s61 and %s69 are inner ordered product accumulations; %s49 indexes an output cell, with strided load indices."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n",
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n",
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n",
+          "n"
+        ]
+      },
+      "memory_pattern": "row-major, strided inner B loads",
+      "dependencies": [
+        "ordered k reduction per output cell"
+      ],
+      "constraints": {
+        "language": "c",
+        "layout": "matrix",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "loop_interchange",
+        "blocking"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "void kernel(const float *a, const float *b, float *out, int n) {\n    for (int i=0; i<n; ++i) {\n        int j=0;\n        for (; j+3<n; j+=4) {\n            float s0=0.f, s1=0.f, s2=0.f, s3=0.f;\n            for (int k=0; k<n; ++k) {\n                const float x=a[i*n+k];\n                const float *row=b+k*n+j;\n                s0+=x*row[0]; s1+=x*row[1]; s2+=x*row[2]; s3+=x*row[3];\n            }\n            out[i*n+j]=s0; out[i*n+j+1]=s1; out[i*n+j+2]=s2; out[i*n+j+3]=s3;\n        }\n        for (; j<n; ++j) {\n            float sum=0.f;\n            for(int k=0; k<n; ++k) sum+=a[i*n+k]*b[k*n+j];\n            out[i*n+j]=sum;\n        }\n    }\n}\n",
+        "strategy": "Four-column register microtile; reuse A, keep k order",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "1f771cd9e6d3494134facf90bea79332e493d7b6f1af6262e4497d88f20e4900": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "dot_product",
+      "hypotheses": [
+        {
+          "operation": "dot_product",
+          "confidence": 0.85,
+          "evidence": [
+            "%s44 is a product of two loads, %s45 adds it to running sum %s37; %s35 is written once to %s3."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "1"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "ordered product accumulator"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    float s=0.f; int i=0;\n    for(;i+3<n;i+=4){s+=a[i]*b[i]; s+=a[i+1]*b[i+1]; s+=a[i+2]*b[i+2]; s+=a[i+3]*b[i+3];}\n    for(;i<n;++i)s+=a[i]*b[i]; out[0]=s;\n}\n",
+        "strategy": "Four-way multiply/load scheduling with ordered sum",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "1fbeaa9a7bb7f14793c24276db333d3c7daebb8d5bb192b03c4658cf6f8ae7c6": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "unknown",
+      "hypotheses": [
+        {
+          "operation": "unknown",
+          "confidence": 0.65,
+          "evidence": [
+            "%s23, %s37 and %s49 are modulo-based gathers; output depends on a permuted input index."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "undetermined",
+      "dependencies": [],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "232eddea8394b627c65f867ba1e3aaef7d2ea9ecad52518bb125eab44b973ed6": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "reduction",
+      "hypotheses": [
+        {
+          "operation": "reduction",
+          "confidence": 0.85,
+          "evidence": [
+            "%s14 adds one load to an accumulator, then %s17 reaches a single store directly at %s3."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "1"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "ordered sum accumulator"
+      ],
+      "constraints": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "void kernel(const float *a, const float *b, float *out, int n) {\n    float s=0.f; int i=0;\n    for(;i+3<n;i+=4){s+=a[i]; s+=a[i+1]; s+=a[i+2]; s+=a[i+3];}\n    for(;i<n;++i)s+=a[i]; out[0]=s;\n}\n",
+        "strategy": "Four-way unroll of a single ordered accumulator",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "32f0707d9e8304e7a03c6f43cfb96dd527664225499ae460178d62597e350738": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "elementwise",
+      "hypotheses": [
+        {
+          "operation": "elementwise",
+          "confidence": 0.85,
+          "evidence": [
+            "%s66 multiplies same-index loads and %s67 adds %s65; each result is stored independently."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "simd",
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    int i=0;\n    for (;i+3<n;i+=4) {\n        out[i]=a[i]*b[i]+b[i]; out[i+1]=a[i+1]*b[i+1]+b[i+1];\n        out[i+2]=a[i+2]*b[i+2]+b[i+2]; out[i+3]=a[i+3]*b[i+3]+b[i+3];\n    }\n    for (;i<n;++i) out[i]=a[i]*b[i]+b[i];\n}\n",
+        "strategy": "Four-way elementwise unroll, preserving strict operations",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "47b5f027eb32ea7b2db200569569fa7479e48f7d03c0feaa17a4ae6a1ceeb4b1": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "matrix_multiplication",
+      "hypotheses": [
+        {
+          "operation": "matrix_multiplication",
+          "confidence": 0.85,
+          "evidence": [
+            "%s60/%s61 form a product-plus-sum over an inner loop. The second input index includes a dimension stride, and %s49 is an output cell."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n",
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n",
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n",
+          "n"
+        ]
+      },
+      "memory_pattern": "row-major, strided inner B loads",
+      "dependencies": [
+        "ordered k reduction per output cell"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "matrix",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "loop_interchange",
+        "blocking"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    for (int i=0; i<n; ++i) {\n        int j=0;\n        for (; j+3<n; j+=4) {\n            float s0=0.f, s1=0.f, s2=0.f, s3=0.f;\n            for (int k=0; k<n; ++k) {\n                const float x=a[i*n+k];\n                const float *row=b+k*n+j;\n                s0+=x*row[0]; s1+=x*row[1]; s2+=x*row[2]; s3+=x*row[3];\n            }\n            out[i*n+j]=s0; out[i*n+j+1]=s1; out[i*n+j+2]=s2; out[i*n+j+3]=s3;\n        }\n        for (; j<n; ++j) {\n            float sum=0.f;\n            for(int k=0; k<n; ++k) sum+=a[i*n+k]*b[k*n+j];\n            out[i*n+j]=sum;\n        }\n    }\n}\n",
+        "strategy": "Four-column register microtile; reuse A, keep k order",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "4e135f08a8b67e0059093c60f15d45e61749461259f37c408d675a6e94264510": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "elementwise",
+      "hypotheses": [
+        {
+          "operation": "elementwise",
+          "confidence": 0.85,
+          "evidence": [
+            "%s66 multiplies same-index input loads, %s67 reuses one input in an addition, and %s68 is a pointwise output."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "simd",
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    int i=0;\n    for (;i+3<n;i+=4) {\n        out[i]=a[i]*b[i]+b[i]; out[i+1]=a[i+1]*b[i+1]+b[i+1];\n        out[i+2]=a[i+2]*b[i+2]+b[i+2]; out[i+3]=a[i+3]*b[i+3]+b[i+3];\n    }\n    for (;i<n;++i) out[i]=a[i]*b[i]+b[i];\n}\n",
+        "strategy": "Four-way elementwise unroll, preserving strict operations",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "54ee02a2cf83dedcc20da0a075527e487d52af3e24462fdf2d1d372f794989af": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "prefix_sum",
+      "hypotheses": [
+        {
+          "operation": "prefix_sum",
+          "confidence": 0.85,
+          "evidence": [
+            "Intermediate sums %s24, %s29 and %s34 are stored to successive outputs while carrying the accumulator."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "loop-carried sum exposed at each output"
+      ],
+      "constraints": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "void kernel(const float *a, const float *b, float *out, int n) {\n    float s=0.f; int i=0;\n    for(;i+3<n;i+=4){\n        s+=a[i]; out[i]=s; s+=a[i+1]; out[i+1]=s;\n        s+=a[i+2]; out[i+2]=s; s+=a[i+3]; out[i+3]=s;\n    }\n    for(;i<n;++i){s+=a[i]; out[i]=s;}\n}\n",
+        "strategy": "Register-carried scan with ordered partial sums",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "75ec98d99ef0a5e037edc7a240d6f531c4fe9761a83447b254390e3a36462d51": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "prefix_sum",
+      "hypotheses": [
+        {
+          "operation": "prefix_sum",
+          "confidence": 0.85,
+          "evidence": [
+            "%s32 reads accumulated %s23 and contributes to %s37. Each partial sum is stored; an earlier store is read at %s14."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "loop-carried sum exposed at each output"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    float s=0.f; int i=0;\n    for(;i+3<n;i+=4){\n        s+=a[i]; out[i]=s; s+=a[i+1]; out[i+1]=s;\n        s+=a[i+2]; out[i+2]=s; s+=a[i+3]; out[i+3]=s;\n    }\n    for(;i<n;++i){s+=a[i]; out[i]=s;}\n}\n",
+        "strategy": "Register-carried scan with ordered partial sums",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "9c77721c09412d8ace2fa6bc965af3c5a8f01b951862738b68bf0c095d022050": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "stencil",
+      "hypotheses": [
+        {
+          "operation": "stencil",
+          "confidence": 0.85,
+          "evidence": [
+            "%s65 sums carried neighbors, %s66 applies a constant quarter, and %s67 stores the interior result."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "fixed neighbor offsets"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    if(n<3)return;\n    int i=1; float left=a[0],mid=a[1];\n    for(;i+2<n;i+=2){\n        const float r=a[i+1], next=a[i+2];\n        out[i]=(left+mid+r)*.25f; out[i+1]=(mid+r+next)*.25f;\n        left=r; mid=next;\n    }\n    if(i+1<n)out[i]=(left+mid+a[i+1])*.25f;\n}\n",
+        "strategy": "Two-output sliding stencil window",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "9f5522b5be865fe1f343d944ad0351c2bb838bb92cedabaa83172082e409a980": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "unknown",
+      "hypotheses": [
+        {
+          "operation": "unknown",
+          "confidence": 0.65,
+          "evidence": [
+            "%s26, %s40, %s52 choose a load index based on comparisons, consistent with a data-dependent gather."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "undetermined",
+      "dependencies": [],
+      "constraints": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "a019e416a960f15b9e5524498cc59123c71c00bf54078dc56f25ee26eecc478d": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "prefix_sum",
+      "hypotheses": [
+        {
+          "operation": "prefix_sum",
+          "confidence": 0.85,
+          "evidence": [
+            "%s38, %s43, %s48 form a chain of additions with each partial result stored to an indexed output."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "loop-carried sum exposed at each output"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    float s=0.f; int i=0;\n    for(;i+3<n;i+=4){\n        s+=a[i]; out[i]=s; s+=a[i+1]; out[i+1]=s;\n        s+=a[i+2]; out[i+2]=s; s+=a[i+3]; out[i+3]=s;\n    }\n    for(;i<n;++i){s+=a[i]; out[i]=s;}\n}\n",
+        "strategy": "Register-carried scan with ordered partial sums",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "c919473471b9706d9eb04bf476e0cd38cdab8c45191dda700b3484c4ad96a6cb": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "reduction",
+      "hypotheses": [
+        {
+          "operation": "reduction",
+          "confidence": 0.85,
+          "evidence": [
+            "%s29, %s35 accumulate a direct input stream and write a scalar to %s3 once."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "1"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "ordered sum accumulator"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    float s=0.f; int i=0;\n    for(;i+3<n;i+=4){s+=a[i]; s+=a[i+1]; s+=a[i+2]; s+=a[i+3];}\n    for(;i<n;++i)s+=a[i]; out[0]=s;\n}\n",
+        "strategy": "Four-way unroll of a single ordered accumulator",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "d4d38560a941c6efe5e837f8e1b932a3fb460eaa864149147f2678c067a1126d": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "matrix_multiplication",
+      "hypotheses": [
+        {
+          "operation": "matrix_multiplication",
+          "confidence": 0.85,
+          "evidence": [
+            "%s9 squares the dimension, while %s63 and %s64 multiply and accumulate two differently indexed streams before a cell store."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n",
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n",
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n",
+          "n"
+        ]
+      },
+      "memory_pattern": "row-major, strided inner B loads",
+      "dependencies": [
+        "ordered k reduction per output cell"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "matrix",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "loop_interchange",
+        "blocking"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    for (int i=0; i<n; ++i) {\n        int j=0;\n        for (; j+3<n; j+=4) {\n            float s0=0.f, s1=0.f, s2=0.f, s3=0.f;\n            for (int k=0; k<n; ++k) {\n                const float x=a[i*n+k];\n                const float *row=b+k*n+j;\n                s0+=x*row[0]; s1+=x*row[1]; s2+=x*row[2]; s3+=x*row[3];\n            }\n            out[i*n+j]=s0; out[i*n+j+1]=s1; out[i*n+j+2]=s2; out[i*n+j+3]=s3;\n        }\n        for (; j<n; ++j) {\n            float sum=0.f;\n            for(int k=0; k<n; ++k) sum+=a[i*n+k]*b[k*n+j];\n            out[i*n+j]=sum;\n        }\n    }\n}\n",
+        "strategy": "Four-column register microtile; reuse A, keep k order",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "da78f3c6ab78a694e86ac0fd0df77aa15fb08f36f8e200ffac385bc4cf00e263": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "reduction",
+      "hypotheses": [
+        {
+          "operation": "reduction",
+          "confidence": 0.85,
+          "evidence": [
+            "%s39 through %s45 form a sum chain, with a scalar store directly to %s3."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "1"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "ordered sum accumulator"
+      ],
+      "constraints": {
+        "language": "cpp",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "extern \"C\" void kernel(const float *a, const float *b, float *out, int n) {\n    float s=0.f; int i=0;\n    for(;i+3<n;i+=4){s+=a[i]; s+=a[i+1]; s+=a[i+2]; s+=a[i+3];}\n    for(;i<n;++i)s+=a[i]; out[0]=s;\n}\n",
+        "strategy": "Four-way unroll of a single ordered accumulator",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "ea0edac6ea2ba7d6d05c5609e09598dc2ef0489c5a13b37f443d776eb8b85cef": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "elementwise",
+      "hypotheses": [
+        {
+          "operation": "elementwise",
+          "confidence": 0.85,
+          "evidence": [
+            "%s42 multiplies input vectors and %s44 adds one of those vectors before a contiguous output store."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "n"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [],
+      "constraints": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "simd",
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "void kernel(const float *a, const float *b, float *out, int n) {\n    int i=0;\n    for (;i+3<n;i+=4) {\n        out[i]=a[i]*b[i]+b[i]; out[i+1]=a[i+1]*b[i+1]+b[i+1];\n        out[i+2]=a[i+2]*b[i+2]+b[i+2]; out[i+3]=a[i+3]*b[i+3]+b[i+3];\n    }\n    for (;i<n;++i) out[i]=a[i]*b[i]+b[i];\n}\n",
+        "strategy": "Four-way elementwise unroll, preserving strict operations",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  },
+  "fc9e6307d131a7780a6c55bdafcadc8da55a0a493abb14ea4a8e80fafa00c91e": {
+    "semantic_ir": {
+      "schema_version": "1.0",
+      "operation": "dot_product",
+      "hypotheses": [
+        {
+          "operation": "dot_product",
+          "confidence": 0.85,
+          "evidence": [
+            "%s20 multiplies two independently loaded input elements and %s12 carries a sum, finalized at %s3."
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "name": "a",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        },
+        {
+          "name": "b",
+          "dtype": "float32",
+          "shape": [
+            "n"
+          ]
+        }
+      ],
+      "output": {
+        "name": "out",
+        "dtype": "float32",
+        "shape": [
+          "1"
+        ]
+      },
+      "memory_pattern": "indexed contiguous arrays",
+      "dependencies": [
+        "ordered product accumulator"
+      ],
+      "constraints": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "side_effects": "Contract permits writes to out only; observed behavior is tested.",
+      "optimization_opportunities": [
+        "unroll"
+      ],
+      "unknowns": [
+        "General equivalence and all side effects have not been established."
+      ]
+    },
+    "proposals": [
+      {
+        "source": "void kernel(const float *a, const float *b, float *out, int n) {\n    float s=0.f; int i=0;\n    for(;i+3<n;i+=4){s+=a[i]*b[i]; s+=a[i+1]*b[i+1]; s+=a[i+2]*b[i+2]; s+=a[i+3]*b[i+3];}\n    for(;i<n;++i)s+=a[i]*b[i]; out[0]=s;\n}\n",
+        "strategy": "Four-way multiply/load scheduling with ordered sum",
+        "isa": [],
+        "assumptions": [
+          "IR-derived expression and output footprint",
+          "Original f32 ordering retained"
+        ]
+      }
+    ],
+    "provenance": {
+      "method": "Codex agent-assisted offline LLVM IR review and source synthesis",
+      "date": "2026-12-10",
+      "input": "Normalized Clang 19.1.7 IR / ABI / contract",
+      "limitations": "Same agent authored dataset and reviewed blinded packets; no live provider inference or independent generalization trial."
+    }
+  }
+}
