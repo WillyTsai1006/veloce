@@ -92,6 +92,7 @@ class Computation(Schema):
     output_index: Index
     reduction_axes: list[str]
     reduction_order: Literal["none", "preserve"]
+    store_before_update: bool = False
     accesses: list[Access]
     evidence_lines: list[int]
     legality: list[str]
@@ -112,6 +113,13 @@ class SemanticIRV2(SemanticIR):
     structural_method: str = "Conservative scalar LLVM subset"
 
 
+class TypedHypothesis(Schema):
+    operation: Operation
+    contract: Contract
+    computation: Computation | None
+    unresolved: list[str] = Field(max_length=24)
+
+
 class Proposal(Schema):
     source: str = Field(min_length=1, max_length=48000)
     parameters: dict[str, int | str] = Field(default_factory=dict)
@@ -122,7 +130,7 @@ class Proposal(Schema):
 class Request(Schema):
     source: str = Field(min_length=1, max_length=24000)
     contract: Contract = Field(default_factory=Contract)
-    mode: Literal["deterministic", "recorded", "live"] = "deterministic"
+    mode: Literal["deterministic", "recorded", "live", "hybrid"] = "deterministic"
     budget: int = Field(3, ge=0, le=8)
     rounds: int = Field(3, ge=0, le=3)
     timeout: int = Field(8, ge=2, le=20)

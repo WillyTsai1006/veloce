@@ -1,0 +1,26 @@
+WARNING: The directory '/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Looking in links: /tmp/final-wheels
+Processing /tmp/final-wheels/annotated_doc-0.0.7-py3-none-any.whl (from -r requirements.lock (line 3))
+Processing /tmp/final-wheels/annotated_types-0.8.0-py3-none-any.whl (from -r requirements.lock (line 5))
+Processing /tmp/final-wheels/anyio-4.16.0-py3-none-any.whl (from -r requirements.lock (line 7))
+Processing /tmp/final-wheels/certifi-2026.11.20-py3-none-any.whl (from -r requirements.lock (line 11))
+Processing /tmp/final-wheels/click-8.5.1-py3-none-any.whl (from -r requirements.lock (line 15))
+Processing /tmp/final-wheels/fastapi-0.128.0-py3-none-any.whl (from -r requirements.lock (line 17))
+Processing /tmp/final-wheels/greenlet-3.5.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.lock (line 19))
+Processing /tmp/final-wheels/h11-0.16.0-py3-none-any.whl (from -r requirements.lock (line 21))
+Processing /tmp/final-wheels/httpcore-1.0.9-py3-none-any.whl (from -r requirements.lock (line 25))
+Processing /tmp/final-wheels/httpx-0.28.1-py3-none-any.whl (from -r requirements.lock (line 27))
+Processing /tmp/final-wheels/idna-3.21-py3-none-any.whl (from -r requirements.lock (line 29))
+Processing /tmp/final-wheels/playwright-1.57.0-py3-none-manylinux1_x86_64.whl (from -r requirements.lock (line 33))
+Processing /tmp/final-wheels/pydantic-2.12.5-py3-none-any.whl (from -r requirements.lock (line 35))
+Processing /tmp/final-wheels/pydantic_core-2.41.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r requirements.lock (line 39))
+Processing /tmp/final-wheels/pyee-13.0.1-py3-none-any.whl (from -r requirements.lock (line 41))
+Processing /tmp/final-wheels/starlette-0.50.0-py3-none-any.whl (from -r requirements.lock (line 43))
+Processing /tmp/final-wheels/typing_extensions-4.16.0-py3-none-any.whl (from -r requirements.lock (line 45))
+Processing /tmp/final-wheels/typing_inspection-0.4.5-py3-none-any.whl (from -r requirements.lock (line 54))
+Processing /tmp/final-wheels/uvicorn-0.40.0-py3-none-any.whl (from -r requirements.lock (line 56))
+Installing collected packages: typing-extensions, idna, h11, greenlet, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pyee, pydantic-core, httpcore, anyio, starlette, pydantic, playwright, httpx, fastapi
+
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.128.0 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.21 playwright-1.57.0 pydantic-2.12.5 pydantic-core-2.41.5 pyee-13.0.1 starlette-0.50.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.40.0
+WARNING: The directory '/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.

@@ -1,0 +1,5839 @@
+{
+  "hardware": {
+    "architecture": "x86_64",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "distribution": "Debian GNU/Linux 13 (trixie)",
+    "cpu": {
+      "model": "AMD EPYC 7763 64-Core Processor",
+      "physical_cores": 1,
+      "logical_cores": 1,
+      "thread_budget": 1,
+      "isa": [
+        "3dnowprefetch",
+        "abm",
+        "adx",
+        "aes",
+        "apic",
+        "arat",
+        "arch_capabilities",
+        "avx",
+        "avx2",
+        "bmi1",
+        "bmi2",
+        "clflush",
+        "clflushopt",
+        "clwb",
+        "clzero",
+        "cmov",
+        "cmp_legacy",
+        "constant_tsc",
+        "cpuid",
+        "cpuid_fault",
+        "cr8_legacy",
+        "cx16",
+        "cx8",
+        "de",
+        "erms",
+        "extd_apicid",
+        "f16c",
+        "flushbyasid",
+        "fma",
+        "fpu",
+        "fsgsbase",
+        "fsrm",
+        "fxsr",
+        "fxsr_opt",
+        "ht",
+        "hypervisor",
+        "invpcid",
+        "lahf_lm",
+        "lm",
+        "mca",
+        "mce",
+        "misalignsse",
+        "mmx",
+        "mmxext",
+        "movbe",
+        "msr",
+        "mtrr",
+        "nonstop_tsc",
+        "nopl",
+        "npt",
+        "nrip_save",
+        "nx",
+        "osvw",
+        "pae",
+        "pat",
+        "pausefilter",
+        "pcid",
+        "pclmulqdq",
+        "pdpe1gb",
+        "pfthreshold",
+        "pge",
+        "pni",
+        "popcnt",
+        "pse",
+        "pse36",
+        "rdpid",
+        "rdrand",
+        "rdseed",
+        "rdtscp",
+        "rep_good",
+        "sep",
+        "sha_ni",
+        "smap",
+        "smep",
+        "sse",
+        "sse2",
+        "sse4_1",
+        "sse4_2",
+        "sse4a",
+        "ssse3",
+        "syscall",
+        "topoext",
+        "tsc",
+        "tsc_adjust",
+        "tsc_deadline_timer",
+        "tsc_known_freq",
+        "tsc_scale",
+        "umip",
+        "v_vmsave_vmload",
+        "vaes",
+        "vmcb_clean",
+        "vme",
+        "vmmcall",
+        "vpclmulqdq",
+        "x2apic",
+        "xgetbv1",
+        "xsave",
+        "xsavec",
+        "xsaveerptr",
+        "xsaveopt",
+        "xsaves",
+        "xtopology"
+      ],
+      "cache": [
+        {
+          "type": "Data",
+          "level": "1",
+          "size": "32K"
+        },
+        {
+          "type": "Instruction",
+          "level": "1",
+          "size": "32K"
+        },
+        {
+          "type": "Unified",
+          "level": "2",
+          "size": "512K"
+        },
+        {
+          "type": "Unified",
+          "level": "3",
+          "size": "32768K"
+        }
+      ]
+    },
+    "gpu": {
+      "available": "unknown",
+      "model": "unknown",
+      "vram_mb": "unknown"
+    },
+    "compiler": {
+      "name": "Clang",
+      "version": "Debian clang version 19.1.7 (3+b1)"
+    },
+    "limits": {
+      "cpu_max": "200000 100000",
+      "memory_max": "8589934592",
+      "pids_max": "max",
+      "memory_available": "9009556 kB",
+      "storage_available_bytes": 1550958592
+    }
+  },
+  "live": "BLOCKED: no authorized inference settings",
+  "protocol": "Same v0.2 synthetic holdout and oracle, scored after code changes. New cases are author-designed regressions.",
+  "holdout": [
+    {
+      "ir_sha256": "534c6e7095a38d6c133fa9fb436d4d118d93ec36e10881b02cb2f4d00f51b5c2",
+      "expected_operation": "elementwise",
+      "expected_expression": "a-b",
+      "heuristic": "unknown",
+      "operation": "elementwise",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "subtract",
+          "lhs": {
+            "kind": "load",
+            "buffer": "a",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            }
+          },
+          "rhs": {
+            "kind": "load",
+            "buffer": "b",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 11,
+            "guard_line": 20
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [],
+        "reduction_order": "none",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 13
+          },
+          {
+            "buffer": "b",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 15
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 18
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "534c6e7095a38d6c133fa9fb436d4d118d93ec36e10881b02cb2f4d00f51b5c2",
+      "v02_operation": "elementwise",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "d5c0cfc3f3e67108357ff127f7345fb2c8d57c6a0188f81588f3ec64f7e8cad0",
+      "expected_operation": "elementwise",
+      "expected_expression": "(a+b)*0.5",
+      "heuristic": "unknown",
+      "operation": "elementwise",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "multiply",
+          "lhs": {
+            "kind": "add",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "load",
+              "buffer": "b",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            }
+          },
+          "rhs": {
+            "kind": "constant",
+            "hexadecimal_f32": "0x1.0000000000000p-1"
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 11,
+            "guard_line": 21
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [],
+        "reduction_order": "none",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 13
+          },
+          {
+            "buffer": "b",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 15
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 19
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "d5c0cfc3f3e67108357ff127f7345fb2c8d57c6a0188f81588f3ec64f7e8cad0",
+      "v02_operation": "elementwise",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "16d8f7466a1444b71a5a8c02e50df9b14172db867134499cf2d15b15196a519a",
+      "expected_operation": "elementwise",
+      "expected_expression": "a*b-a",
+      "heuristic": "unknown",
+      "operation": "elementwise",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "subtract",
+          "lhs": {
+            "kind": "multiply",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "load",
+              "buffer": "b",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            }
+          },
+          "rhs": {
+            "kind": "load",
+            "buffer": "a",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 11,
+            "guard_line": 21
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [],
+        "reduction_order": "none",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 13
+          },
+          {
+            "buffer": "b",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 15
+          },
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 13
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 19
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "16d8f7466a1444b71a5a8c02e50df9b14172db867134499cf2d15b15196a519a",
+      "v02_operation": "elementwise",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "5079143a96e6446794d599da321b798c30603417070946688d13796aa56b208f",
+      "expected_operation": "elementwise",
+      "expected_expression": "a/(b+2.0)",
+      "heuristic": "unknown",
+      "operation": "elementwise",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "divide",
+          "lhs": {
+            "kind": "load",
+            "buffer": "a",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            }
+          },
+          "rhs": {
+            "kind": "add",
+            "lhs": {
+              "kind": "load",
+              "buffer": "b",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "constant",
+              "hexadecimal_f32": "0x1.0000000000000p+1"
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 11,
+            "guard_line": 21
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [],
+        "reduction_order": "none",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 13
+          },
+          {
+            "buffer": "b",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 15
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 19
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "5079143a96e6446794d599da321b798c30603417070946688d13796aa56b208f",
+      "v02_operation": "elementwise",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "1f5890a40a7e5b618c6899508fc6c0ceddbc506408a72c65e8a9f2f7fcdc2a91",
+      "expected_operation": "stencil",
+      "expected_expression": "l*0.5+c*0.25+r*0.125",
+      "heuristic": "unknown",
+      "operation": "stencil",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "add",
+          "lhs": {
+            "kind": "add",
+            "lhs": {
+              "kind": "multiply",
+              "lhs": {
+                "kind": "load",
+                "buffer": "a",
+                "index": {
+                  "kind": "add",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "add",
+                      "value": null,
+                      "axis": null,
+                      "operands": [
+                        {
+                          "kind": "constant",
+                          "value": 0,
+                          "axis": null,
+                          "operands": []
+                        },
+                        {
+                          "kind": "axis",
+                          "value": null,
+                          "axis": "x0",
+                          "operands": []
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "constant",
+                      "value": -1,
+                      "axis": null,
+                      "operands": []
+                    }
+                  ]
+                }
+              },
+              "rhs": {
+                "kind": "constant",
+                "hexadecimal_f32": "0x1.0000000000000p-1"
+              }
+            },
+            "rhs": {
+              "kind": "multiply",
+              "lhs": {
+                "kind": "load",
+                "buffer": "a",
+                "index": {
+                  "kind": "add",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "constant",
+                      "value": 0,
+                      "axis": null,
+                      "operands": []
+                    },
+                    {
+                      "kind": "axis",
+                      "value": null,
+                      "axis": "x0",
+                      "operands": []
+                    }
+                  ]
+                }
+              },
+              "rhs": {
+                "kind": "constant",
+                "hexadecimal_f32": "0x1.0000000000000p-2"
+              }
+            }
+          },
+          "rhs": {
+            "kind": "multiply",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "add",
+                    "value": null,
+                    "axis": null,
+                    "operands": [
+                      {
+                        "kind": "axis",
+                        "value": null,
+                        "axis": "x0",
+                        "operands": []
+                      },
+                      {
+                        "kind": "constant",
+                        "value": 1,
+                        "axis": null,
+                        "operands": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "constant",
+              "hexadecimal_f32": "0x1.0000000000000p-3"
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 1,
+            "upper_n_offset": -1,
+            "step": 1,
+            "phi_line": 12,
+            "guard_line": 27
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [],
+        "reduction_order": "none",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "add",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "constant",
+                      "value": 0,
+                      "axis": null,
+                      "operands": []
+                    },
+                    {
+                      "kind": "axis",
+                      "value": null,
+                      "axis": "x0",
+                      "operands": []
+                    }
+                  ]
+                },
+                {
+                  "kind": "constant",
+                  "value": -1,
+                  "axis": null,
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 15
+          },
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 17
+          },
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "add",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "axis",
+                      "value": null,
+                      "axis": "x0",
+                      "operands": []
+                    },
+                    {
+                      "kind": "constant",
+                      "value": 1,
+                      "axis": null,
+                      "operands": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 22
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 26
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          7,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "1f5890a40a7e5b618c6899508fc6c0ceddbc506408a72c65e8a9f2f7fcdc2a91",
+      "v02_operation": "stencil",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "2d439dee234e86d3e755a2ae774c4e6afb759a30df9fdaf16020efbb4a5b2707",
+      "expected_operation": "stencil",
+      "expected_expression": "(r-l)*0.5",
+      "heuristic": "unknown",
+      "operation": "stencil",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "multiply",
+          "lhs": {
+            "kind": "subtract",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "add",
+                    "value": null,
+                    "axis": null,
+                    "operands": [
+                      {
+                        "kind": "axis",
+                        "value": null,
+                        "axis": "x0",
+                        "operands": []
+                      },
+                      {
+                        "kind": "constant",
+                        "value": 1,
+                        "axis": null,
+                        "operands": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "add",
+                    "value": null,
+                    "axis": null,
+                    "operands": [
+                      {
+                        "kind": "constant",
+                        "value": 0,
+                        "axis": null,
+                        "operands": []
+                      },
+                      {
+                        "kind": "constant",
+                        "value": -1,
+                        "axis": null,
+                        "operands": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            }
+          },
+          "rhs": {
+            "kind": "constant",
+            "hexadecimal_f32": "0x1.0000000000000p-1"
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 1,
+            "upper_n_offset": -1,
+            "step": 1,
+            "phi_line": 13,
+            "guard_line": 23
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [],
+        "reduction_order": "none",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "add",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "axis",
+                      "value": null,
+                      "axis": "x0",
+                      "operands": []
+                    },
+                    {
+                      "kind": "constant",
+                      "value": 1,
+                      "axis": null,
+                      "operands": []
+                    }
+                  ]
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 16
+          },
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "add",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "constant",
+                      "value": 0,
+                      "axis": null,
+                      "operands": []
+                    },
+                    {
+                      "kind": "constant",
+                      "value": -1,
+                      "axis": null,
+                      "operands": []
+                    }
+                  ]
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 18
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 22
+          }
+        ],
+        "evidence_lines": [
+          3,
+          4,
+          7,
+          8,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "2d439dee234e86d3e755a2ae774c4e6afb759a30df9fdaf16020efbb4a5b2707",
+      "v02_operation": "stencil",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "86ea0109522355b359571279882c45306743a871b527f20ea3a0065eb6acfaff",
+      "expected_operation": "stencil",
+      "expected_expression": "l-r",
+      "heuristic": "unknown",
+      "operation": "unknown",
+      "class_correct": false,
+      "expression_correct": false,
+      "reason": "Unsupported induction step",
+      "trace": {
+        "edges": [
+          {
+            "from": "s5",
+            "to": "s7",
+            "line": 4
+          },
+          {
+            "from": "s5",
+            "to": "s8",
+            "line": 4
+          },
+          {
+            "from": "s7",
+            "to": "s11",
+            "line": 8
+          },
+          {
+            "from": "s11",
+            "to": "s11",
+            "line": 23
+          },
+          {
+            "from": "s11",
+            "to": "s8",
+            "line": 23
+          }
+        ],
+        "loop_carried": [
+          {
+            "phi": "%s12",
+            "line": 12,
+            "incoming": {
+              "value": "%s13",
+              "predecessor": "s11"
+            },
+            "producer_line": 21,
+            "producer_opcode": "add"
+          }
+        ],
+        "pointer_operations": [
+          {
+            "line": 13,
+            "block": "s11",
+            "op": "getelementptr",
+            "ir": "%s14 = getelementptr float, ptr %s1, i64 %s12",
+            "pointer": "%s1",
+            "indices": [
+              "%s12"
+            ]
+          },
+          {
+            "line": 14,
+            "block": "s11",
+            "op": "getelementptr",
+            "ir": "%s15 = getelementptr i8, ptr %s14, i64 -4",
+            "pointer": "%s14",
+            "indices": [
+              "-4"
+            ]
+          },
+          {
+            "line": 15,
+            "block": "s11",
+            "op": "load",
+            "ir": "%s16 = load float, ptr %s15, align 4",
+            "pointer": "%s15",
+            "indices": []
+          },
+          {
+            "line": 16,
+            "block": "s11",
+            "op": "getelementptr",
+            "ir": "%s17 = getelementptr inbounds i8, ptr %s14, i64 4",
+            "pointer": "%s14",
+            "indices": [
+              "4"
+            ]
+          },
+          {
+            "line": 17,
+            "block": "s11",
+            "op": "load",
+            "ir": "%s18 = load float, ptr %s17, align 4",
+            "pointer": "%s17",
+            "indices": []
+          },
+          {
+            "line": 19,
+            "block": "s11",
+            "op": "getelementptr",
+            "ir": "%s20 = getelementptr inbounds float, ptr %s3, i64 %s12",
+            "pointer": "%s3",
+            "indices": [
+              "%s12"
+            ]
+          },
+          {
+            "line": 20,
+            "block": "s11",
+            "op": "store",
+            "ir": "store float %s19, ptr %s20, align 4",
+            "pointer": "%s20",
+            "indices": []
+          }
+        ]
+      },
+      "scalar_ir": "define dso_local void @s0(ptr nocapture noundef readonly %s1, ptr nocapture noundef readnone %s2, ptr nocapture noundef writeonly %s3, i32 noundef %s4) local_unnamed_addr #0 {\ns5:\n%s6 = icmp sgt i32 %s4, 2\nbr i1 %s6, label %s7, label %s8\ns7:\n%s9 = add nsw i32 %s4, -2\n%s10 = zext i32 %s9 to i64\nbr label %s11\ns8:\nret void\ns11:\n%s12 = phi i64 [ %s10, %s7 ], [ %s13, %s11 ]\n%s14 = getelementptr float, ptr %s1, i64 %s12\n%s15 = getelementptr i8, ptr %s14, i64 -4\n%s16 = load float, ptr %s15, align 4\n%s17 = getelementptr inbounds i8, ptr %s14, i64 4\n%s18 = load float, ptr %s17, align 4\n%s19 = fsub float %s16, %s18\n%s20 = getelementptr inbounds float, ptr %s3, i64 %s12\nstore float %s19, ptr %s20, align 4\n%s13 = add nsw i64 %s12, -1\n%s21 = icmp sgt i64 %s12, 1\nbr i1 %s21, label %s11, label %s8\n}",
+      "v02_ir_sha256": "86ea0109522355b359571279882c45306743a871b527f20ea3a0065eb6acfaff",
+      "v02_operation": "unknown",
+      "v02_expression_correct": false
+    },
+    {
+      "ir_sha256": "10ef747572679b764094099a86199f0d686361ce6014810567b03a6a85dbc7fa",
+      "expected_operation": "reduction",
+      "expected_expression": "s+a*a",
+      "heuristic": "dot_product",
+      "operation": "reduction",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "add",
+          "lhs": {
+            "kind": "accumulator"
+          },
+          "rhs": {
+            "kind": "multiply",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 13,
+            "guard_line": 20
+          }
+        ],
+        "output_index": {
+          "kind": "constant",
+          "value": 0,
+          "axis": null,
+          "operands": []
+        },
+        "reduction_axes": [
+          "x0"
+        ],
+        "reduction_order": "preserve",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 16
+          },
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 16
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            "stride": 0,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 0,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 10
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "10ef747572679b764094099a86199f0d686361ce6014810567b03a6a85dbc7fa",
+      "v02_operation": "reduction",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "7e9199beca2f7993ab1209b0ccf0a074cdf7ba2cf86d3c097d114ba79b013394",
+      "expected_operation": "reduction",
+      "expected_expression": "s+(a-b)",
+      "heuristic": "reduction",
+      "operation": "reduction",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "add",
+          "lhs": {
+            "kind": "accumulator"
+          },
+          "rhs": {
+            "kind": "subtract",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "load",
+              "buffer": "b",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 13,
+            "guard_line": 22
+          }
+        ],
+        "output_index": {
+          "kind": "constant",
+          "value": 0,
+          "axis": null,
+          "operands": []
+        },
+        "reduction_axes": [
+          "x0"
+        ],
+        "reduction_order": "preserve",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 16
+          },
+          {
+            "buffer": "b",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 18
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            "stride": 0,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 0,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 10
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "7e9199beca2f7993ab1209b0ccf0a074cdf7ba2cf86d3c097d114ba79b013394",
+      "v02_operation": "reduction",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "a9daceec27b9e05c7bff578742d6328567a37a097d853d4a1d23ad8544543332",
+      "expected_operation": "reduction",
+      "expected_expression": "s+a",
+      "heuristic": "reduction",
+      "operation": "unknown",
+      "class_correct": false,
+      "expression_correct": false,
+      "reason": "Unsupported induction step",
+      "trace": {
+        "edges": [
+          {
+            "from": "s5",
+            "to": "s7",
+            "line": 4
+          },
+          {
+            "from": "s5",
+            "to": "s8",
+            "line": 4
+          },
+          {
+            "from": "s7",
+            "to": "s10",
+            "line": 7
+          },
+          {
+            "from": "s10",
+            "to": "s10",
+            "line": 20
+          },
+          {
+            "from": "s10",
+            "to": "s8",
+            "line": 20
+          }
+        ],
+        "loop_carried": [
+          {
+            "phi": "%s13",
+            "line": 13,
+            "incoming": {
+              "value": "%s14",
+              "predecessor": "s10"
+            },
+            "producer_line": 15,
+            "producer_opcode": "add"
+          },
+          {
+            "phi": "%s15",
+            "line": 14,
+            "incoming": {
+              "value": "%s12",
+              "predecessor": "s10"
+            },
+            "producer_line": 18,
+            "producer_opcode": "fadd"
+          }
+        ],
+        "pointer_operations": [
+          {
+            "line": 10,
+            "block": "s8",
+            "op": "store",
+            "ir": "store float %s11, ptr %s3, align 4",
+            "pointer": "%s3",
+            "indices": []
+          },
+          {
+            "line": 16,
+            "block": "s10",
+            "op": "getelementptr",
+            "ir": "%s16 = getelementptr inbounds float, ptr %s1, i64 %s14",
+            "pointer": "%s1",
+            "indices": [
+              "%s14"
+            ]
+          },
+          {
+            "line": 17,
+            "block": "s10",
+            "op": "load",
+            "ir": "%s17 = load float, ptr %s16, align 4",
+            "pointer": "%s16",
+            "indices": []
+          }
+        ]
+      },
+      "scalar_ir": "define dso_local void @s0(ptr nocapture noundef readonly %s1, ptr nocapture noundef readnone %s2, ptr nocapture noundef writeonly %s3, i32 noundef %s4) local_unnamed_addr #0 {\ns5:\n%s6 = icmp sgt i32 %s4, 0\nbr i1 %s6, label %s7, label %s8\ns7:\n%s9 = zext nneg i32 %s4 to i64\nbr label %s10\ns8:\n%s11 = phi float [ 0.000000e+00, %s5 ], [ %s12, %s10 ]\nstore float %s11, ptr %s3, align 4\nret void\ns10:\n%s13 = phi i64 [ %s9, %s7 ], [ %s14, %s10 ]\n%s15 = phi float [ 0.000000e+00, %s7 ], [ %s12, %s10 ]\n%s14 = add nsw i64 %s13, -1\n%s16 = getelementptr inbounds float, ptr %s1, i64 %s14\n%s17 = load float, ptr %s16, align 4\n%s12 = fadd float %s15, %s17\n%s18 = icmp sgt i64 %s13, 1\nbr i1 %s18, label %s10, label %s8\n}",
+      "v02_ir_sha256": "a9daceec27b9e05c7bff578742d6328567a37a097d853d4a1d23ad8544543332",
+      "v02_operation": "unknown",
+      "v02_expression_correct": false
+    },
+    {
+      "ir_sha256": "6145f5a568897307feaee10936d184b72c64e65c58aae1262cfe39c17a7827d3",
+      "expected_operation": "dot_product",
+      "expected_expression": "s+a*b",
+      "heuristic": "dot_product",
+      "operation": "dot_product",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "add",
+          "lhs": {
+            "kind": "accumulator"
+          },
+          "rhs": {
+            "kind": "multiply",
+            "lhs": {
+              "kind": "load",
+              "buffer": "b",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 13,
+            "guard_line": 22
+          }
+        ],
+        "output_index": {
+          "kind": "constant",
+          "value": 0,
+          "axis": null,
+          "operands": []
+        },
+        "reduction_axes": [
+          "x0"
+        ],
+        "reduction_order": "preserve",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "b",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 16
+          },
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 18
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            "stride": 0,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 0,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 10
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "6145f5a568897307feaee10936d184b72c64e65c58aae1262cfe39c17a7827d3",
+      "v02_operation": "dot_product",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "f7eaea46b63dc7ce1f21e86f321ca546251e11ad3ac897f40c149d28ab69a169",
+      "expected_operation": "prefix_sum",
+      "expected_expression": "s+(a*0.5)",
+      "heuristic": "unknown",
+      "operation": "prefix_sum",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "add",
+          "lhs": {
+            "kind": "accumulator"
+          },
+          "rhs": {
+            "kind": "multiply",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "constant",
+              "hexadecimal_f32": "0x1.0000000000000p-1"
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 11,
+            "guard_line": 20
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [
+          "x0"
+        ],
+        "reduction_order": "preserve",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 14
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 18
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "f7eaea46b63dc7ce1f21e86f321ca546251e11ad3ac897f40c149d28ab69a169",
+      "v02_operation": "prefix_sum",
+      "v02_expression_correct": true
+    },
+    {
+      "ir_sha256": "6c580f0535aa6befe615a72883ff0d9e08b2f9f00bd46b137af3cd938f665fd4",
+      "expected_operation": "prefix_sum",
+      "expected_expression": "s",
+      "heuristic": "unknown",
+      "operation": "prefix_sum",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "add",
+          "lhs": {
+            "kind": "accumulator"
+          },
+          "rhs": {
+            "kind": "load",
+            "buffer": "a",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 11,
+            "guard_line": 19
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [
+          "x0"
+        ],
+        "reduction_order": "preserve",
+        "store_before_update": true,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 16
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 14
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "6c580f0535aa6befe615a72883ff0d9e08b2f9f00bd46b137af3cd938f665fd4",
+      "v02_operation": "unknown",
+      "v02_expression_correct": false
+    },
+    {
+      "ir_sha256": "48712010a2b0c7308c564b77acf06283cd697f501a91756ba625929146f14658",
+      "expected_operation": "matrix_multiplication",
+      "expected_expression": null,
+      "heuristic": "matrix_multiplication",
+      "operation": "matrix_multiplication",
+      "class_correct": true,
+      "expression_correct": null,
+      "reason": null,
+      "trace": {
+        "edges": [
+          {
+            "from": "s5",
+            "to": "s7",
+            "line": 4
+          },
+          {
+            "from": "s5",
+            "to": "s8",
+            "line": 4
+          },
+          {
+            "from": "s7",
+            "to": "s15",
+            "line": 12
+          },
+          {
+            "from": "s15",
+            "to": "s23",
+            "line": 19
+          },
+          {
+            "from": "s23",
+            "to": "s29",
+            "line": 26
+          },
+          {
+            "from": "s18",
+            "to": "s8",
+            "line": 30
+          },
+          {
+            "from": "s18",
+            "to": "s15",
+            "line": 30
+          },
+          {
+            "from": "s26",
+            "to": "s18",
+            "line": 36
+          },
+          {
+            "from": "s26",
+            "to": "s23",
+            "line": 36
+          },
+          {
+            "from": "s29",
+            "to": "s26",
+            "line": 48
+          },
+          {
+            "from": "s29",
+            "to": "s29",
+            "line": 48
+          }
+        ],
+        "loop_carried": [
+          {
+            "phi": "%s16",
+            "line": 14,
+            "incoming": {
+              "value": "%s17",
+              "predecessor": "s18"
+            },
+            "producer_line": 28,
+            "producer_opcode": "add"
+          },
+          {
+            "phi": "%s24",
+            "line": 23,
+            "incoming": {
+              "value": "%s25",
+              "predecessor": "s26"
+            },
+            "producer_line": 34,
+            "producer_opcode": "add"
+          },
+          {
+            "phi": "%s34",
+            "line": 38,
+            "incoming": {
+              "value": "%s35",
+              "predecessor": "s29"
+            },
+            "producer_line": 46,
+            "producer_opcode": "add"
+          },
+          {
+            "phi": "%s36",
+            "line": 39,
+            "incoming": {
+              "value": "%s32",
+              "predecessor": "s29"
+            },
+            "producer_line": 45,
+            "producer_opcode": "fadd"
+          }
+        ],
+        "pointer_operations": [
+          {
+            "line": 17,
+            "block": "s15",
+            "op": "getelementptr",
+            "ir": "%s21 = getelementptr inbounds float, ptr %s1, i64 %s19",
+            "pointer": "%s1",
+            "indices": [
+              "%s19"
+            ]
+          },
+          {
+            "line": 18,
+            "block": "s15",
+            "op": "getelementptr",
+            "ir": "%s22 = getelementptr inbounds float, ptr %s3, i64 %s20",
+            "pointer": "%s3",
+            "indices": [
+              "%s20"
+            ]
+          },
+          {
+            "line": 25,
+            "block": "s23",
+            "op": "getelementptr",
+            "ir": "%s28 = getelementptr inbounds float, ptr %s2, i64 %s27",
+            "pointer": "%s2",
+            "indices": [
+              "%s27"
+            ]
+          },
+          {
+            "line": 32,
+            "block": "s26",
+            "op": "getelementptr",
+            "ir": "%s31 = getelementptr inbounds float, ptr %s22, i64 %s24",
+            "pointer": "%s22",
+            "indices": [
+              "%s24"
+            ]
+          },
+          {
+            "line": 33,
+            "block": "s26",
+            "op": "store",
+            "ir": "store float %s32, ptr %s31, align 4",
+            "pointer": "%s31",
+            "indices": []
+          },
+          {
+            "line": 40,
+            "block": "s29",
+            "op": "getelementptr",
+            "ir": "%s37 = getelementptr inbounds float, ptr %s21, i64 %s34",
+            "pointer": "%s21",
+            "indices": [
+              "%s34"
+            ]
+          },
+          {
+            "line": 41,
+            "block": "s29",
+            "op": "load",
+            "ir": "%s38 = load float, ptr %s37, align 4",
+            "pointer": "%s37",
+            "indices": []
+          },
+          {
+            "line": 42,
+            "block": "s29",
+            "op": "getelementptr",
+            "ir": "%s39 = getelementptr inbounds float, ptr %s28, i64 %s34",
+            "pointer": "%s28",
+            "indices": [
+              "%s34"
+            ]
+          },
+          {
+            "line": 43,
+            "block": "s29",
+            "op": "load",
+            "ir": "%s40 = load float, ptr %s39, align 4",
+            "pointer": "%s39",
+            "indices": []
+          }
+        ]
+      },
+      "scalar_ir": "define dso_local void @s0(ptr nocapture noundef readonly %s1, ptr nocapture noundef readonly %s2, ptr nocapture noundef writeonly %s3, i32 noundef %s4) local_unnamed_addr #0 {\ns5:\n%s6 = icmp sgt i32 %s4, 0\nbr i1 %s6, label %s7, label %s8\ns7:\n%s9 = zext nneg i32 %s4 to i64\n%s10 = zext nneg i32 %s4 to i64\n%s11 = zext nneg i32 %s4 to i64\n%s12 = zext nneg i32 %s4 to i64\n%s13 = zext nneg i32 %s4 to i64\n%s14 = zext nneg i32 %s4 to i64\nbr label %s15\ns15:\n%s16 = phi i64 [ 0, %s7 ], [ %s17, %s18 ]\n%s19 = mul nuw nsw i64 %s16, %s10\n%s20 = mul nuw nsw i64 %s16, %s11\n%s21 = getelementptr inbounds float, ptr %s1, i64 %s19\n%s22 = getelementptr inbounds float, ptr %s3, i64 %s20\nbr label %s23\ns8:\nret void\ns23:\n%s24 = phi i64 [ 0, %s15 ], [ %s25, %s26 ]\n%s27 = mul nuw nsw i64 %s24, %s9\n%s28 = getelementptr inbounds float, ptr %s2, i64 %s27\nbr label %s29\ns18:\n%s17 = add nuw nsw i64 %s16, 1\n%s30 = icmp eq i64 %s17, %s12\nbr i1 %s30, label %s8, label %s15\ns26:\n%s31 = getelementptr inbounds float, ptr %s22, i64 %s24\nstore float %s32, ptr %s31, align 4\n%s25 = add nuw nsw i64 %s24, 1\n%s33 = icmp eq i64 %s25, %s13\nbr i1 %s33, label %s18, label %s23\ns29:\n%s34 = phi i64 [ 0, %s23 ], [ %s35, %s29 ]\n%s36 = phi float [ 0.000000e+00, %s23 ], [ %s32, %s29 ]\n%s37 = getelementptr inbounds float, ptr %s21, i64 %s34\n%s38 = load float, ptr %s37, align 4\n%s39 = getelementptr inbounds float, ptr %s28, i64 %s34\n%s40 = load float, ptr %s39, align 4\n%s41 = fmul float %s38, %s40\n%s32 = fadd float %s36, %s41\n%s35 = add nuw nsw i64 %s34, 1\n%s42 = icmp eq i64 %s35, %s14\nbr i1 %s42, label %s26, label %s29\n}",
+      "typed": {
+        "expression": {
+          "kind": "add",
+          "lhs": {
+            "kind": "accumulator"
+          },
+          "rhs": {
+            "kind": "multiply",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "add",
+                    "value": null,
+                    "axis": null,
+                    "operands": [
+                      {
+                        "kind": "constant",
+                        "value": 0,
+                        "axis": null,
+                        "operands": []
+                      },
+                      {
+                        "kind": "multiply",
+                        "value": null,
+                        "axis": null,
+                        "operands": [
+                          {
+                            "kind": "axis",
+                            "value": null,
+                            "axis": "x0",
+                            "operands": []
+                          },
+                          {
+                            "kind": "size",
+                            "value": null,
+                            "axis": null,
+                            "operands": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x2",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "load",
+              "buffer": "b",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "add",
+                    "value": null,
+                    "axis": null,
+                    "operands": [
+                      {
+                        "kind": "constant",
+                        "value": 0,
+                        "axis": null,
+                        "operands": []
+                      },
+                      {
+                        "kind": "multiply",
+                        "value": null,
+                        "axis": null,
+                        "operands": [
+                          {
+                            "kind": "axis",
+                            "value": null,
+                            "axis": "x1",
+                            "operands": []
+                          },
+                          {
+                            "kind": "size",
+                            "value": null,
+                            "axis": null,
+                            "operands": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x2",
+                    "operands": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 14,
+            "guard_line": 29
+          },
+          {
+            "name": "x1",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 23,
+            "guard_line": 35
+          },
+          {
+            "name": "x2",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 38,
+            "guard_line": 47
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "multiply",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "axis",
+                      "value": null,
+                      "axis": "x0",
+                      "operands": []
+                    },
+                    {
+                      "kind": "size",
+                      "value": null,
+                      "axis": null,
+                      "operands": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x1",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [
+          "x2"
+        ],
+        "reduction_order": "preserve",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "add",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "constant",
+                      "value": 0,
+                      "axis": null,
+                      "operands": []
+                    },
+                    {
+                      "kind": "multiply",
+                      "value": null,
+                      "axis": null,
+                      "operands": [
+                        {
+                          "kind": "axis",
+                          "value": null,
+                          "axis": "x0",
+                          "operands": []
+                        },
+                        {
+                          "kind": "size",
+                          "value": null,
+                          "axis": null,
+                          "operands": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x2",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": null,
+            "strides": {
+              "x0": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "multiply",
+                    "value": null,
+                    "axis": null,
+                    "operands": [
+                      {
+                        "kind": "constant",
+                        "value": 1,
+                        "axis": null,
+                        "operands": []
+                      },
+                      {
+                        "kind": "size",
+                        "value": null,
+                        "axis": null,
+                        "operands": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              "x1": {
+                "kind": "constant",
+                "value": 0,
+                "axis": null,
+                "operands": []
+              },
+              "x2": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 41
+          },
+          {
+            "buffer": "b",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "add",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "constant",
+                      "value": 0,
+                      "axis": null,
+                      "operands": []
+                    },
+                    {
+                      "kind": "multiply",
+                      "value": null,
+                      "axis": null,
+                      "operands": [
+                        {
+                          "kind": "axis",
+                          "value": null,
+                          "axis": "x1",
+                          "operands": []
+                        },
+                        {
+                          "kind": "size",
+                          "value": null,
+                          "axis": null,
+                          "operands": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x2",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": null,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 0,
+                "axis": null,
+                "operands": []
+              },
+              "x1": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "multiply",
+                    "value": null,
+                    "axis": null,
+                    "operands": [
+                      {
+                        "kind": "constant",
+                        "value": 1,
+                        "axis": null,
+                        "operands": []
+                      },
+                      {
+                        "kind": "size",
+                        "value": null,
+                        "axis": null,
+                        "operands": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              "x2": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 43
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "add",
+                  "value": null,
+                  "axis": null,
+                  "operands": [
+                    {
+                      "kind": "constant",
+                      "value": 0,
+                      "axis": null,
+                      "operands": []
+                    },
+                    {
+                      "kind": "multiply",
+                      "value": null,
+                      "axis": null,
+                      "operands": [
+                        {
+                          "kind": "axis",
+                          "value": null,
+                          "axis": "x0",
+                          "operands": []
+                        },
+                        {
+                          "kind": "size",
+                          "value": null,
+                          "axis": null,
+                          "operands": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x1",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": null,
+            "strides": {
+              "x0": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "multiply",
+                    "value": null,
+                    "axis": null,
+                    "operands": [
+                      {
+                        "kind": "constant",
+                        "value": 1,
+                        "axis": null,
+                        "operands": []
+                      },
+                      {
+                        "kind": "size",
+                        "value": null,
+                        "axis": null,
+                        "operands": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              "x1": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              },
+              "x2": {
+                "kind": "constant",
+                "value": 0,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 33
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          17,
+          18,
+          23,
+          24,
+          25,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      },
+      "v02_ir_sha256": "48712010a2b0c7308c564b77acf06283cd697f501a91756ba625929146f14658",
+      "v02_operation": "unknown",
+      "v02_expression_correct": null
+    },
+    {
+      "ir_sha256": "9921444b31a252687b267b14b60401270e45d8b433907cccb817aee78ee45d00",
+      "expected_operation": "matrix_multiplication",
+      "expected_expression": null,
+      "heuristic": "matrix_multiplication",
+      "operation": "unknown",
+      "class_correct": false,
+      "expression_correct": null,
+      "reason": "Unsupported induction step",
+      "trace": {
+        "edges": [
+          {
+            "from": "s5",
+            "to": "s7",
+            "line": 4
+          },
+          {
+            "from": "s5",
+            "to": "s8",
+            "line": 4
+          },
+          {
+            "from": "s7",
+            "to": "s15",
+            "line": 12
+          },
+          {
+            "from": "s15",
+            "to": "s23",
+            "line": 19
+          },
+          {
+            "from": "s23",
+            "to": "s28",
+            "line": 25
+          },
+          {
+            "from": "s18",
+            "to": "s8",
+            "line": 29
+          },
+          {
+            "from": "s18",
+            "to": "s15",
+            "line": 29
+          },
+          {
+            "from": "s26",
+            "to": "s18",
+            "line": 35
+          },
+          {
+            "from": "s26",
+            "to": "s23",
+            "line": 35
+          },
+          {
+            "from": "s28",
+            "to": "s28",
+            "line": 48
+          },
+          {
+            "from": "s28",
+            "to": "s26",
+            "line": 48
+          }
+        ],
+        "loop_carried": [
+          {
+            "phi": "%s16",
+            "line": 14,
+            "incoming": {
+              "value": "%s17",
+              "predecessor": "s18"
+            },
+            "producer_line": 27,
+            "producer_opcode": "add"
+          },
+          {
+            "phi": "%s24",
+            "line": 23,
+            "incoming": {
+              "value": "%s25",
+              "predecessor": "s26"
+            },
+            "producer_line": 33,
+            "producer_opcode": "add"
+          },
+          {
+            "phi": "%s33",
+            "line": 37,
+            "incoming": {
+              "value": "%s34",
+              "predecessor": "s28"
+            },
+            "producer_line": 39,
+            "producer_opcode": "add"
+          },
+          {
+            "phi": "%s35",
+            "line": 38,
+            "incoming": {
+              "value": "%s31",
+              "predecessor": "s28"
+            },
+            "producer_line": 46,
+            "producer_opcode": "fadd"
+          }
+        ],
+        "pointer_operations": [
+          {
+            "line": 17,
+            "block": "s15",
+            "op": "getelementptr",
+            "ir": "%s21 = getelementptr float, ptr %s1, i64 %s19",
+            "pointer": "%s1",
+            "indices": [
+              "%s19"
+            ]
+          },
+          {
+            "line": 18,
+            "block": "s15",
+            "op": "getelementptr",
+            "ir": "%s22 = getelementptr inbounds float, ptr %s3, i64 %s20",
+            "pointer": "%s3",
+            "indices": [
+              "%s20"
+            ]
+          },
+          {
+            "line": 24,
+            "block": "s23",
+            "op": "getelementptr",
+            "ir": "%s27 = getelementptr float, ptr %s2, i64 %s24",
+            "pointer": "%s2",
+            "indices": [
+              "%s24"
+            ]
+          },
+          {
+            "line": 31,
+            "block": "s26",
+            "op": "getelementptr",
+            "ir": "%s30 = getelementptr inbounds float, ptr %s22, i64 %s24",
+            "pointer": "%s22",
+            "indices": [
+              "%s24"
+            ]
+          },
+          {
+            "line": 32,
+            "block": "s26",
+            "op": "store",
+            "ir": "store float %s31, ptr %s30, align 4",
+            "pointer": "%s30",
+            "indices": []
+          },
+          {
+            "line": 40,
+            "block": "s28",
+            "op": "getelementptr",
+            "ir": "%s36 = getelementptr float, ptr %s21, i64 %s34",
+            "pointer": "%s21",
+            "indices": [
+              "%s34"
+            ]
+          },
+          {
+            "line": 41,
+            "block": "s28",
+            "op": "load",
+            "ir": "%s37 = load float, ptr %s36, align 4",
+            "pointer": "%s36",
+            "indices": []
+          },
+          {
+            "line": 43,
+            "block": "s28",
+            "op": "getelementptr",
+            "ir": "%s39 = getelementptr float, ptr %s27, i64 %s38",
+            "pointer": "%s27",
+            "indices": [
+              "%s38"
+            ]
+          },
+          {
+            "line": 44,
+            "block": "s28",
+            "op": "load",
+            "ir": "%s40 = load float, ptr %s39, align 4",
+            "pointer": "%s39",
+            "indices": []
+          }
+        ]
+      },
+      "scalar_ir": "define dso_local void @s0(ptr nocapture noundef readonly %s1, ptr nocapture noundef readonly %s2, ptr nocapture noundef writeonly %s3, i32 noundef %s4) local_unnamed_addr #0 {\ns5:\n%s6 = icmp sgt i32 %s4, 0\nbr i1 %s6, label %s7, label %s8\ns7:\n%s9 = zext nneg i32 %s4 to i64\n%s10 = zext nneg i32 %s4 to i64\n%s11 = zext nneg i32 %s4 to i64\n%s12 = zext nneg i32 %s4 to i64\n%s13 = zext nneg i32 %s4 to i64\n%s14 = zext nneg i32 %s4 to i64\nbr label %s15\ns15:\n%s16 = phi i64 [ 0, %s7 ], [ %s17, %s18 ]\n%s19 = mul nuw nsw i64 %s16, %s11\n%s20 = mul nuw nsw i64 %s16, %s12\n%s21 = getelementptr float, ptr %s1, i64 %s19\n%s22 = getelementptr inbounds float, ptr %s3, i64 %s20\nbr label %s23\ns8:\nret void\ns23:\n%s24 = phi i64 [ 0, %s15 ], [ %s25, %s26 ]\n%s27 = getelementptr float, ptr %s2, i64 %s24\nbr label %s28\ns18:\n%s17 = add nuw nsw i64 %s16, 1\n%s29 = icmp eq i64 %s17, %s13\nbr i1 %s29, label %s8, label %s15\ns26:\n%s30 = getelementptr inbounds float, ptr %s22, i64 %s24\nstore float %s31, ptr %s30, align 4\n%s25 = add nuw nsw i64 %s24, 1\n%s32 = icmp eq i64 %s25, %s14\nbr i1 %s32, label %s18, label %s23\ns28:\n%s33 = phi i64 [ %s9, %s23 ], [ %s34, %s28 ]\n%s35 = phi float [ 0.000000e+00, %s23 ], [ %s31, %s28 ]\n%s34 = add nsw i64 %s33, -1\n%s36 = getelementptr float, ptr %s21, i64 %s34\n%s37 = load float, ptr %s36, align 4\n%s38 = mul nsw i64 %s34, %s10\n%s39 = getelementptr float, ptr %s27, i64 %s38\n%s40 = load float, ptr %s39, align 4\n%s41 = fmul float %s37, %s40\n%s31 = fadd float %s35, %s41\n%s42 = icmp sgt i64 %s33, 1\nbr i1 %s42, label %s28, label %s26\n}",
+      "v02_ir_sha256": "9921444b31a252687b267b14b60401270e45d8b433907cccb817aee78ee45d00",
+      "v02_operation": "unknown",
+      "v02_expression_correct": null
+    },
+    {
+      "ir_sha256": "746b75326b3e357ea4dee6f7a06f6111c9cbf26ce5b6d1a8357fc11a213360d0",
+      "expected_operation": "unknown",
+      "expected_expression": null,
+      "heuristic": "unknown",
+      "operation": "unknown",
+      "class_correct": true,
+      "expression_correct": null,
+      "reason": "Unsupported instruction",
+      "v02_ir_sha256": "746b75326b3e357ea4dee6f7a06f6111c9cbf26ce5b6d1a8357fc11a213360d0",
+      "v02_operation": "unknown",
+      "v02_expression_correct": null
+    },
+    {
+      "ir_sha256": "226f46b9874b2802224961bdd94849e19c43118e899e3e19f2cb2f719ea2bf90",
+      "expected_operation": "unknown",
+      "expected_expression": null,
+      "heuristic": "unknown",
+      "operation": "unknown",
+      "class_correct": true,
+      "expression_correct": null,
+      "reason": "Unsupported instruction",
+      "v02_ir_sha256": "226f46b9874b2802224961bdd94849e19c43118e899e3e19f2cb2f719ea2bf90",
+      "v02_operation": "unknown",
+      "v02_expression_correct": null
+    },
+    {
+      "ir_sha256": "f8453a184011e0b7681ff4040ce59e02410240234efe77f813115475d67a22b7",
+      "expected_operation": "unknown",
+      "expected_expression": null,
+      "heuristic": "unknown",
+      "operation": "unknown",
+      "class_correct": true,
+      "expression_correct": null,
+      "reason": "Scalar result without recurrence",
+      "v02_ir_sha256": "f8453a184011e0b7681ff4040ce59e02410240234efe77f813115475d67a22b7",
+      "v02_operation": "unknown",
+      "v02_expression_correct": null
+    }
+  ],
+  "regressions": {
+    "exclusive-weighted": {
+      "ir_sha256": "e78adcb33cbdd0c6a371d4ae49d15704cb18c487a16875fb0a2feec1e4c38009",
+      "expected_operation": "prefix_sum",
+      "expected_expression": "s",
+      "heuristic": "unknown",
+      "operation": "prefix_sum",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "add",
+          "lhs": {
+            "kind": "accumulator"
+          },
+          "rhs": {
+            "kind": "multiply",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "constant",
+              "hexadecimal_f32": "0x1.0000000000000p+1"
+            }
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 11,
+            "guard_line": 20
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [
+          "x0"
+        ],
+        "reduction_order": "preserve",
+        "store_before_update": true,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 16
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 14
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      }
+    },
+    "scaled-difference": {
+      "ir_sha256": "5cc537c94ecd48abffc0f9e1eba427cd235caecdf1c38b3c8b94cdbd69790ccf",
+      "expected_operation": "elementwise",
+      "expected_expression": "(a-b)*4",
+      "heuristic": "unknown",
+      "operation": "elementwise",
+      "class_correct": true,
+      "expression_correct": true,
+      "reason": null,
+      "typed": {
+        "expression": {
+          "kind": "multiply",
+          "lhs": {
+            "kind": "subtract",
+            "lhs": {
+              "kind": "load",
+              "buffer": "a",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            },
+            "rhs": {
+              "kind": "load",
+              "buffer": "b",
+              "index": {
+                "kind": "add",
+                "value": null,
+                "axis": null,
+                "operands": [
+                  {
+                    "kind": "constant",
+                    "value": 0,
+                    "axis": null,
+                    "operands": []
+                  },
+                  {
+                    "kind": "axis",
+                    "value": null,
+                    "axis": "x0",
+                    "operands": []
+                  }
+                ]
+              }
+            }
+          },
+          "rhs": {
+            "kind": "constant",
+            "hexadecimal_f32": "0x1.0000000000000p+2"
+          }
+        },
+        "iteration_domain": [
+          {
+            "name": "x0",
+            "lower": 0,
+            "upper_n_offset": 0,
+            "step": 1,
+            "phi_line": 11,
+            "guard_line": 21
+          }
+        ],
+        "output_index": {
+          "kind": "add",
+          "value": null,
+          "axis": null,
+          "operands": [
+            {
+              "kind": "constant",
+              "value": 0,
+              "axis": null,
+              "operands": []
+            },
+            {
+              "kind": "axis",
+              "value": null,
+              "axis": "x0",
+              "operands": []
+            }
+          ]
+        },
+        "reduction_axes": [],
+        "reduction_order": "none",
+        "store_before_update": false,
+        "accesses": [
+          {
+            "buffer": "a",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 13
+          },
+          {
+            "buffer": "b",
+            "kind": "read",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 15
+          },
+          {
+            "buffer": "out",
+            "kind": "write",
+            "index": {
+              "kind": "add",
+              "value": null,
+              "axis": null,
+              "operands": [
+                {
+                  "kind": "constant",
+                  "value": 0,
+                  "axis": null,
+                  "operands": []
+                },
+                {
+                  "kind": "axis",
+                  "value": null,
+                  "axis": "x0",
+                  "operands": []
+                }
+              ]
+            },
+            "stride": 1,
+            "strides": {
+              "x0": {
+                "kind": "constant",
+                "value": 1,
+                "axis": null,
+                "operands": []
+              }
+            },
+            "line": 19
+          }
+        ],
+        "evidence_lines": [
+          3,
+          6,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "legality": [
+          "Disjoint ABI buffers",
+          "No FP reassociation assumed",
+          "Finite validation required"
+        ],
+        "unresolved": [
+          "Whole-program equivalence",
+          "Microarchitectural locality and aliasing beyond the ABI"
+        ]
+      }
+    },
+    "data-dependent-gather": {
+      "ir_sha256": "d39082f2623df3add0e9b658c4c9d2ea3d84e8058555778a281f5980a045b879",
+      "expected_operation": "unknown",
+      "expected_expression": null,
+      "heuristic": "unknown",
+      "operation": "unknown",
+      "class_correct": true,
+      "expression_correct": null,
+      "reason": "Unsupported instruction"
+    }
+  },
+  "native": {
+    "matrix-3-recorded-global": {
+      "operation": "matrix_multiplication",
+      "typed": false,
+      "mode": "recorded",
+      "selection_mode": "global",
+      "winner": "o3",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "15": 1.0,
+        "48": 1.0,
+        "95": 0.9495168326667056
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-1",
+        "n": 48,
+        "median_speedup": 4.196274332860642,
+        "minimum_speedup": 4.17930613947816,
+        "eligible": true
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Four-column register microtile; reuse A, keep k order",
+          "generation": "agent-assisted offline synthesis",
+          "parameters": {},
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "15": {
+              "round_speedups": [
+                2.6502458162000258,
+                3.147790274331096,
+                2.9973967047045,
+                2.582900648339352,
+                2.62693510913898
+              ],
+              "median_speedup": 2.6502458162000258,
+              "minimum_speedup": 2.582900648339352,
+              "median_absolute_deviation": 0.0673451678606738,
+              "maximum_speedup": 3.147790274331096,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            },
+            "48": {
+              "round_speedups": [
+                4.203014069962566,
+                4.193571244524607,
+                4.196274332860642,
+                4.17930613947816,
+                4.201858844031368
+              ],
+              "median_speedup": 4.196274332860642,
+              "minimum_speedup": 4.17930613947816,
+              "median_absolute_deviation": 0.005584511170726003,
+              "maximum_speedup": 4.203014069962566,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "95": {
+              "round_speedups": [
+                3.940888909136147,
+                3.586023305017842,
+                3.5267616371380326,
+                3.8204614367701524,
+                3.7124750449603194
+              ],
+              "median_speedup": 3.7124750449603194,
+              "minimum_speedup": 3.5267616371380326,
+              "median_absolute_deviation": 0.12645173994247738,
+              "maximum_speedup": 3.940888909136147,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            }
+          },
+          "speedup": {
+            "15": 2.6898486578907264,
+            "48": 4.197981817009478,
+            "95": 3.7120078994542616
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.3445
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 9,
+                "nonfinite_mismatches": 8
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 49,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 64,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 225,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 289,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 961,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1089,
+                "nonfinite_mismatches": 1089
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 3969,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 9409,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 48,
+                "seed": 9512,
+                "failed_elements": 2304,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 95,
+                "seed": 9543,
+                "failed_elements": 9025,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 256,
+                "seed": 9574,
+                "failed_elements": 65536,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 16,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 25,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 81,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 14,
+                "seed": 18101,
+                "failed_elements": 196,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 18154,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 47,
+                "seed": 18207,
+                "failed_elements": 2209,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 49,
+                "seed": 18260,
+                "failed_elements": 2401,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 94,
+                "seed": 18313,
+                "failed_elements": 8836,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 96,
+                "seed": 18366,
+                "failed_elements": 9216,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 1598542.125,
+            "max_relative_error": 21287677.94282981,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.3506
+        }
+      ],
+      "dispatch": {},
+      "seconds": 30.7981,
+      "benchmark_cpu": 0,
+      "contract": {
+        "language": "cpp",
+        "layout": "matrix",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "semantic_provenance": {
+        "source": "recorded artifact",
+        "inference": "not requested",
+        "evidence_check": "Recorded classification; typed fields use independent deterministic trace",
+        "lift_abstention": "Unsupported instruction"
+      },
+      "phase_seconds": {
+        "analysis": 0.4689351609995356,
+        "semantic_recovery": 0.0005593019996013027,
+        "candidate_generation": 2.2672000341117382e-05,
+        "compilation": 5.093090433005273,
+        "validation": 19.962324645997796,
+        "benchmark": 5.180260305000047,
+        "inference_http": null
+      },
+      "cost": {
+        "sizes": {},
+        "reason": "No accepted and reliably faster deployment path."
+      },
+      "diagnostics": [
+        {
+          "code": "SEMANTIC_INFORMATION_INSUFFICIENT",
+          "level": "CONFIRMED",
+          "detail": "Unsupported instruction",
+          "evidence": "Scalar LLVM trace and recovery status"
+        },
+        {
+          "code": "UNSUPPORTED_LIFT_PATTERN",
+          "level": "CONFIRMED",
+          "detail": "Unsupported instruction",
+          "evidence": "Scalar LLVM lift abstention"
+        },
+        {
+          "code": "MEASUREMENT_INSTABILITY",
+          "level": "CONFIRMED",
+          "detail": "alternative-1: At least one measured size exceeded the process-median variability gate..",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "DIFFERENTIAL_FAILURE",
+          "level": "CONFIRMED",
+          "detail": "negative: Differential test mismatch.",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "COMPILER_FALLBACK",
+          "level": "CONFIRMED",
+          "detail": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+          "evidence": "Final validated selection"
+        },
+        {
+          "code": "MICROARCHITECTURAL_CAUSE",
+          "level": "UNKNOWN",
+          "detail": "Cache, bandwidth and register pressure were not isolated by hardware counters.",
+          "evidence": "Performance counters not collected"
+        }
+      ]
+    },
+    "dot-strict": {
+      "operation": "dot_product",
+      "typed": true,
+      "mode": "hybrid",
+      "selection_mode": "global",
+      "winner": "o3",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "63": 1.0,
+        "1024": 1.0,
+        "16381": 0.9611418790776864
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-3",
+        "n": 16381,
+        "median_speedup": 1.014554954282835,
+        "minimum_speedup": 0.8135537545274555,
+        "eligible": false
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Ordered accumulation, unroll 2",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "ordered-unroll",
+            "unroll": 2
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.9770864484257159,
+                0.9779712562868422,
+                0.9784789208788828,
+                0.9676446805703677,
+                0.9929758838046926
+              ],
+              "median_speedup": 0.9779712562868422,
+              "minimum_speedup": 0.9676446805703677,
+              "median_absolute_deviation": 0.0008848078611263244,
+              "maximum_speedup": 0.9929758838046926,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.9074087232828633,
+                0.9281824535872668,
+                1.0083772704708123,
+                0.8536220637093875,
+                0.9974310552531116
+              ],
+              "median_speedup": 0.9281824535872668,
+              "minimum_speedup": 0.8536220637093875,
+              "median_absolute_deviation": 0.06924860166584479,
+              "maximum_speedup": 1.0083772704708123,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.8785261908609714,
+                0.726167377435526,
+                1.076219870277975,
+                1.0069505724744257,
+                1.0093356350327152
+              ],
+              "median_speedup": 1.0069505724744257,
+              "minimum_speedup": 0.726167377435526,
+              "median_absolute_deviation": 0.0692692978035494,
+              "maximum_speedup": 1.076219870277975,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.9772665683959921,
+            "1024": 0.9107852749963002,
+            "16381": 0.9509985474349688
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2939
+        },
+        {
+          "id": "alternative-2",
+          "strategy": "Ordered accumulation, unroll 4",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "ordered-unroll",
+            "unroll": 4
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.9791854892153075,
+                0.9797197150287139,
+                0.9792031485999751,
+                0.9793836587711114,
+                0.8225736652187517
+              ],
+              "median_speedup": 0.9792031485999751,
+              "minimum_speedup": 0.8225736652187517,
+              "median_absolute_deviation": 0.00018051017113629442,
+              "maximum_speedup": 0.9797197150287139,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.9996273381830078,
+                0.9346237181500757,
+                0.8391661403713296,
+                0.9980581226580124,
+                0.9116923456851423
+              ],
+              "median_speedup": 0.9346237181500757,
+              "minimum_speedup": 0.8391661403713296,
+              "median_absolute_deviation": 0.06343440450793669,
+              "maximum_speedup": 0.9996273381830078,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9964813459766169,
+                0.8853973040921683,
+                1.0093828197680066,
+                1.0014482494094625,
+                0.9355732826409551
+              ],
+              "median_speedup": 0.9964813459766169,
+              "minimum_speedup": 0.8853973040921683,
+              "median_absolute_deviation": 0.012901473791389728,
+              "maximum_speedup": 1.0093828197680066,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.979365996131043,
+            "1024": 0.9407028969168348,
+            "16381": 0.9827590499727887
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2967
+        },
+        {
+          "id": "alternative-3",
+          "strategy": "Ordered accumulation, unroll 8",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "ordered-unroll",
+            "unroll": 8
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.975329527046999,
+                0.9756672179669378,
+                0.979008744855967,
+                0.9754917736541159,
+                0.8310171216011781
+              ],
+              "median_speedup": 0.9754917736541159,
+              "minimum_speedup": 0.8310171216011781,
+              "median_absolute_deviation": 0.0001754443128219041,
+              "maximum_speedup": 0.979008744855967,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.9998136343658259,
+                0.9483310181619918,
+                1.0109408784031821,
+                0.9962791317837609,
+                0.9989574452644276
+              ],
+              "median_speedup": 0.9989574452644276,
+              "minimum_speedup": 0.9483310181619918,
+              "median_absolute_deviation": 0.0026783134806667164,
+              "maximum_speedup": 1.0109408784031821,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.8135537545274555,
+                0.9454208552297958,
+                1.0610414420547922,
+                1.014554954282835,
+                1.0229567839709095
+              ],
+              "median_speedup": 1.014554954282835,
+              "minimum_speedup": 0.8135537545274555,
+              "median_absolute_deviation": 0.0464864877719573,
+              "maximum_speedup": 1.0610414420547922,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.9754917736541159,
+            "1024": 0.9971714341690356,
+            "16381": 0.9692477162057344
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.3516
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1024,
+                "seed": 9512,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16381,
+                "seed": 9543,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16384,
+                "seed": 9574,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 62,
+                "seed": 18101,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 64,
+                "seed": 18154,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1023,
+                "seed": 18207,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1025,
+                "seed": 18260,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16380,
+                "seed": 18313,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16382,
+                "seed": 18366,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 2208923.25,
+            "max_relative_error": 1.7325000000000002e+40,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.2491
+        }
+      ],
+      "dispatch": {},
+      "seconds": 41.6622,
+      "benchmark_cpu": 0,
+      "contract": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      },
+      "semantic_provenance": {
+        "source": "deterministic",
+        "inference": "Skipped: deterministic computation resolved.",
+        "evidence_check": "deterministic trace",
+        "lift_abstention": null
+      },
+      "phase_seconds": {
+        "analysis": 0.4651371379986813,
+        "semantic_recovery": 0.0009007289991131984,
+        "candidate_generation": 0.00023303399939322844,
+        "compilation": 6.331812778002131,
+        "validation": 26.253598027002226,
+        "benchmark": 8.491098548000082,
+        "inference_http": null
+      },
+      "cost": {
+        "sizes": {},
+        "reason": "No accepted and reliably faster deployment path."
+      },
+      "diagnostics": [
+        {
+          "code": "FLOATING_ORDER_RESTRICTION",
+          "level": "CONFIRMED",
+          "detail": "The strict contract keeps the evidenced accumulation order.",
+          "evidence": "Strict contract, reduction axes and ordered lowering"
+        },
+        {
+          "code": "MEASUREMENT_INSTABILITY",
+          "level": "CONFIRMED",
+          "detail": "alternative-1: At least one measured size exceeded the process-median variability gate..",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "MEASUREMENT_INSTABILITY",
+          "level": "CONFIRMED",
+          "detail": "alternative-2: At least one measured size exceeded the process-median variability gate..",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "MEASUREMENT_INSTABILITY",
+          "level": "CONFIRMED",
+          "detail": "alternative-3: At least one measured size exceeded the process-median variability gate..",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "DIFFERENTIAL_FAILURE",
+          "level": "CONFIRMED",
+          "detail": "negative: Differential test mismatch.",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "COMPILER_FALLBACK",
+          "level": "CONFIRMED",
+          "detail": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+          "evidence": "Final validated selection"
+        },
+        {
+          "code": "MICROARCHITECTURAL_CAUSE",
+          "level": "UNKNOWN",
+          "detail": "Cache, bandwidth and register pressure were not isolated by hardware counters.",
+          "evidence": "Performance counters not collected"
+        }
+      ]
+    },
+    "dot-relaxed": {
+      "operation": "dot_product",
+      "typed": true,
+      "mode": "hybrid",
+      "selection_mode": "global",
+      "winner": "native",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "63": 0.9754917736541159,
+        "1024": 1.0,
+        "16381": 1.0
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-1",
+        "n": 16381,
+        "median_speedup": 2.947038342619168,
+        "minimum_speedup": 2.9413644559533316,
+        "eligible": false
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Relaxed four-lane sum with deterministic fold",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "multi-accumulator",
+            "lanes": 4
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                1.3305450906459437,
+                1.3791001111112497,
+                1.370207607213214,
+                1.3671674442603146,
+                1.331304034899156
+              ],
+              "median_speedup": 1.3671674442603146,
+              "minimum_speedup": 1.3305450906459437,
+              "median_absolute_deviation": 0.011932666850935192,
+              "maximum_speedup": 1.3791001111112497,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "1024": {
+              "round_speedups": [
+                2.8318518652553446,
+                3.060101792829314,
+                2.918655487024307,
+                2.8330358883531153,
+                2.1855249304042363
+              ],
+              "median_speedup": 2.8330358883531153,
+              "minimum_speedup": 2.1855249304042363,
+              "median_absolute_deviation": 0.08561959867119162,
+              "maximum_speedup": 3.060101792829314,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            },
+            "16381": {
+              "round_speedups": [
+                2.950645356746969,
+                2.9441611200646487,
+                2.9585939701269317,
+                2.9413644559533316,
+                2.947038342619168
+              ],
+              "median_speedup": 2.947038342619168,
+              "minimum_speedup": 2.9413644559533316,
+              "median_absolute_deviation": 0.003607014127800845,
+              "maximum_speedup": 2.9585939701269317,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            }
+          },
+          "speedup": {
+            "63": 1.3663862629254768,
+            "1024": 2.9177311378699855,
+            "16381": 2.9556863424994737
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 5.4375,
+            "max_relative_error": 6.6192608185782874e-06,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "relaxed",
+              "atol": 0.0001,
+              "rtol": 0.0001
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 5.4375,
+            "max_relative_error": 6.6192608185782874e-06,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "relaxed",
+              "atol": 0.0001,
+              "rtol": 0.0001
+            }
+          },
+          "compilation_seconds": 0.3013
+        },
+        {
+          "id": "alternative-2",
+          "strategy": "Ordered accumulation, unroll 2",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "ordered-unroll",
+            "unroll": 2
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.9770864484257159,
+                0.9860936158995355,
+                0.9774606778011998,
+                0.9754873927728884,
+                0.9776287653453032
+              ],
+              "median_speedup": 0.9774606778011998,
+              "minimum_speedup": 0.9754873927728884,
+              "median_absolute_deviation": 0.00037422937548392543,
+              "maximum_speedup": 0.9860936158995355,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.9239136056177123,
+                1.0775969449586997,
+                1.0303645992837702,
+                0.9730372778635553,
+                1.000190141838755
+              ],
+              "median_speedup": 1.000190141838755,
+              "minimum_speedup": 0.9239136056177123,
+              "median_absolute_deviation": 0.030174457445015124,
+              "maximum_speedup": 1.0775969449586997,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9999633038663076,
+                0.9973244906173581,
+                0.9746758270627833,
+                0.9999302641958181,
+                1.0003266546893317
+              ],
+              "median_speedup": 0.9999302641958181,
+              "minimum_speedup": 0.9746758270627833,
+              "median_absolute_deviation": 0.00039639049351358757,
+              "maximum_speedup": 1.0003266546893317,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.9772665683959921,
+            "1024": 1.0274840896815811,
+            "16381": 1.002539375027578
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "relaxed",
+              "atol": 0.0001,
+              "rtol": 0.0001
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "relaxed",
+              "atol": 0.0001,
+              "rtol": 0.0001
+            }
+          },
+          "compilation_seconds": 0.2939
+        },
+        {
+          "id": "alternative-3",
+          "strategy": "Ordered accumulation, unroll 4",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "ordered-unroll",
+            "unroll": 4
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.9792031485999751,
+                0.9882476126202986,
+                0.9794017206199185,
+                0.9793622708782115,
+                0.9788639782941717
+              ],
+              "median_speedup": 0.9793622708782115,
+              "minimum_speedup": 0.9788639782941717,
+              "median_absolute_deviation": 0.0001591222782363344,
+              "maximum_speedup": 0.9882476126202986,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.9972081896933412,
+                1.059285792377071,
+                0.9782604854292494,
+                1.0,
+                1.0000782843019198
+              ],
+              "median_speedup": 1.0,
+              "minimum_speedup": 0.9782604854292494,
+              "median_absolute_deviation": 0.0027918103066587596,
+              "maximum_speedup": 1.059285792377071,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9998532314906545,
+                1.0000734031078884,
+                1.0027583373828073,
+                0.9893776578549588,
+                0.9976171216292535
+              ],
+              "median_speedup": 0.9998532314906545,
+              "minimum_speedup": 0.9893776578549588,
+              "median_absolute_deviation": 0.002236109861400992,
+              "maximum_speedup": 1.0027583373828073,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.9793836587711114,
+            "1024": 1.0149384725996704,
+            "16381": 1.0023922391504647
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "relaxed",
+              "atol": 0.0001,
+              "rtol": 0.0001
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "relaxed",
+              "atol": 0.0001,
+              "rtol": 0.0001
+            }
+          },
+          "compilation_seconds": 0.4021
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1024,
+                "seed": 9512,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16381,
+                "seed": 9543,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16384,
+                "seed": 9574,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 62,
+                "seed": 18101,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 64,
+                "seed": 18154,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1023,
+                "seed": 18207,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1025,
+                "seed": 18260,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16380,
+                "seed": 18313,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16382,
+                "seed": 18366,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 2208923.25,
+            "max_relative_error": 1.7325000000000002e+40,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "relaxed",
+              "atol": 0.0001,
+              "rtol": 0.0001
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.3502
+        }
+      ],
+      "dispatch": {},
+      "seconds": 47.8431,
+      "benchmark_cpu": 0,
+      "contract": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "relaxed",
+        "atol": 0.0001,
+        "rtol": 0.0001
+      },
+      "semantic_provenance": {
+        "source": "deterministic",
+        "inference": "Skipped: deterministic computation resolved.",
+        "evidence_check": "deterministic trace",
+        "lift_abstention": null
+      },
+      "phase_seconds": {
+        "analysis": 0.6552786390002439,
+        "semantic_recovery": 0.00042474200017750263,
+        "candidate_generation": 0.00013541299995267764,
+        "compilation": 10.952570820005349,
+        "validation": 30.124748416999864,
+        "benchmark": 5.982925873999193,
+        "inference_http": null
+      },
+      "cost": {
+        "sizes": {},
+        "reason": "No accepted and reliably faster deployment path."
+      },
+      "diagnostics": [
+        {
+          "code": "MEASUREMENT_INSTABILITY",
+          "level": "CONFIRMED",
+          "detail": "alternative-1: At least one measured size exceeded the process-median variability gate..",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "MEASUREMENT_INSTABILITY",
+          "level": "CONFIRMED",
+          "detail": "alternative-2: At least one measured size exceeded the process-median variability gate..",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "MEASUREMENT_INSTABILITY",
+          "level": "CONFIRMED",
+          "detail": "alternative-3: At least one measured size exceeded the process-median variability gate..",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "DIFFERENTIAL_FAILURE",
+          "level": "CONFIRMED",
+          "detail": "negative: Differential test mismatch.",
+          "evidence": "Native candidate decision and recorded validation or timing"
+        },
+        {
+          "code": "SEARCH_DECISION",
+          "level": "CONFIRMED",
+          "detail": "Search budget reached.",
+          "evidence": "Bounded search trace"
+        },
+        {
+          "code": "COMPILER_FALLBACK",
+          "level": "CONFIRMED",
+          "detail": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+          "evidence": "Final validated selection"
+        },
+        {
+          "code": "MICROARCHITECTURAL_CAUSE",
+          "level": "UNKNOWN",
+          "detail": "Cache, bandwidth and register pressure were not isolated by hardware counters.",
+          "evidence": "Performance counters not collected"
+        }
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 import statistics
 
 from core.evaluate import SIZES
@@ -22,7 +23,7 @@ def dispatch_source(baseline, routes, language):
     parts.append(source_code(body, language))
     return "\n\n".join(parts)
 
-def choose_dispatch(tool, request, candidates, report, run):
+def choose_dispatch(tool, request, candidates, report, run, time_benchmark=nullcontext):
     sizes = SIZES[request.contract.layout]
     baselines = [c for c in candidates if c["id"] in {"o3", "native"} and c.get("benchmark")]
     prior = report.get("winner")
@@ -65,7 +66,8 @@ def choose_dispatch(tool, request, candidates, report, run):
         return
     trial_rows = {c["id"]: c for c in [*baselines, *routes.values(), dispatched]}
     paired_sizes = sorted({*sizes, *policy["holdout_sizes"]})
-    trials, failures, schedule = interleave(tool, request.contract, list(trial_rows.values()), paired_sizes, order_seed=76111)
+    with time_benchmark():
+        trials, failures, schedule = interleave(tool, request.contract, list(trial_rows.values()), paired_sizes, order_seed=76111)
     policy.update(trial_schedule=schedule, trials=trials, trial_failures=failures)
     if failures:
         dispatched.update(status="INCONCLUSIVE", reason="Dispatcher trial process failed.")
