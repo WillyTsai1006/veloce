@@ -35,10 +35,13 @@ int main(int argc, char** argv) {
         if (form == 2 && i % 7 == 0) x[i] = i % 2 ? -0.f : 0.f;
         if (form == 3 && i % 7 == 0) x[i] = std::numeric_limits<float>::infinity();
         if (form == 3 && i % 7 == 1) y[i] = std::numeric_limits<float>::quiet_NaN();
+        if (form == 4) { x[i] = i % 2 ? -x[i]*1.e4f : x[i]*1.e-4f; }
+        if (form == 5) { x[i] = i % 3 ? x[i] : -0.f; y[i] = i % 5 ? y[i] : 0.f; }
     }
     if (!bench) {
         const auto aa = a, bb = b;
         kernel(x, y, z, n);
+        if (form == 5) kernel(x, y, z, n);
         if (std::memcmp(a.data(), aa.data(), a.size() * sizeof(float)) ||
             std::memcmp(b.data(), bb.data(), b.size() * sizeof(float))) return 4;
         for (int i = 0; i < 8; ++i)

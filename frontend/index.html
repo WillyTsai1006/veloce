@@ -55,6 +55,7 @@
         <details>
           <summary>Optimization controls</summary>
           <div class="form-grid">
+            <label>Selection policy<select id="selection"><option value="global">Global · every measured size</option><option value="adaptive">Adaptive · retested exact sizes</option></select></label>
             <label>Alternative candidate budget<input id="budget" type="number" min="0" max="8" value="3"></label>
             <label>Refinement rounds<input id="rounds" type="number" min="0" max="3" value="3"></label>
             <label>Inference attempt budget<input id="inferences" type="number" min="1" max="9" value="5"></label>

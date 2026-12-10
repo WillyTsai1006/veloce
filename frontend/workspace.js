@@ -98,7 +98,7 @@ function loadExample() {
 }
 
 function analysisPanel() {
-  const views = {llvm_ir: "LLVM IR", assembly: "Assembly", features: "Static features", remarks: "Compiler remarks"};
+  const views = {llvm_ir: "LLVM IR", assembly: "Assembly", features: "Static features", structure: "Structural analysis", structural_ir: "Scalar IR evidence", remarks: "Compiler remarks"};
   const controls = node("div", undefined, "subtabs");
   for (const [id, label] of Object.entries(views)) {
     const button = node("button", label, "secondary");
@@ -108,6 +108,13 @@ function analysisPanel() {
   }
   output.append(controls);
   const value = report.analysis[analysisView];
+  if (analysisView === "structure" && value) {
+    output.append(keyValues([["Basic blocks", Object.keys(value.blocks).length],
+      ["Control-flow edges", value.edges.length], ["Dominance back-edge candidates", value.back_edges.length],
+      ["Loop-carried values", value.loop_carried.length], ["Pointers tracked", value.pointer_operations.length]]),
+      note("Line references point to Scalar IR evidence. Vector-width lines point to normalized optimized IR."));
+  }
+
   if (analysisView === "features") output.append(note("Text heuristics derived from compiler IR. Dependencies and memory patterns are hints."));
   output.append(code(typeof value === "string" ? (value || "Clang emitted no vectorization remark.") : json(value)));
 }
@@ -124,6 +131,15 @@ function semanticPanel() {
       ["Unknowns", semantic.unknowns.join(" ") || "None reported"],
     ]));
   if (report.recorded_provenance) output.append(note(report.recorded_provenance.method));
+  if (semantic.schema_version === "2.0") {
+    const c = semantic.computation;
+    if (c) {
+      const details = node("details");
+      details.append(node("summary", "Typed expression and legality"),
+        code(json(c)));
+      output.append(details);
+    } else output.append(note("Semantic IR v2 has no resolved typed computation for this input."));
+  }
   if (semantic.hypotheses.length) {
     output.append(table(["Hypothesis", "Self-reported score", "Evidence"], semantic.hypotheses.map(
       (h) => [operationName(h.operation), round(h.confidence), h.evidence.join("; ")])));
@@ -158,6 +174,22 @@ function candidatePanel() {
     return;
   }
   output.append(note(report.selection_reason));
+  if (report.search) {
+    const search = node("details");
+    search.append(node("summary", "Bounded search space and decisions"), code(json(report.search)));
+    output.append(search);
+  }
+  if (report.dispatch) {
+    const dispatch = report.dispatch;
+    output.append(keyValues([["Selection mode", "Adaptive"], ["Active exact-size routes",
+      Object.entries(dispatch.routes).map(([n, id]) => `n=${n} → ${id}`).join(", ") || "Compiler for all sizes"],
+      ["Fallback", dispatch.fallback || "None"], ["Independent retest sizes", dispatch.holdout_sizes?.join(", ") || "Unavailable"]]));
+    if (dispatch.measurements) {
+      const evidence = node("details");
+      evidence.append(node("summary", "Dispatcher overhead and independent retest"), code(json(dispatch.measurements)));
+      output.append(evidence);
+    }
+  }
   output.append(table(["Candidate", "Provenance", "Status"], candidates.map((c) => {
     const name = node("button", c.id, "secondary");
     name.setAttribute("aria-pressed", c.id === selectedCandidate);
@@ -174,6 +206,7 @@ function candidatePanel() {
       ["Validation", validation ? `${validation.tested - validation.failed_cases}/${validation.tested} cases passed` : "Unavailable"],
       ["Max absolute / relative error", validation ? `${scientific(validation.max_absolute_error)} / ${scientific(validation.max_relative_error)}` : "Unavailable"],
       ["Assumptions", candidate.assumptions.join(", ") || "Original contract"],
+      ["Search parameters", Object.entries(candidate.parameters || {}).map(([key,value]) => `${key}=${value}`).join(", ") || "Baseline"],
     ]));
   if (candidate.reason) output.append(note(candidate.reason));
   if (candidate.compile_diagnostics) output.append(code(candidate.compile_diagnostics));
@@ -238,6 +271,15 @@ function benchmarkPanel() {
     output.append(note("No completed native benchmark for this run."));
     return;
   }
+  if (report.benchmark_sessions?.length) {
+    const rounds = report.benchmark_sessions.at(-1);
+    const details = node("details");
+    details.append(node("summary", "Interleaved rounds and paired uncertainty"),
+      note(`${rounds.process_rounds} independent rounds per size. Process medians are paired against the fastest optimized compiler in that round. Minimum ratio and cross-round gate are used conservatively.`),
+      code(json({pinned_cpu: report.benchmark_affinity_cpu, execution_order: rounds.execution_order,
+        paired: Object.fromEntries(evaluated.filter(c=>c.paired).map(c=>[c.id,c.paired]))})));
+    output.append(details);
+  }
   output.append(node("h3", `Selected: ${report.winner || "none"}`), note(report.selection_reason));
   const canvas = node("canvas");
   canvas.setAttribute("aria-label", "Median kernel latency versus input size on a logarithmic latency axis");
@@ -286,7 +328,7 @@ async function run(optimize) {
         atol: Number(byId("atol").value), rtol: Number(byId("rtol").value),
       },
       mode: byId("mode").value, budget: Number(byId("budget").value), rounds: Number(byId("rounds").value),
-      inference_budget: Number(byId("inferences").value), timeout: Number(byId("timeout").value),
+      inference_budget: Number(byId("inferences").value), selection: byId("selection").value, timeout: Number(byId("timeout").value),
       negative_control: byId("negative").checked,
     };
     const {job} = await fetchJson(`/api/run?optimize=${optimize}`, {

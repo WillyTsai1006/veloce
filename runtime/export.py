@@ -44,6 +44,8 @@ def bundle(report):
         "validation_cases": holdout_cases(Contract.model_validate(contract)), "benchmark_seed": 71357,
         "total_seconds": report["total_seconds"], "provider_requests": report["inference"],
         "selection_reason": report.get("selection_reason"),
+        "selection_mode": report.get("selection_mode", "global"),
+        "dispatch": {k: info for k, info in report.get("dispatch", {}).items() if k in {"routes", "fallback", "reason"}},
     }
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
         archive.writestr("original." + extension, report["original_source"])

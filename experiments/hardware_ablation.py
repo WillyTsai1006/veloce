@@ -4,29 +4,29 @@ from pathlib import Path
 from unittest.mock import patch
 
 from core.schema import Request
-from core.semantics import templates
+from core.search import generate
 from examples.dataset import dataset
 from runtime.export import as_json
 from runtime.pipeline import pipeline
 
-def without_synthesis_features(semantic, hardware):
+def without_synthesis_features(semantic, hardware, sizes):
     masked = deepcopy(hardware)
     masked["cpu"]["cache"] = []
     masked["cpu"]["isa"] = []
-    return templates(semantic, masked)
+    return generate(semantic, masked, sizes)
 
 def run():
     cases = dataset()
     experiments = []
-    for number in (1, 2, 3):
+    for number in (1, 2):
         case_id = f"matrix_multiplication-{number}"
         case = cases[case_id]
         req = Request(source=case["source"], contract=case["contract"], budget=1)
         order = ("aware", "masked") if number % 2 else ("masked", "aware")
         results = {}
         for mode in order:
-            generator = templates if mode == "aware" else without_synthesis_features
-            with patch("runtime.pipeline.templates", generator):
+            generator = generate if mode == "aware" else without_synthesis_features
+            with patch("runtime.pipeline.generate", generator):
                 report = pipeline(req)
             candidate = next(c for c in report["candidates"] if c["id"] == "alternative-1")
             results[mode] = {
@@ -39,7 +39,9 @@ def run():
         experiments.append({"case": case_id, "order": order, "results": results,
                             "masked_over_aware_median": ratios})
         print(case_id, ratios, flush=True)
-    Path("results/hardware_ablation.json").write_text(as_json({
+    destination = Path("results/v0.2/hardware_ablation.json")
+    destination.parent.mkdir(exist_ok=True, parents=True)
+    destination.write_text(as_json({
         "study": "Hide cache and ISA only from deterministic matrix-template synthesis. Native flags, source, ABI, runner and validation held constant.",
         "selection": "Per-case sequential pair with alternating order. Cloud timing noise remains.",
         "cases": experiments,

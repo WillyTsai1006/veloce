@@ -1,0 +1,4345 @@
+{
+  "protocol": {
+    "rounds": 5,
+    "margin_ratio": 1.07,
+    "max_process_run_ratio": 1.12,
+    "input_seed": 71357,
+    "paired_order_seed": 21851,
+    "independence_caveat": "Minimum observed paired ratio is a conservative order statistic. Shared host noise can correlate rounds."
+  },
+  "live": {
+    "status": "BLOCKED",
+    "reason": "No configured authorized provider used."
+  },
+  "asan_probe": {
+    "status": "UNVERIFIED",
+    "stage": "COMPILE_FAILED",
+    "diagnostics": "/usr/bin/ld: cannot find /workspace/llvm19/usr/lib/llvm-19/lib/clang/19/lib/x86_64-pc-linux-gnu/libclang_rt.asan_static.a: No such file or directory\n/usr/bin/ld: cannot find /workspace/llvm19/usr/lib/llvm-19/lib/clang/19/lib/x86_64-pc-linux-gnu/libclang_rt.asan.a: No such file or directory\n/usr/bin/ld: cannot find /workspace/llvm19/usr/lib/llvm-19/lib/clang/19/lib/x86_64-pc-linux-gnu/libclang_rt.asan_cxx.a: No such file or directory\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)"
+  },
+  "original_suite": {
+    "elementwise-1": {
+      "operation": "elementwise",
+      "typed": true,
+      "mode": "recorded",
+      "selection_mode": "global",
+      "winner": "o3",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "63": 1.0,
+        "1024": 0.7245470593211158,
+        "16381": 1.0
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-2",
+        "n": 63,
+        "median_speedup": 1.2186487695490653,
+        "minimum_speedup": 1.1506657157032996,
+        "eligible": false
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Four-way elementwise unroll, preserving strict operations",
+          "generation": "agent-assisted offline synthesis",
+          "parameters": {},
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.5991904792662447,
+                0.6007857142857143,
+                0.5464476883536562,
+                0.5998361212922426,
+                0.7209000933118839
+              ],
+              "median_speedup": 0.5998361212922426,
+              "minimum_speedup": 0.5464476883536562,
+              "maximum_speedup": 0.7209000933118839,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.902060203994767,
+                0.8494080082298138,
+                0.8488218124695905,
+                0.8685709085633619,
+                0.8777378141290292
+              ],
+              "median_speedup": 0.8685709085633619,
+              "minimum_speedup": 0.8488218124695905,
+              "maximum_speedup": 0.902060203994767,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9619518714479196,
+                0.9930566640052764,
+                0.9680597321908091,
+                0.955000630646992,
+                1.0184042551054042
+              ],
+              "median_speedup": 0.9680597321908091,
+              "minimum_speedup": 0.955000630646992,
+              "maximum_speedup": 1.0184042551054042,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.5992334969642166,
+            "1024": 0.873529803014767,
+            "16381": 0.9923706296064162
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.294
+        },
+        {
+          "id": "alternative-2",
+          "strategy": "Indexed expression, vector width hint 8",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "vector-hint",
+            "lanes": 8,
+            "interleave": 1,
+            "tail": "compiler"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                1.1506657157032996,
+                1.300560761708447,
+                1.1547916043846536,
+                1.2186487695490653,
+                1.3790794687647911
+              ],
+              "median_speedup": 1.2186487695490653,
+              "minimum_speedup": 1.1506657157032996,
+              "maximum_speedup": 1.3790794687647911,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            },
+            "1024": {
+              "round_speedups": [
+                0.6925369955162117,
+                0.7491786586373367,
+                0.7172526936153594,
+                0.8553227830043085,
+                0.7647082243821287
+              ],
+              "median_speedup": 0.7491786586373367,
+              "minimum_speedup": 0.6925369955162117,
+              "maximum_speedup": 0.8553227830043085,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.8705446803049909,
+                0.8943648471518171,
+                0.9536944802768074,
+                0.9611098419008453,
+                0.9742767726127777
+              ],
+              "median_speedup": 0.9536944802768074,
+              "minimum_speedup": 0.8705446803049909,
+              "maximum_speedup": 0.9742767726127777,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 1.1537058594638476,
+            "1024": 0.7523466781870838,
+            "16381": 0.9534172479526843
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.301
+        },
+        {
+          "id": "alternative-3",
+          "strategy": "Indexed expression, vector width hint 4",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "vector-hint",
+            "lanes": 4,
+            "interleave": 2,
+            "tail": "compiler"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.9290912756529587,
+                0.9303382470918573,
+                0.879625589209488,
+                0.878458682200211,
+                1.1136241993594875
+              ],
+              "median_speedup": 0.9290912756529587,
+              "minimum_speedup": 0.878458682200211,
+              "maximum_speedup": 1.1136241993594875,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.620214201016821,
+                0.5215225003493482,
+                0.6340771939540283,
+                0.5995597503161267,
+                0.6352072767946949
+              ],
+              "median_speedup": 0.620214201016821,
+              "minimum_speedup": 0.5215225003493482,
+              "maximum_speedup": 0.6352072767946949,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.86011762437983,
+                0.8520268418241578,
+                0.9512648713679226,
+                0.9689811380205238,
+                0.97452472455135
+              ],
+              "median_speedup": 0.9512648713679226,
+              "minimum_speedup": 0.8520268418241578,
+              "maximum_speedup": 0.97452472455135,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.9266213543747504,
+            "1024": 0.6051149758385591,
+            "16381": 0.954164874767494
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2532
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 2,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 3,
+                "nonfinite_mismatches": 2
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 7,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 8,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 15,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 16,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 17,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 31,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 33,
+                "nonfinite_mismatches": 10
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 63,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 97,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1024,
+                "seed": 9512,
+                "failed_elements": 1024,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16381,
+                "seed": 9543,
+                "failed_elements": 16381,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16384,
+                "seed": 9574,
+                "failed_elements": 16384,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 2,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 5,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 9,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 62,
+                "seed": 18101,
+                "failed_elements": 62,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 64,
+                "seed": 18154,
+                "failed_elements": 64,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1023,
+                "seed": 18207,
+                "failed_elements": 1023,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1025,
+                "seed": 18260,
+                "failed_elements": 1025,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16380,
+                "seed": 18313,
+                "failed_elements": 16380,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16382,
+                "seed": 18366,
+                "failed_elements": 16382,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 3967773310876.0,
+            "max_relative_error": 1.7325000000000002e+40,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.2429
+        }
+      ],
+      "dispatch": {},
+      "seconds": 19.724,
+      "benchmark_cpu": 0
+    },
+    "elementwise-2": {
+      "operation": "elementwise",
+      "typed": false,
+      "mode": "recorded",
+      "selection_mode": "global",
+      "winner": "o3",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "63": 1.0,
+        "1024": 0.9589473685366048,
+        "16381": 0.8091201143413458
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-1",
+        "n": 1024,
+        "median_speedup": 1.1602760245381953,
+        "minimum_speedup": 0.9757475583803596,
+        "eligible": false
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Four-way elementwise unroll, preserving strict operations",
+          "generation": "agent-assisted offline synthesis",
+          "parameters": {},
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.7607926143845489,
+                0.7586800852933574,
+                0.7603937313819454,
+                0.7577765511718916,
+                0.7579985144038238
+              ],
+              "median_speedup": 0.7586800852933574,
+              "minimum_speedup": 0.7577765511718916,
+              "maximum_speedup": 0.7607926143845489,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                1.1387102488400198,
+                0.9757475583803596,
+                1.1602760245381953,
+                1.1693390048907832,
+                1.1702624692231987
+              ],
+              "median_speedup": 1.1602760245381953,
+              "minimum_speedup": 0.9757475583803596,
+              "maximum_speedup": 1.1702624692231987,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9596556291877781,
+                0.9336304846898069,
+                0.9546245062378853,
+                0.9464015448567403,
+                0.8960433870526829
+              ],
+              "median_speedup": 0.9464015448567403,
+              "minimum_speedup": 0.8960433870526829,
+              "maximum_speedup": 0.9596556291877781,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.7587127850496012,
+            "1024": 1.163102458541219,
+            "16381": 0.9442086904676699
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.3022
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 2,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 3,
+                "nonfinite_mismatches": 2
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 7,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 8,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 15,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 16,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 17,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 31,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 33,
+                "nonfinite_mismatches": 10
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 63,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 97,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1024,
+                "seed": 9512,
+                "failed_elements": 1024,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16381,
+                "seed": 9543,
+                "failed_elements": 16381,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16384,
+                "seed": 9574,
+                "failed_elements": 16384,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 2,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 5,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 9,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 62,
+                "seed": 18101,
+                "failed_elements": 62,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 64,
+                "seed": 18154,
+                "failed_elements": 64,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1023,
+                "seed": 18207,
+                "failed_elements": 1023,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1025,
+                "seed": 18260,
+                "failed_elements": 1025,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16380,
+                "seed": 18313,
+                "failed_elements": 16380,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16382,
+                "seed": 18366,
+                "failed_elements": 16382,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 3967773310876.0,
+            "max_relative_error": 1.7325000000000002e+40,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.2532
+        }
+      ],
+      "dispatch": {},
+      "seconds": 16.6079,
+      "benchmark_cpu": 0
+    },
+    "elementwise-3": {
+      "operation": "elementwise",
+      "typed": true,
+      "mode": "recorded",
+      "selection_mode": "global",
+      "winner": "o3",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "63": 1.0,
+        "1024": 0.8348273331745826,
+        "16381": 1.0
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-2",
+        "n": 63,
+        "median_speedup": 1.0826845187369776,
+        "minimum_speedup": 0.6411249654218533,
+        "eligible": false
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Four-way elementwise unroll, preserving strict operations",
+          "generation": "agent-assisted offline synthesis",
+          "parameters": {},
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.5257665785896143,
+                0.5990609055068475,
+                0.5988029324376696,
+                0.5836023991695869,
+                0.6003540344514959
+              ],
+              "median_speedup": 0.5988029324376696,
+              "minimum_speedup": 0.5257665785896143,
+              "maximum_speedup": 0.6003540344514959,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.8891993214263315,
+                1.1835544758635543,
+                1.0124105674234989,
+                0.8740949874764828,
+                0.7352253972917826
+              ],
+              "median_speedup": 0.8891993214263315,
+              "minimum_speedup": 0.7352253972917826,
+              "maximum_speedup": 1.1835544758635543,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9383148929406264,
+                0.9713195088207984,
+                0.9349423667760491,
+                0.9654355823011473,
+                0.92898020235765
+              ],
+              "median_speedup": 0.9383148929406264,
+              "minimum_speedup": 0.92898020235765,
+              "maximum_speedup": 0.9713195088207984,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.5959544227307791,
+            "1024": 0.9743952015061692,
+            "16381": 0.9490845950462514
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.4106
+        },
+        {
+          "id": "alternative-2",
+          "strategy": "Indexed expression, vector width hint 8",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "vector-hint",
+            "lanes": 8,
+            "interleave": 1,
+            "tail": "compiler"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                1.0860668931583881,
+                1.1499214835028528,
+                1.0826845187369776,
+                0.9612488761915066,
+                0.6411249654218533
+              ],
+              "median_speedup": 1.0826845187369776,
+              "minimum_speedup": 0.6411249654218533,
+              "maximum_speedup": 1.1499214835028528,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                1.1795795991686242,
+                1.3175406442407103,
+                0.8553358238608932,
+                0.9795376795326164,
+                0.978040460247466
+              ],
+              "median_speedup": 0.9795376795326164,
+              "minimum_speedup": 0.8553358238608932,
+              "maximum_speedup": 1.3175406442407103,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9217717451115367,
+                0.9378657701812275,
+                0.9281680988050834,
+                0.9750152654233636,
+                0.880110389402617
+              ],
+              "median_speedup": 0.9281680988050834,
+              "minimum_speedup": 0.880110389402617,
+              "maximum_speedup": 0.9750152654233636,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 1.0818423090805316,
+            "1024": 1.1228569985962102,
+            "16381": 0.9288766708626514
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2945
+        },
+        {
+          "id": "alternative-3",
+          "strategy": "Indexed expression, vector width hint 4",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "vector-hint",
+            "lanes": 4,
+            "interleave": 2,
+            "tail": "compiler"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.9321625530286417,
+                0.9321625530286417,
+                1.0342879149976911,
+                1.0349545961624276,
+                0.8807397871936158
+              ],
+              "median_speedup": 0.9321625530286417,
+              "minimum_speedup": 0.8807397871936158,
+              "maximum_speedup": 1.0349545961624276,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.7297025630710692,
+                0.8495024058679125,
+                0.755636870086114,
+                0.33386089736921903,
+                0.5441660057913775
+              ],
+              "median_speedup": 0.7297025630710692,
+              "minimum_speedup": 0.33386089736921903,
+              "maximum_speedup": 0.8495024058679125,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9682926830374384,
+                0.9506740039429823,
+                0.8896259397533587,
+                0.9634937394835581,
+                0.9488165135306988
+              ],
+              "median_speedup": 0.9506740039429823,
+              "minimum_speedup": 0.8896259397533587,
+              "maximum_speedup": 0.9682926830374384,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.9327877672126452,
+            "1024": 0.6943063848624481,
+            "16381": 0.9383030822142534
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.3007
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 2,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 3,
+                "nonfinite_mismatches": 2
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 7,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 8,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 15,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 16,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 17,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 31,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 33,
+                "nonfinite_mismatches": 10
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 63,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 97,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1024,
+                "seed": 9512,
+                "failed_elements": 1024,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16381,
+                "seed": 9543,
+                "failed_elements": 16381,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16384,
+                "seed": 9574,
+                "failed_elements": 16384,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 2,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 5,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 9,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 62,
+                "seed": 18101,
+                "failed_elements": 62,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 64,
+                "seed": 18154,
+                "failed_elements": 64,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1023,
+                "seed": 18207,
+                "failed_elements": 1023,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1025,
+                "seed": 18260,
+                "failed_elements": 1025,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16380,
+                "seed": 18313,
+                "failed_elements": 16380,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16382,
+                "seed": 18366,
+                "failed_elements": 16382,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 3967773310876.0,
+            "max_relative_error": 1.7325000000000002e+40,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.2582
+        }
+      ],
+      "dispatch": {},
+      "seconds": 23.198,
+      "benchmark_cpu": 0
+    },
+    "reduction-1": {
+      "operation": "reduction",
+      "typed": true,
+      "mode": "recorded",
+      "selection_mode": "global",
+      "winner": "native",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "63": 1.0,
+        "1024": 1.0,
+        "16381": 1.0
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-3",
+        "n": 1024,
+        "median_speedup": 0.9999654595820461,
+        "minimum_speedup": 0.9996546910326675,
+        "eligible": false
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Four-way unroll of a single ordered accumulator",
+          "generation": "agent-assisted offline synthesis",
+          "parameters": {},
+          "status": "REJECTED",
+          "reason": "At least one measured size failed the 7% conservative improvement gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.988144132866036,
+                0.9878780417485433,
+                0.9875565570235652,
+                0.9875565570235652,
+                0.9878485056345017
+              ],
+              "median_speedup": 0.9878485056345017,
+              "minimum_speedup": 0.9875565570235652,
+              "maximum_speedup": 0.988144132866036,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                0.9999579080577791,
+                0.9998119690093534,
+                0.9999232441838092,
+                1.000230258611599,
+                0.9898754271297749
+              ],
+              "median_speedup": 0.9999232441838092,
+              "minimum_speedup": 0.9898754271297749,
+              "maximum_speedup": 1.000230258611599,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                1.0001103318634712,
+                0.9999632200509762,
+                0.9974253460379503,
+                0.9999301203769072,
+                1.0000367785963065
+              ],
+              "median_speedup": 0.9999632200509762,
+              "minimum_speedup": 0.9974253460379503,
+              "maximum_speedup": 1.0001103318634712,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.9875857178472199,
+            "1024": 0.999919415278841,
+            "16381": 0.9999963221072686
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2443
+        },
+        {
+          "id": "alternative-2",
+          "strategy": "Ordered accumulation, unroll 2",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "ordered-unroll",
+            "unroll": 2
+          },
+          "status": "REJECTED",
+          "reason": "At least one measured size failed the 7% conservative improvement gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.9062855890542545,
+                0.9065331678333062,
+                0.9062356167272726,
+                0.9062601726936615,
+                0.9062356167272726
+              ],
+              "median_speedup": 0.9062601726936615,
+              "minimum_speedup": 0.9062356167272726,
+              "maximum_speedup": 0.9065331678333062,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                1.0026512066486373,
+                0.9968969649783194,
+                0.9995396406590193,
+                1.0,
+                0.9998465049195276
+              ],
+              "median_speedup": 0.9998465049195276,
+              "minimum_speedup": 0.9968969649783194,
+              "maximum_speedup": 1.0026512066486373,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                1.0001838999437307,
+                0.9999632200509762,
+                0.9972424718525966,
+                0.999852896302916,
+                0.9998198237435508
+              ],
+              "median_speedup": 0.999852896302916,
+              "minimum_speedup": 0.9972424718525966,
+              "maximum_speedup": 1.0001838999437307,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.9062356167272726,
+            "1024": 0.9996892458872139,
+            "16381": 0.9999963221072686
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2449
+        },
+        {
+          "id": "alternative-3",
+          "strategy": "Ordered accumulation, unroll 4",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "family": "ordered-unroll",
+            "unroll": 4
+          },
+          "status": "REJECTED",
+          "reason": "At least one measured size failed the 7% conservative improvement gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                0.9878812664359,
+                0.9878780417485433,
+                0.9875857178472199,
+                0.9875565570235652,
+                0.9878485056345017
+              ],
+              "median_speedup": 0.9878485056345017,
+              "minimum_speedup": 0.9875565570235652,
+              "maximum_speedup": 0.9878812664359,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "1024": {
+              "round_speedups": [
+                1.0029590568339477,
+                0.9998848701339033,
+                0.9996546910326675,
+                1.000230258611599,
+                0.9999654595820461
+              ],
+              "median_speedup": 0.9999654595820461,
+              "minimum_speedup": 0.9996546910326675,
+              "maximum_speedup": 1.0029590568339477,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9973154263741414,
+                0.9999264427411856,
+                1.0002574608549133,
+                0.9997058358784617,
+                0.9612878591944158
+              ],
+              "median_speedup": 0.9997058358784617,
+              "minimum_speedup": 0.9612878591944158,
+              "maximum_speedup": 1.0002574608549133,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 0.9875857178472199,
+            "1024": 1.0000345402853814,
+            "16381": 0.9972052900997469
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2533
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1024,
+                "seed": 9512,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16381,
+                "seed": 9543,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16384,
+                "seed": 9574,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 62,
+                "seed": 18101,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 64,
+                "seed": 18154,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1023,
+                "seed": 18207,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1025,
+                "seed": 18260,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16380,
+                "seed": 18313,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16382,
+                "seed": 18366,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 362243.4375,
+            "max_relative_error": 1.7325000000000002e+40,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.2957
+        }
+      ],
+      "dispatch": {},
+      "seconds": 22.6484,
+      "benchmark_cpu": 0
+    },
+    "reduction-2": {
+      "operation": "reduction",
+      "typed": false,
+      "mode": "recorded",
+      "selection_mode": "global",
+      "winner": "native",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "63": 1.0,
+        "1024": 1.0,
+        "16381": 1.0
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-1",
+        "n": 63,
+        "median_speedup": 1.582946477501309,
+        "minimum_speedup": 1.5824318584855472,
+        "eligible": true
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Four-way unroll of a single ordered accumulator",
+          "generation": "agent-assisted offline synthesis",
+          "parameters": {},
+          "status": "REJECTED",
+          "reason": "At least one measured size failed the 7% conservative improvement gate.",
+          "paired": {
+            "63": {
+              "round_speedups": [
+                1.5824318584855472,
+                1.582946477501309,
+                1.582946477501309,
+                1.583367797607976,
+                1.5838830959365011
+              ],
+              "median_speedup": 1.582946477501309,
+              "minimum_speedup": 1.5824318584855472,
+              "maximum_speedup": 1.5838830959365011,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "1024": {
+              "round_speedups": [
+                1.0162427870754456,
+                1.024190184773239,
+                1.027332448657943,
+                0.9213646644350566,
+                1.0301773416611357
+              ],
+              "median_speedup": 1.024190184773239,
+              "minimum_speedup": 0.9213646644350566,
+              "maximum_speedup": 1.0301773416611357,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "16381": {
+              "round_speedups": [
+                0.9910364797740052,
+                1.0020262045915196,
+                1.001837399372157,
+                1.0019528017740709,
+                0.995544821319384
+              ],
+              "median_speedup": 1.001837399372157,
+              "minimum_speedup": 0.9910364797740052,
+              "maximum_speedup": 1.0020262045915196,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            }
+          },
+          "speedup": {
+            "63": 1.582946477501309,
+            "1024": 1.0211320779014903,
+            "16381": 0.9995562205620326
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2972
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1024,
+                "seed": 9512,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16381,
+                "seed": 9543,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16384,
+                "seed": 9574,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 62,
+                "seed": 18101,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 64,
+                "seed": 18154,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1023,
+                "seed": 18207,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1025,
+                "seed": 18260,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16380,
+                "seed": 18313,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16382,
+                "seed": 18366,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 362243.4375,
+            "max_relative_error": 1.7325000000000002e+40,
+            "contract": {
+              "language": "c",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.3039
+        }
+      ],
+      "dispatch": {},
+      "seconds": 19.0401,
+      "benchmark_cpu": 0
+    },
+    "reduction-3": {
+      "operation": "reduction",
+      "typed": false,
+      "mode": "recorded",
+      "selection_mode": "global",
+      "winner": null,
+      "selection_reason": "No compiler baseline completed validation and benchmarking.",
+      "selected_speedup": {},
+      "best_raw_paired_observation": null,
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Four-way unroll of a single ordered accumulator",
+          "generation": "agent-assisted offline synthesis",
+          "parameters": {},
+          "status": "EXECUTION_FAILED",
+          "reason": "bwrap: Creating new namespace failed: nesting depth or /proc/sys/user/max_*_namespaces exceeded (ENOSPC)",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.256
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 1
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1024,
+                "seed": 9512,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16381,
+                "seed": 9543,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16384,
+                "seed": 9574,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 62,
+                "seed": 18101,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 64,
+                "seed": 18154,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1023,
+                "seed": 18207,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1025,
+                "seed": 18260,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16380,
+                "seed": 18313,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16382,
+                "seed": 18366,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 362243.4375,
+            "max_relative_error": 1.7325000000000002e+40,
+            "contract": {
+              "language": "cpp",
+              "layout": "vector",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.3117
+        }
+      ],
+      "dispatch": {},
+      "seconds": 18.9131,
+      "benchmark_cpu": 0
+    }
+  },
+  "matrix_focus": {
+    "matrix_multiplication-1/recorded/adaptive": {
+      "operation": "matrix_multiplication",
+      "typed": true,
+      "mode": "recorded",
+      "selection_mode": "adaptive",
+      "winner": "o3",
+      "selection_reason": "Full dispatcher failed a routed speedup or fallback overhead gate. Retained the verified compiler fallback.",
+      "selected_speedup": {
+        "15": 1.0,
+        "48": 1.0,
+        "95": 1.0
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-2",
+        "n": 48,
+        "median_speedup": 7.589746827451228,
+        "minimum_speedup": 7.502122347066167,
+        "eligible": true
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Four-column register microtile; reuse A, keep k order",
+          "generation": "agent-assisted offline synthesis",
+          "parameters": {},
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "15": {
+              "round_speedups": [
+                2.1109917634475144,
+                2.3357131484630163,
+                2.031058770749055,
+                2.076756649635392,
+                2.099614190422462
+              ],
+              "median_speedup": 2.099614190422462,
+              "minimum_speedup": 2.031058770749055,
+              "maximum_speedup": 2.3357131484630163,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "48": {
+              "round_speedups": [
+                3.8634434872058634,
+                3.8744964063557545,
+                3.867526867880816,
+                3.8421759140884686,
+                3.877798567649526
+              ],
+              "median_speedup": 3.867526867880816,
+              "minimum_speedup": 3.8421759140884686,
+              "maximum_speedup": 3.877798567649526,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "95": {
+              "round_speedups": [
+                3.405864728292502,
+                3.4390863421701257,
+                3.428161348170099,
+                3.4741364540913824,
+                3.937850512809808
+              ],
+              "median_speedup": 3.4390863421701257,
+              "minimum_speedup": 3.405864728292502,
+              "maximum_speedup": 3.937850512809808,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            }
+          },
+          "speedup": {
+            "15": 2.1031193087780102,
+            "48": 3.8731232682518204,
+            "95": 3.531372334536583
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2988
+        },
+        {
+          "id": "alternative-2",
+          "strategy": "Ordered matrix microtile, 8 adjacent columns",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "width": 8,
+            "tail": "scalar",
+            "family": "microtile"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "15": {
+              "round_speedups": [
+                1.64437558083119,
+                1.8314205516295026,
+                1.641461898262261,
+                1.6593935432077347,
+                1.6247364599346048
+              ],
+              "median_speedup": 1.64437558083119,
+              "minimum_speedup": 1.6247364599346048,
+              "maximum_speedup": 1.8314205516295026,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "48": {
+              "round_speedups": [
+                7.502122347066167,
+                7.589746827451228,
+                7.588068181818182,
+                7.589746827451228,
+                7.608329641116526
+              ],
+              "median_speedup": 7.589746827451228,
+              "minimum_speedup": 7.502122347066167,
+              "maximum_speedup": 7.608329641116526,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "95": {
+              "round_speedups": [
+                5.085646422098989,
+                5.3988126298378445,
+                5.094469183480454,
+                5.204953921031458,
+                5.557694196209368
+              ],
+              "median_speedup": 5.204953921031458,
+              "minimum_speedup": 5.085646422098989,
+              "maximum_speedup": 5.557694196209368,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            }
+          },
+          "speedup": {
+            "15": 1.6494566898171645,
+            "48": 7.589267676767677,
+            "95": 5.243430669508168
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2982
+        },
+        {
+          "id": "alternative-3",
+          "strategy": "Cache-oriented row scan, 64 columns",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "tile": 64,
+            "family": "row-tile"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "15": {
+              "round_speedups": [
+                0.5656871470844816,
+                0.6272343243546794,
+                0.5620097870539121,
+                0.5688931600899368,
+                0.5500893568158876
+              ],
+              "median_speedup": 0.5656871470844816,
+              "minimum_speedup": 0.5500893568158876,
+              "maximum_speedup": 0.6272343243546794,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "48": {
+              "round_speedups": [
+                5.038316424918253,
+                5.039574075626729,
+                4.959562616051166,
+                4.960346606148133,
+                5.0328253223915596
+              ],
+              "median_speedup": 5.0328253223915596,
+              "minimum_speedup": 4.959562616051166,
+              "maximum_speedup": 5.039574075626729,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "95": {
+              "round_speedups": [
+                3.5663346930860382,
+                3.413354580482916,
+                3.3787925812911848,
+                3.660962340336149,
+                3.648060231605478
+              ],
+              "median_speedup": 3.5663346930860382,
+              "minimum_speedup": 3.3787925812911848,
+              "maximum_speedup": 3.660962340336149,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            }
+          },
+          "speedup": {
+            "15": 0.5658010341287893,
+            "48": 5.026929831897633,
+            "95": 3.5119084900529085
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.2971
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 9,
+                "nonfinite_mismatches": 8
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 49,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 64,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 225,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 289,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 961,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1089,
+                "nonfinite_mismatches": 1089
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 3969,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 9409,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 48,
+                "seed": 9512,
+                "failed_elements": 2304,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 95,
+                "seed": 9543,
+                "failed_elements": 9025,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 256,
+                "seed": 9574,
+                "failed_elements": 65536,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 16,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 25,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 81,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 14,
+                "seed": 18101,
+                "failed_elements": 196,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 18154,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 47,
+                "seed": 18207,
+                "failed_elements": 2209,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 49,
+                "seed": 18260,
+                "failed_elements": 2401,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 94,
+                "seed": 18313,
+                "failed_elements": 8836,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 96,
+                "seed": 18366,
+                "failed_elements": 9216,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 1598542.125,
+            "max_relative_error": 21287677.94282981,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.2503
+        },
+        {
+          "id": "dispatch",
+          "strategy": "Exact-size adaptive dispatcher",
+          "generation": "adaptive dispatch",
+          "parameters": {
+            "exact_sizes": "15,48",
+            "fallback": "o3"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "Full dispatcher failed a routed speedup or fallback overhead gate.",
+          "paired": {
+            "15": {
+              "round_speedups": [
+                2.1086612291291833,
+                2.073724715505291,
+                2.081296168147346,
+                2.0698512762730226,
+                2.069217936599868
+              ],
+              "median_speedup": 2.073724715505291,
+              "minimum_speedup": 2.069217936599868,
+              "maximum_speedup": 2.1086612291291833,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true,
+              "overhead_vs": "alternative-1",
+              "paired_delta_ns": 5.352272999999968,
+              "fallback_max_ratio": 1.0125588693777912
+            },
+            "48": {
+              "round_speedups": [
+                5.240116811227826,
+                5.216508267152714,
+                5.191724614520797,
+                5.186812238380874,
+                5.225579272268835
+              ],
+              "median_speedup": 5.216508267152714,
+              "minimum_speedup": 5.186812238380874,
+              "maximum_speedup": 5.240116811227826,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true,
+              "overhead_vs": "alternative-2",
+              "paired_delta_ns": 3606.5,
+              "fallback_max_ratio": 1.464545512050098
+            },
+            "95": {
+              "round_speedups": [
+                0.9476251771648969,
+                1.0124773126449402,
+                1.0192272793794819,
+                1.021993881857964,
+                0.930089621967778
+              ],
+              "median_speedup": 1.0124773126449402,
+              "minimum_speedup": 0.930089621967778,
+              "maximum_speedup": 1.021993881857964,
+              "stable": true,
+              "eligible": false,
+              "cross_round_clear": false,
+              "overhead_vs": "o3",
+              "paired_delta_ns": -6386.5,
+              "fallback_max_ratio": 1.055269556040921
+            }
+          },
+          "speedup": {
+            "15": 2.073724715505291,
+            "48": 5.216508267152714,
+            "95": 1.0124773126449402
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.4506
+        }
+      ],
+      "dispatch": {
+        "routes": {},
+        "proposed_routes": {
+          "15": "alternative-1",
+          "48": "alternative-2"
+        },
+        "fallback": "o3",
+        "holdout_sizes": [
+          16,
+          49,
+          96
+        ],
+        "trial_failures": {},
+        "measurements": {
+          "15": {
+            "round_speedups": [
+              2.1086612291291833,
+              2.073724715505291,
+              2.081296168147346,
+              2.0698512762730226,
+              2.069217936599868
+            ],
+            "median_speedup": 2.073724715505291,
+            "minimum_speedup": 2.069217936599868,
+            "maximum_speedup": 2.1086612291291833,
+            "stable": true,
+            "eligible": true,
+            "cross_round_clear": true,
+            "overhead_vs": "alternative-1",
+            "paired_delta_ns": 5.352272999999968,
+            "fallback_max_ratio": 1.0125588693777912
+          },
+          "16": {
+            "round_speedups": [
+              0.987315750982962,
+              0.9856540689296406,
+              0.9955792452201191,
+              1.00477442680944,
+              0.9841111942531257
+            ],
+            "median_speedup": 0.987315750982962,
+            "minimum_speedup": 0.9841111942531257,
+            "maximum_speedup": 1.00477442680944,
+            "stable": false,
+            "eligible": false,
+            "cross_round_clear": false,
+            "overhead_vs": "o3",
+            "paired_delta_ns": 19.356164000000035,
+            "fallback_max_ratio": 1.0161453358519439
+          },
+          "48": {
+            "round_speedups": [
+              5.240116811227826,
+              5.216508267152714,
+              5.191724614520797,
+              5.186812238380874,
+              5.225579272268835
+            ],
+            "median_speedup": 5.216508267152714,
+            "minimum_speedup": 5.186812238380874,
+            "maximum_speedup": 5.240116811227826,
+            "stable": true,
+            "eligible": true,
+            "cross_round_clear": true,
+            "overhead_vs": "alternative-2",
+            "paired_delta_ns": 3606.5,
+            "fallback_max_ratio": 1.464545512050098
+          },
+          "49": {
+            "round_speedups": [
+              0.9863314620453991,
+              0.9868583726361098,
+              0.9873040094609545,
+              0.986777452237075,
+              0.9858456373278395
+            ],
+            "median_speedup": 0.986777452237075,
+            "minimum_speedup": 0.9858456373278395,
+            "maximum_speedup": 0.9873040094609545,
+            "stable": false,
+            "eligible": false,
+            "cross_round_clear": false,
+            "overhead_vs": "o3",
+            "paired_delta_ns": 866.5,
+            "fallback_max_ratio": 1.014357585139319
+          },
+          "95": {
+            "round_speedups": [
+              0.9476251771648969,
+              1.0124773126449402,
+              1.0192272793794819,
+              1.021993881857964,
+              0.930089621967778
+            ],
+            "median_speedup": 1.0124773126449402,
+            "minimum_speedup": 0.930089621967778,
+            "maximum_speedup": 1.021993881857964,
+            "stable": true,
+            "eligible": false,
+            "cross_round_clear": false,
+            "overhead_vs": "o3",
+            "paired_delta_ns": -6386.5,
+            "fallback_max_ratio": 1.055269556040921
+          },
+          "96": {
+            "round_speedups": [
+              0.9864840748429214,
+              0.9519149404846652,
+              1.000272529155433,
+              1.0116946581612318,
+              1.0016117938522249
+            ],
+            "median_speedup": 1.000272529155433,
+            "minimum_speedup": 0.9519149404846652,
+            "maximum_speedup": 1.0116946581612318,
+            "stable": true,
+            "eligible": false,
+            "cross_round_clear": false,
+            "overhead_vs": "o3",
+            "paired_delta_ns": -144.5,
+            "fallback_max_ratio": 1.0301555235775957
+          }
+        },
+        "reason": "Full dispatcher failed a routed speedup or fallback overhead gate. Retained the verified compiler fallback."
+      },
+      "seconds": 30.2576,
+      "benchmark_cpu": 0
+    },
+    "matrix_multiplication-1/deterministic/global": {
+      "operation": "matrix_multiplication",
+      "typed": true,
+      "mode": "deterministic",
+      "selection_mode": "global",
+      "winner": "o3",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "15": 1.0,
+        "48": 1.0,
+        "95": 1.0
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-1",
+        "n": 48,
+        "median_speedup": 7.589115474461772,
+        "minimum_speedup": 7.561733442354865,
+        "eligible": false
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Ordered matrix microtile, 8 adjacent columns",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "width": 8,
+            "tail": "scalar",
+            "family": "microtile"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "15": {
+              "round_speedups": [
+                1.6438672257526183,
+                1.5633848617771724,
+                1.593372949923608,
+                1.6546763709654635,
+                1.6462775089380297
+              ],
+              "median_speedup": 1.6438672257526183,
+              "minimum_speedup": 1.5633848617771724,
+              "maximum_speedup": 1.6546763709654635,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "48": {
+              "round_speedups": [
+                7.588005050505051,
+                7.598862199747155,
+                7.589115474461772,
+                7.60303605313093,
+                7.561733442354865
+              ],
+              "median_speedup": 7.589115474461772,
+              "minimum_speedup": 7.561733442354865,
+              "maximum_speedup": 7.60303605313093,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            },
+            "95": {
+              "round_speedups": [
+                5.078640929993882,
+                5.055311828381016,
+                5.064834070905489,
+                5.020350299312616,
+                5.078199320777409
+              ],
+              "median_speedup": 5.064834070905489,
+              "minimum_speedup": 5.020350299312616,
+              "maximum_speedup": 5.078640929993882,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            }
+          },
+          "speedup": {
+            "15": 1.5993980921371618,
+            "48": 7.588636363636364,
+            "95": 5.080611128092369
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.31
+        },
+        {
+          "id": "alternative-2",
+          "strategy": "Cache-oriented row scan, 64 columns",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "tile": 64,
+            "family": "row-tile"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "15": {
+              "round_speedups": [
+                0.5638620455320901,
+                0.5652004338827048,
+                0.4803424556004278,
+                0.5696108740665577,
+                0.5539031114708881
+              ],
+              "median_speedup": 0.5638620455320901,
+              "minimum_speedup": 0.4803424556004278,
+              "maximum_speedup": 0.5696108740665577,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": false
+            },
+            "48": {
+              "round_speedups": [
+                5.040848850863949,
+                5.039362817019493,
+                5.0284040995607615,
+                5.02000417623721,
+                5.025246614278549
+              ],
+              "median_speedup": 5.0284040995607615,
+              "minimum_speedup": 5.02000417623721,
+              "maximum_speedup": 5.040848850863949,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            },
+            "95": {
+              "round_speedups": [
+                3.3140618007012708,
+                3.5579242802180073,
+                3.556977621496653,
+                3.5205937985193074,
+                3.567530506807762
+              ],
+              "median_speedup": 3.556977621496653,
+              "minimum_speedup": 3.3140618007012708,
+              "maximum_speedup": 3.567530506807762,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            }
+          },
+          "speedup": {
+            "15": 0.5568414568664919,
+            "48": 5.030508474576271,
+            "95": 3.5635553219520797
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.3085
+        },
+        {
+          "id": "alternative-3",
+          "strategy": "Ordered matrix microtile, 4 adjacent columns",
+          "generation": "deterministic autotuning",
+          "parameters": {
+            "width": 4,
+            "tail": "scalar",
+            "family": "microtile"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "At least one measured size exceeded the process-median variability gate.",
+          "paired": {
+            "15": {
+              "round_speedups": [
+                2.0847866515480575,
+                2.0867541200408355,
+                2.0302284929801706,
+                2.104186357924415,
+                2.0860098101552107
+              ],
+              "median_speedup": 2.0860098101552107,
+              "minimum_speedup": 2.0302284929801706,
+              "maximum_speedup": 2.104186357924415,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "48": {
+              "round_speedups": [
+                3.841413915433539,
+                3.8360456953219733,
+                3.843084596201803,
+                3.839402069758528,
+                3.8474142345110085
+              ],
+              "median_speedup": 3.841413915433539,
+              "minimum_speedup": 3.8360456953219733,
+              "maximum_speedup": 3.8474142345110085,
+              "stable": false,
+              "eligible": false,
+              "cross_round_clear": true
+            },
+            "95": {
+              "round_speedups": [
+                3.5868969002108346,
+                3.572449708264391,
+                3.5855565440368413,
+                3.5504892695481143,
+                3.5952178221967865
+              ],
+              "median_speedup": 3.5855565440368413,
+              "minimum_speedup": 3.5504892695481143,
+              "maximum_speedup": 3.5952178221967865,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            }
+          },
+          "speedup": {
+            "15": 2.0853199258871165,
+            "48": 3.841856302735873,
+            "95": 3.595307621190713
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.3011
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 9,
+                "nonfinite_mismatches": 8
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 49,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 64,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 225,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 289,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 961,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1089,
+                "nonfinite_mismatches": 1089
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 3969,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 9409,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 48,
+                "seed": 9512,
+                "failed_elements": 2304,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 95,
+                "seed": 9543,
+                "failed_elements": 9025,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 256,
+                "seed": 9574,
+                "failed_elements": 65536,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 16,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 25,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 81,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 14,
+                "seed": 18101,
+                "failed_elements": 196,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 18154,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 47,
+                "seed": 18207,
+                "failed_elements": 2209,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 49,
+                "seed": 18260,
+                "failed_elements": 2401,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 94,
+                "seed": 18313,
+                "failed_elements": 8836,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 96,
+                "seed": 18366,
+                "failed_elements": 9216,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 1598542.125,
+            "max_relative_error": 21287677.94282981,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.247
+        }
+      ],
+      "dispatch": {},
+      "seconds": 22.3614,
+      "benchmark_cpu": 0
+    },
+    "matrix_multiplication-3/recorded/adaptive": {
+      "operation": "matrix_multiplication",
+      "typed": false,
+      "mode": "recorded",
+      "selection_mode": "adaptive",
+      "winner": "o3",
+      "selection_reason": "Full dispatcher failed a routed speedup or fallback overhead gate. Retained the verified compiler fallback.",
+      "selected_speedup": {
+        "15": 1.0,
+        "48": 1.0,
+        "95": 1.0
+      },
+      "best_raw_paired_observation": {
+        "candidate": "alternative-1",
+        "n": 48,
+        "median_speedup": 4.198271971113547,
+        "minimum_speedup": 4.197472353870458,
+        "eligible": true
+      },
+      "optimized_candidates": [
+        {
+          "id": "alternative-1",
+          "strategy": "Four-column register microtile; reuse A, keep k order",
+          "generation": "agent-assisted offline synthesis",
+          "parameters": {},
+          "status": "GLOBAL_ELIGIBLE",
+          "reason": null,
+          "paired": {
+            "15": {
+              "round_speedups": [
+                2.6357162674585846,
+                2.651392044546233,
+                2.6448475693515023,
+                2.650978203984916,
+                2.624757876941853
+              ],
+              "median_speedup": 2.6448475693515023,
+              "minimum_speedup": 2.624757876941853,
+              "maximum_speedup": 2.651392044546233,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "48": {
+              "round_speedups": [
+                4.197472353870458,
+                4.198271971113547,
+                4.210334012351667,
+                4.197981817009478,
+                4.208940750557585
+              ],
+              "median_speedup": 4.198271971113547,
+              "minimum_speedup": 4.197472353870458,
+              "maximum_speedup": 4.210334012351667,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            },
+            "95": {
+              "round_speedups": [
+                3.729496080313295,
+                3.6666211264546593,
+                3.6668355385674305,
+                3.661889856206593,
+                3.6802272393974733
+              ],
+              "median_speedup": 3.6668355385674305,
+              "minimum_speedup": 3.661889856206593,
+              "maximum_speedup": 3.729496080313295,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true
+            }
+          },
+          "speedup": {
+            "15": 2.6424514454005252,
+            "48": 4.202181560009036,
+            "95": 3.6883536357051123
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.297
+        },
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 9,
+                "nonfinite_mismatches": 8
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 49,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 64,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 225,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 289,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 961,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1089,
+                "nonfinite_mismatches": 1089
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 3969,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 9409,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 48,
+                "seed": 9512,
+                "failed_elements": 2304,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 95,
+                "seed": 9543,
+                "failed_elements": 9025,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 256,
+                "seed": 9574,
+                "failed_elements": 65536,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 16,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 25,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 81,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 14,
+                "seed": 18101,
+                "failed_elements": 196,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 18154,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 47,
+                "seed": 18207,
+                "failed_elements": 2209,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 49,
+                "seed": 18260,
+                "failed_elements": 2401,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 94,
+                "seed": 18313,
+                "failed_elements": 8836,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 96,
+                "seed": 18366,
+                "failed_elements": 9216,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 1598542.125,
+            "max_relative_error": 21287677.94282981,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.2529
+        },
+        {
+          "id": "dispatch",
+          "strategy": "Exact-size adaptive dispatcher",
+          "generation": "adaptive dispatch",
+          "parameters": {
+            "exact_sizes": "15,48,95",
+            "fallback": "o3"
+          },
+          "status": "INCONCLUSIVE",
+          "reason": "Full dispatcher failed a routed speedup or fallback overhead gate.",
+          "paired": {
+            "15": {
+              "round_speedups": [
+                2.637699526567355,
+                2.629842774743079,
+                2.6094835227103146,
+                2.6248811974299255,
+                2.6201874677674497
+              ],
+              "median_speedup": 2.6248811974299255,
+              "minimum_speedup": 2.6094835227103146,
+              "maximum_speedup": 2.637699526567355,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true,
+              "overhead_vs": "alternative-1",
+              "paired_delta_ns": 2.9545459999999366,
+              "fallback_max_ratio": 1.011966389768095
+            },
+            "48": {
+              "round_speedups": [
+                3.770032422417786,
+                3.763456090651558,
+                3.768861235711185,
+                3.7768662124945642,
+                3.7712193144974524
+              ],
+              "median_speedup": 3.770032422417786,
+              "minimum_speedup": 3.763456090651558,
+              "maximum_speedup": 3.7768662124945642,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true,
+              "overhead_vs": "alternative-1",
+              "paired_delta_ns": 1748.5,
+              "fallback_max_ratio": 1.11619490758692
+            },
+            "95": {
+              "round_speedups": [
+                2.97074187022555,
+                2.849325620996297,
+                2.9788182528995266,
+                2.90883265171685,
+                3.0400720357544713
+              ],
+              "median_speedup": 2.97074187022555,
+              "minimum_speedup": 2.849325620996297,
+              "maximum_speedup": 3.0400720357544713,
+              "stable": true,
+              "eligible": true,
+              "cross_round_clear": true,
+              "overhead_vs": "alternative-1",
+              "paired_delta_ns": 31769.0,
+              "fallback_max_ratio": 1.2948101899325595
+            }
+          },
+          "speedup": {
+            "15": 2.6248811974299255,
+            "48": 3.770032422417786,
+            "95": 2.97074187022555
+          },
+          "validation": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": {
+            "tested": 28,
+            "failed_cases": 0,
+            "failures": [],
+            "max_absolute_error": 0.0,
+            "max_relative_error": 0.0,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "compilation_seconds": 0.3479
+        }
+      ],
+      "dispatch": {
+        "routes": {},
+        "proposed_routes": {
+          "15": "alternative-1",
+          "48": "alternative-1",
+          "95": "alternative-1"
+        },
+        "fallback": "o3",
+        "holdout_sizes": [
+          16,
+          49,
+          96
+        ],
+        "trial_failures": {},
+        "measurements": {
+          "15": {
+            "round_speedups": [
+              2.637699526567355,
+              2.629842774743079,
+              2.6094835227103146,
+              2.6248811974299255,
+              2.6201874677674497
+            ],
+            "median_speedup": 2.6248811974299255,
+            "minimum_speedup": 2.6094835227103146,
+            "maximum_speedup": 2.637699526567355,
+            "stable": true,
+            "eligible": true,
+            "cross_round_clear": true,
+            "overhead_vs": "alternative-1",
+            "paired_delta_ns": 2.9545459999999366,
+            "fallback_max_ratio": 1.011966389768095
+          },
+          "16": {
+            "round_speedups": [
+              0.9712877669674534,
+              0.9728166966359486,
+              0.9694746734760553,
+              0.9562422064307048,
+              0.9691621943407986
+            ],
+            "median_speedup": 0.9694746734760553,
+            "minimum_speedup": 0.9562422064307048,
+            "maximum_speedup": 0.9728166966359486,
+            "stable": true,
+            "eligible": false,
+            "cross_round_clear": false,
+            "overhead_vs": "o3",
+            "paired_delta_ns": 55.178081999999904,
+            "fallback_max_ratio": 1.0457601570763402
+          },
+          "48": {
+            "round_speedups": [
+              3.770032422417786,
+              3.763456090651558,
+              3.768861235711185,
+              3.7768662124945642,
+              3.7712193144974524
+            ],
+            "median_speedup": 3.770032422417786,
+            "minimum_speedup": 3.763456090651558,
+            "maximum_speedup": 3.7768662124945642,
+            "stable": true,
+            "eligible": true,
+            "cross_round_clear": true,
+            "overhead_vs": "alternative-1",
+            "paired_delta_ns": 1748.5,
+            "fallback_max_ratio": 1.11619490758692
+          },
+          "49": {
+            "round_speedups": [
+              0.9785236023934035,
+              0.979408249281805,
+              0.9784749734947826,
+              0.9762030818959512,
+              0.9790020746453195
+            ],
+            "median_speedup": 0.9785236023934035,
+            "minimum_speedup": 0.9762030818959512,
+            "maximum_speedup": 0.979408249281805,
+            "stable": true,
+            "eligible": false,
+            "cross_round_clear": false,
+            "overhead_vs": "o3",
+            "paired_delta_ns": 1538.0,
+            "fallback_max_ratio": 1.024377015956384
+          },
+          "95": {
+            "round_speedups": [
+              2.97074187022555,
+              2.849325620996297,
+              2.9788182528995266,
+              2.90883265171685,
+              3.0400720357544713
+            ],
+            "median_speedup": 2.97074187022555,
+            "minimum_speedup": 2.849325620996297,
+            "maximum_speedup": 3.0400720357544713,
+            "stable": true,
+            "eligible": true,
+            "cross_round_clear": true,
+            "overhead_vs": "alternative-1",
+            "paired_delta_ns": 31769.0,
+            "fallback_max_ratio": 1.2948101899325595
+          },
+          "96": {
+            "round_speedups": [
+              0.9682250515995225,
+              0.9552242436646666,
+              1.0114338029228485,
+              0.9653628050033688,
+              0.9910637197188626
+            ],
+            "median_speedup": 0.9682250515995225,
+            "minimum_speedup": 0.9552242436646666,
+            "maximum_speedup": 1.0114338029228485,
+            "stable": false,
+            "eligible": false,
+            "cross_round_clear": false,
+            "overhead_vs": "o3",
+            "paired_delta_ns": -6232.0,
+            "fallback_max_ratio": 1.0358799767477165
+          }
+        },
+        "reason": "Full dispatcher failed a routed speedup or fallback overhead gate. Retained the verified compiler fallback."
+      },
+      "seconds": 23.6403,
+      "benchmark_cpu": 0
+    },
+    "matrix_multiplication-3/deterministic/global": {
+      "operation": "unknown",
+      "typed": false,
+      "mode": "deterministic",
+      "selection_mode": "global",
+      "winner": "o3",
+      "selection_reason": "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.",
+      "selected_speedup": {
+        "15": 1.0,
+        "48": 1.0,
+        "95": 1.0
+      },
+      "best_raw_paired_observation": null,
+      "optimized_candidates": [
+        {
+          "id": "negative",
+          "strategy": "Intentionally incorrect negative control",
+          "generation": "negative control",
+          "parameters": {},
+          "status": "CORRECTNESS_FAILED",
+          "reason": "Differential test mismatch",
+          "paired": null,
+          "speedup": null,
+          "validation": {
+            "tested": 28,
+            "failed_cases": 28,
+            "failures": [
+              {
+                "n": 0,
+                "seed": 9109,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 9140,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 9171,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 3,
+                "seed": 9202,
+                "failed_elements": 9,
+                "nonfinite_mismatches": 8
+              },
+              {
+                "n": 7,
+                "seed": 9233,
+                "failed_elements": 49,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 8,
+                "seed": 9264,
+                "failed_elements": 64,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 15,
+                "seed": 9295,
+                "failed_elements": 225,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 9326,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 17,
+                "seed": 9357,
+                "failed_elements": 289,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 31,
+                "seed": 9388,
+                "failed_elements": 961,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 33,
+                "seed": 9419,
+                "failed_elements": 1089,
+                "nonfinite_mismatches": 1089
+              },
+              {
+                "n": 63,
+                "seed": 9450,
+                "failed_elements": 3969,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 97,
+                "seed": 9481,
+                "failed_elements": 9409,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 48,
+                "seed": 9512,
+                "failed_elements": 2304,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 95,
+                "seed": 9543,
+                "failed_elements": 9025,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 256,
+                "seed": 9574,
+                "failed_elements": 65536,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 0,
+                "seed": 17783,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 1,
+                "seed": 17836,
+                "failed_elements": 1,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 2,
+                "seed": 17889,
+                "failed_elements": 4,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 4,
+                "seed": 17942,
+                "failed_elements": 16,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 5,
+                "seed": 17995,
+                "failed_elements": 25,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 9,
+                "seed": 18048,
+                "failed_elements": 81,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 14,
+                "seed": 18101,
+                "failed_elements": 196,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 16,
+                "seed": 18154,
+                "failed_elements": 256,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 47,
+                "seed": 18207,
+                "failed_elements": 2209,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 49,
+                "seed": 18260,
+                "failed_elements": 2401,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 94,
+                "seed": 18313,
+                "failed_elements": 8836,
+                "nonfinite_mismatches": 0
+              },
+              {
+                "n": 96,
+                "seed": 18366,
+                "failed_elements": 9216,
+                "nonfinite_mismatches": 0
+              }
+            ],
+            "max_absolute_error": 1598542.125,
+            "max_relative_error": 21287677.94282981,
+            "contract": {
+              "language": "cpp",
+              "layout": "matrix",
+              "mode": "strict",
+              "atol": 1e-06,
+              "rtol": 1e-05
+            }
+          },
+          "ubsan": null,
+          "compilation_seconds": 0.2431
+        }
+      ],
+      "dispatch": {},
+      "seconds": 16.0998,
+      "benchmark_cpu": 0
+    }
+  },
+  "holdout": {},
+  "relaxed": {}
+}

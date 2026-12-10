@@ -3,6 +3,8 @@ from hashlib import sha256
 import json
 import re
 
+from core.structure import structure
+
 def language_flags(contract):
     return ["-x", "c", "-std=c17"] if contract.language == "c" else ["-x", "c++", "-std=c++20"]
 
@@ -16,9 +18,18 @@ def analyze(tool, source, contract):
     ir = (tool.work / "original.ll").read_text()
     asm = (tool.work / "original.s").read_text()
     clean = anonymize(ir)
+    tool.compile([*language_flags(contract), "-O1", "-fno-vectorize", "-fno-slp-vectorize",
+                  "-fno-unroll-loops", "-ffp-contract=off", "-fno-discard-value-names",
+                  "-S", "-emit-llvm", "/work/original.src", "-o", "/work/structural.ll"])
+    scalar = (tool.work / "structural.ll").read_text()
+    kernel = re.search(r"^define [^\n]* @kernel\([^\n]*\n.*?^}", scalar, re.M | re.S)
+    canonical = anonymize(kernel[0]) if kernel else ""
     opcodes = Counter(re.findall(r"^\s*(?:%\w+\s*=\s*)?(load|store|phi|br|getelementptr|ret|call|fadd|fmul|fsub|fdiv|select|icmp)\b", clean, re.M))
     return {"llvm_ir": ir, "assembly": asm, "anonymized_ir": clean,
             "ir_sha256": sha256(clean.encode()).hexdigest(), "remarks": remarks,
+            "structural_ir": canonical, "structure": {**structure(canonical), "optimized_vectors": [
+                {"line": i, "widths": sorted({int(x) for x in re.findall(r"<(\d+) x ", line)})}
+                for i, line in enumerate(clean.splitlines(), 1) if re.search(r"<\d+ x ", line)]},
             "features": {"method": "text heuristics", "instruction_histogram": dict(opcodes),
                          "phi_nodes": opcodes["phi"], "branch_instructions": opcodes["br"],
                          "vector_types": sorted(set(re.findall(r"<\d+ x (?:float|i\d+)>", clean))),

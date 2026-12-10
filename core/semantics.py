@@ -2,7 +2,8 @@ import json
 from pathlib import Path
 import re
 
-from core.schema import SemanticIR, Proposal
+from core.schema import SemanticIR, SemanticIRV2, Proposal
+from core.lift import lift
 from examples.dataset import source_code
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,6 +47,20 @@ def heuristic(analysis, contract):
     return build_ir("unknown", contract, ["Heuristics did not find a sufficiently specific pattern"], [])
 
 def recover(analysis, req, provider):
+    operation, model = lift(analysis, req.contract)
+    legacy, artifact = recover_legacy(analysis, req, provider) if req.mode != "deterministic" else (None, None)
+    if legacy is None:
+        legacy = build_ir(operation, req.contract,
+                          ["Scalar LLVM evidence is in computation.evidence_lines"] if model else ["Scalar LLVM subset did not resolve this program"],
+                          ["Ordered floating recurrence"] if model and model.reduction_axes else [])
+    data = legacy.model_dump()
+    data["schema_version"] = "2.0"
+    data["computation"] = model if operation == legacy.operation else None
+    if data["computation"] is None:
+        data["unknowns"] = [*data["unknowns"], "No compatible structured expression recovered from scalar LLVM."]
+    return SemanticIRV2.model_validate(data), artifact
+
+def recover_legacy(analysis, req, provider):
     if req.mode == "live":
         ir = provider.infer("Recover operation and constraints from normalized LLVM IR. Cite SSA symbols in evidence. Keep supplied contract exactly.",
                             {"abi": ABI, "contract": req.contract.model_dump(), "features": analysis["features"],

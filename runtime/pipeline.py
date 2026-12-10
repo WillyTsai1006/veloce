@@ -2,11 +2,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import time
 
+from core.dispatch import choose_dispatch
+from core.paired import interleave, paired_summary
+from core.search import generate
+
 from core.analyzer import analyze, check_signature, language_flags
-from core.evaluate import benchmark, holdout_cases, rank, validate
+from core.evaluate import SIZES, holdout_cases, rank, validate
 from core.hardware import discover
 from core.schema import Proposal, Request
-from core.semantics import ABI, recover, templates
+from core.semantics import ABI, recover
 from examples.dataset import source_code
 from runtime.llm_client import OpenAIProvider, ProviderError
 from runtime.toolchain import ExecutionError, Toolchain
@@ -29,6 +33,7 @@ def pipeline(req: Request, optimize=True):
             "recorded_provenance": recorded.get("provenance") if recorded else None,
             "execution": "bubblewrap namespaces, native seccomp allowlist, empty credentials and bounded subprocesses",
             "candidates": [], "refinement": [], "inference": provider.events if provider else [],
+            "selection_mode": req.selection, "benchmark_sessions": [], "benchmark_affinity_cpu": tool.bench_cpu,
         }
         if optimize:
             optimize_pipeline(tool, req, report, semantic, hardware, analysis, provider, recorded)
@@ -97,10 +102,30 @@ def optimize_pipeline(tool, req, report, semantic, hardware, analysis, provider,
                 row.update(status=error.status, reason="Separate UBSan validation: " + str(error))
                 return
             row["ubsan_seconds"] = round(time.monotonic() - sanitizer_started, 4)
-            row["benchmark"] = benchmark(tool, executable, contract)
-            row["status"] = "BENCHMARK_COMPLETED"
+            row["status"] = "VALIDATION_PASSED"
         except (ExecutionError, ValueError) as error:
             row.update(status=getattr(error, "status", "EXECUTION_FAILED"), reason=str(error))
+
+    def measure():
+        measured_rows = [c for c in candidates if c["status"] in
+                         {"VALIDATION_PASSED", "BENCHMARK_COMPLETED", "ACCEPTED", "INCONCLUSIVE", "REJECTED"}
+                         and "ubsan" in c and not c["ubsan"]["failed_cases"]]
+        complete, failures, schedule = interleave(tool, contract, measured_rows,
+                                                  order_seed=21851 + len(report["benchmark_sessions"]))
+        report["benchmark_sessions"].append({**schedule, "timings": complete, "failures": failures})
+        baselines = [complete[k] for k in ("o3", "native") if k in complete]
+        for row in measured_rows:
+            key = row["id"]
+            row.pop("benchmark", None)
+            row.pop("paired", None)
+            if key in failures:
+                status, reason = failures[key]
+                row.update(status=status, reason=reason)
+            elif key in complete:
+                row.update(status="BENCHMARK_COMPLETED", benchmark=complete[key])
+                if baselines and key not in {"o0", "o3", "native"}:
+                    row["paired"] = {size: paired_summary(timing, [b[size] for b in baselines])
+                                     for size,timing in complete[key].items()}
 
     common = ["-ffp-contract=off", "-fno-fast-math"]
     for candidate_id, strategy, flags in (
@@ -114,16 +139,32 @@ def optimize_pipeline(tool, req, report, semantic, hardware, analysis, provider,
     proposals = []
     if recorded:
         proposals.extend((Proposal.model_validate(p), "agent-assisted offline synthesis") for p in recorded.get("proposals", []))
-    proposals.extend((p, "deterministic template") for p in templates(semantic, hardware))
-    if provider and remaining:
-        # Reserve budget for new live source even when deterministic templates are eligible.
-        template_budget = min(remaining - 1, len(proposals))
-    else:
-        template_budget = remaining
-    for i, (proposal, generation) in enumerate(proposals[:template_budget], 1):
+    proposals.extend((p, "deterministic autotuning") for p in generate(semantic, hardware, SIZES[contract.layout]))
+    report["search"] = {"budget": req.budget, "space": [{"strategy": p.strategy, "parameters": p.parameters,
+                                                        "provenance": generation} for p,generation in proposals],
+                        "decisions": []}
+    reserve = min(remaining, 1 + req.rounds) if provider else 0
+    observed = {req.source}
+    deterministic_failures = 0
+    for i, (proposal, generation) in enumerate(proposals, 1):
+        if proposal.source in observed:
+            report["search"]["decisions"].append({"strategy": proposal.strategy, "reason": "Duplicate source."})
+            continue
+        if remaining <= reserve or time.monotonic() >= tool.deadline:
+            report["search"]["decisions"].append({"strategy": proposal.strategy, "reason": "Search budget reached."})
+            break
+        observed.add(proposal.source)
         run(f"alternative-{i}", proposal, ["-O3", *native_flags, *[ISA_FLAGS[x] for x in proposal.isa], *common],
             generation, 0)
         remaining -= 1
+        if generation == "deterministic autotuning":
+            deterministic_failures = 1 + deterministic_failures if candidates[-1]["status"] != "VALIDATION_PASSED" else 0
+            if deterministic_failures >= 2:
+                report["search"]["decisions"].append(
+                    {"strategy": proposal.strategy, "reason": "Stopped after two consecutive autotuning failures."})
+                break
+    if not proposals:
+        report["search"]["decisions"].append({"reason": "No recoverable typed expression or compatible recorded candidate."})
 
     if req.negative_control:
         body = "out[0]=173.25f;"
@@ -132,8 +173,8 @@ def optimize_pipeline(tool, req, report, semantic, hardware, analysis, provider,
         # A control can never win even when a custom original matches it.
         candidates[-1].pop("benchmark", None)
 
+    measure()
     if provider and semantic.operation != "unknown":
-        observed = set()
         for iteration in range(min(remaining, 1 + req.rounds)):
             feedback = [{"id": c["id"], "strategy": c["strategy"], "status": c["status"], "reason": c.get("reason"),
                          "validation": c.get("validation"), "medians_ns": {n: v["median_ns"] for n, v in c.get("benchmark", {}).items()}}
@@ -156,10 +197,14 @@ def optimize_pipeline(tool, req, report, semantic, hardware, analysis, provider,
             candidate_id = f"live-{iteration}"
             run(candidate_id, proposal, ["-O3", *[ISA_FLAGS[x] for x in proposal.isa], *common],
                 "live inference", iteration, round(time.monotonic() - before, 4))
-            winner, note = rank(candidates)
+            if candidates[-1]["status"] == "VALIDATION_PASSED":
+                measure()
+            winner, note = rank(candidates, paired=True)
             report["refinement"].append({"round": iteration, "candidate_id": candidate_id,
                                          "outcome": candidates[-1]["status"], "current_winner": winner, "decision": note})
             if winner == candidate_id:
                 break
 
-    report["winner"], report["selection_reason"] = rank(candidates)
+    report["winner"], report["selection_reason"] = rank(candidates, paired=True)
+    if req.selection == "adaptive":
+        choose_dispatch(tool, req, candidates, report, run, ISA_FLAGS)
