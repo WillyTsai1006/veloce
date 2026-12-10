@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def command(*args):
     return subprocess.check_output(args)
 
-def probe(video, timed):
+def probe(video, timed, edits):
     data = json.loads(command("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", video))
     assert 180 <= float(data["format"]["duration"]) <= 300
     assert [x["codec_name"] for x in data["streams"]] == ["h264", "aac"]
@@ -26,7 +26,7 @@ def probe(video, timed):
     duration = float(data["format"]["duration"])
     assert abs(float(data["streams"][1]["duration"]) - duration) < 0.03
     assert abs(len(pcm) / 8000 - duration) < 0.15
-    cuts = [0] + [item["end"] for item in json.loads((ROOT / "docs/submission/demo_edit.json").read_text())]
+    cuts = [0] + [item["end"] for item in edits]
     for cue in timed:
         start, end = cue["start"], cue["end"]
         assert cuts[cue["shot"]-1] <= start < end <= cuts[cue["shot"]]
@@ -111,14 +111,17 @@ def mobile(video, screenshot):
                 }""")
                 page.wait_for_function("document.querySelector('video').currentTime > 0.5")
                 page.evaluate("document.querySelector('video').pause()")
-                for instant in (42, 74, 139, 185, 211, 245, 254):
+                duration = page.evaluate("document.querySelector('video').duration")
+                checkpoints = (42, 74, 139, 185, 211, 245, 254)
+                for index, fraction in enumerate(x/255 for x in checkpoints):
+                    instant = round(fraction*duration, 2)
                     page.evaluate("(t) => { document.querySelector('video').currentTime=t; }", instant)
                     page.wait_for_function("""t => {
                         const v = document.querySelector('video');
                         return !v.seeking && !v.error && v.readyState >= 2 &&
                                Math.abs(v.currentTime-t) < 0.05 && v.getBoundingClientRect().width <= innerWidth;
                     }""", arg=instant)
-                    if screenshot and instant == 211:
+                    if screenshot and index == 4:
                         page.locator("video").screenshot(path=screenshot)
                 assert 206 in responses
                 browser.close()
@@ -131,7 +134,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("video", type=Path)
     parser.add_argument("--screenshot", type=Path)
+    parser.add_argument("--edits", type=Path, default=ROOT / "docs/submission/demo_edit.json")
     args = parser.parse_args()
     ledger = json.loads(args.video.with_name("demo_timing.json").read_text())
-    probe(args.video, ledger)
+    probe(args.video, ledger, json.loads(args.edits.read_text()))
     mobile(args.video, args.screenshot)

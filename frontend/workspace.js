@@ -4,7 +4,8 @@ const tabs = byId("tabs");
 const modeLabels = {
   recorded: "RECORDED AI ARTIFACT",
   deterministic: "DETERMINISTIC BASELINE",
-  live: "LIVE INFERENCE",
+  live: "LIVE REQUEST",
+  hybrid: "HYBRID RECOVERY",
 };
 const operationName = (name) => name.replaceAll("_", " ");
 const round = (x, places = 2) => Number(x).toLocaleString("en-US", { maximumFractionDigits: places });
@@ -98,7 +99,7 @@ function loadExample() {
 }
 
 function analysisPanel() {
-  const views = {llvm_ir: "LLVM IR", assembly: "Assembly", features: "Static features", remarks: "Compiler remarks"};
+  const views = {llvm_ir: "LLVM IR", assembly: "Assembly", features: "Static features", structure: "Structural analysis", structural_ir: "Scalar IR evidence", remarks: "Compiler remarks"};
   const controls = node("div", undefined, "subtabs");
   for (const [id, label] of Object.entries(views)) {
     const button = node("button", label, "secondary");
@@ -108,6 +109,13 @@ function analysisPanel() {
   }
   output.append(controls);
   const value = report.analysis[analysisView];
+  if (analysisView === "structure" && value) {
+    output.append(keyValues([["Basic blocks", Object.keys(value.blocks).length],
+      ["Control-flow edges", value.edges.length], ["Dominance back-edge candidates", value.back_edges.length],
+      ["Loop-carried values", value.loop_carried.length], ["Pointers tracked", value.pointer_operations.length]]),
+      note("Line references point to Scalar IR evidence. Vector-width lines point to normalized optimized IR."));
+  }
+
   if (analysisView === "features") output.append(note("Text heuristics derived from compiler IR. Dependencies and memory patterns are hints."));
   output.append(code(typeof value === "string" ? (value || "Clang emitted no vectorization remark.") : json(value)));
 }
@@ -119,11 +127,30 @@ function semanticPanel() {
     keyValues([
       ["Memory", semantic.memory_pattern],
       ["Dependencies", semantic.dependencies.join(", ") || "None identified"],
-      ["Numerical policy", semantic.constraints.mode === "strict" ? "Strict f32 comparison · contraction off" : "Explicit f32 tolerances"],
+      ["Numerical policy", semantic.constraints.mode === "strict" ? "Strict f32 comparison · contraction off" : `Relaxed f32 · atol=${report.contract.atol}, rtol=${report.contract.rtol}`],
       ["Side effects", semantic.side_effects],
       ["Unknowns", semantic.unknowns.join(" ") || "None reported"],
     ]));
+  const provenance = report.semantic_provenance;
+  if (provenance) {
+    output.append(keyValues([
+      ["Semantic provenance", provenance.source],
+      ["Live inference", provenance.inference],
+      ["Evidence checker", provenance.evidence_check],
+      ...(provenance.check_detail ? [["Rejected hypothesis", provenance.check_detail]] : []),
+      ["Invocation / fallback", provenance.reason || provenance.lift_abstention || "Deterministic trace resolved"],
+    ]));
+  }
   if (report.recorded_provenance) output.append(note(report.recorded_provenance.method));
+  if (semantic.schema_version === "2.0") {
+    const c = semantic.computation;
+    if (c) {
+      const details = node("details");
+      details.append(node("summary", "Typed expression and legality"),
+        code(json(c)));
+      output.append(details);
+    } else output.append(note("Semantic IR v2 has no resolved typed computation for this input."));
+  }
   if (semantic.hypotheses.length) {
     output.append(table(["Hypothesis", "Self-reported score", "Evidence"], semantic.hypotheses.map(
       (h) => [operationName(h.operation), round(h.confidence), h.evidence.join("; ")])));
@@ -158,6 +185,26 @@ function candidatePanel() {
     return;
   }
   output.append(note(report.selection_reason));
+  const contract = report.contract;
+  output.append(note(contract.mode === "strict"
+    ? "Strict f32 uses bitwise comparison and keeps reduction order. Ordered alternatives are eligible."
+    : `Relaxed f32 uses atol=${contract.atol} and rtol=${contract.rtol}. Reordered accumulators must pass these tolerances.`));
+  if (report.search) {
+    const search = node("details");
+    search.append(node("summary", "Bounded search space and decisions"), code(json(report.search)));
+    output.append(search);
+  }
+  if (report.dispatch) {
+    const dispatch = report.dispatch;
+    output.append(keyValues([["Selection mode", "Adaptive"], ["Active exact-size routes",
+      Object.entries(dispatch.routes).map(([n, id]) => `n=${n} → ${id}`).join(", ") || "Compiler for all sizes"],
+      ["Fallback", dispatch.fallback || "None"], ["Independent retest sizes", dispatch.holdout_sizes?.join(", ") || "Unavailable"]]));
+    if (dispatch.measurements) {
+      const evidence = node("details");
+      evidence.append(node("summary", "Dispatcher overhead and independent retest"), code(json(dispatch.measurements)));
+      output.append(evidence);
+    }
+  }
   output.append(table(["Candidate", "Provenance", "Status"], candidates.map((c) => {
     const name = node("button", c.id, "secondary");
     name.setAttribute("aria-pressed", c.id === selectedCandidate);
@@ -174,6 +221,7 @@ function candidatePanel() {
       ["Validation", validation ? `${validation.tested - validation.failed_cases}/${validation.tested} cases passed` : "Unavailable"],
       ["Max absolute / relative error", validation ? `${scientific(validation.max_absolute_error)} / ${scientific(validation.max_relative_error)}` : "Unavailable"],
       ["Assumptions", candidate.assumptions.join(", ") || "Original contract"],
+      ["Search parameters", Object.entries(candidate.parameters || {}).map(([key,value]) => `${key}=${value}`).join(", ") || "Baseline"],
     ]));
   if (candidate.reason) output.append(note(candidate.reason));
   if (candidate.compile_diagnostics) output.append(code(candidate.compile_diagnostics));
@@ -232,11 +280,43 @@ function chart(canvas, rows) {
   });
 }
 
+function engineeringEvidence() {
+  if (!report.diagnostics) return;
+  const details = node("details");
+  details.append(node("summary", "Optimization diagnostics"),
+    table(["Evidence level", "Finding", "Basis"], report.diagnostics.map(row =>
+      [row.level, row.detail, row.evidence])));
+  const cost = node("details");
+  cost.append(node("summary", "Optimization cost and break-even calls"),
+    note("Online phase times are seconds. Estimates require paired evidence and an accepted implementation."),
+    keyValues(Object.entries(report.phase_seconds).map(([name, seconds]) =>
+      [operationName(name), seconds == null ? "Unknown" : `${round(seconds, 4)} s`])),
+    note(report.cost.reason));
+  const sizes = Object.entries(report.cost.sizes);
+  if (sizes.length) {
+    cost.append(table(["n", "Median saved ns per call", "Estimated calls", "Calls at minimum observed savings"],
+      sizes.map(([n, result]) => [n, round(result.median_saved_ns_per_call), result.estimated_calls,
+        result.calls_at_minimum_observed_savings])));
+  }
+  if (report.cost.excluded?.length) cost.append(note(`Excluded costs · ${report.cost.excluded.join(", ")}`));
+  output.append(details, cost);
+}
+
 function benchmarkPanel() {
+  engineeringEvidence();
   const evaluated = report.candidates.filter((c) => c.benchmark);
   if (!evaluated.length) {
     output.append(note("No completed native benchmark for this run."));
     return;
+  }
+  if (report.benchmark_sessions?.length) {
+    const rounds = report.benchmark_sessions.at(-1);
+    const details = node("details");
+    details.append(node("summary", "Interleaved rounds and paired uncertainty"),
+      note(`${rounds.process_rounds} independent rounds per size. Process medians are paired against the fastest optimized compiler in that round. Minimum ratio and cross-round gate are used conservatively.`),
+      code(json({pinned_cpu: report.benchmark_affinity_cpu, execution_order: rounds.execution_order,
+        paired: Object.fromEntries(evaluated.filter(c=>c.paired).map(c=>[c.id,c.paired]))})));
+    output.append(details);
   }
   output.append(node("h3", `Selected: ${report.winner || "none"}`), note(report.selection_reason));
   const canvas = node("canvas");
@@ -249,7 +329,7 @@ function benchmarkPanel() {
     label.style.color = seriesColors[index % seriesColors.length];
   });
   output.append(legend);
-  output.append(table(["Candidate", "n", "Median ns", "P95 ns", "Faster ×", "Runs"], evaluated.flatMap((c) =>
+  output.append(table(["Candidate", "n", "Median ns", "P95 ns", "Observed ×", "Runs"], evaluated.flatMap((c) =>
     Object.entries(c.benchmark).map(([n, t]) => [
       c.id, n, round(t.median_ns), round(t.p95_ns), c.speedup?.[n] ? round(c.speedup[n]) : "—",
       t.stable ? t.runs_ns.length : `${t.runs_ns.length} · variable`,
@@ -286,7 +366,7 @@ async function run(optimize) {
         atol: Number(byId("atol").value), rtol: Number(byId("rtol").value),
       },
       mode: byId("mode").value, budget: Number(byId("budget").value), rounds: Number(byId("rounds").value),
-      inference_budget: Number(byId("inferences").value), timeout: Number(byId("timeout").value),
+      inference_budget: Number(byId("inferences").value), selection: byId("selection").value, timeout: Number(byId("timeout").value),
       negative_control: byId("negative").checked,
     };
     const {job} = await fetchJson(`/api/run?optimize=${optimize}`, {
@@ -365,6 +445,6 @@ try {
     byId("example").append(opt);
   }
   byId("example").value = "matrix_multiplication-1";
-  byId("provider").textContent = status.live_configured ? "Live provider configured" : "Live provider unconfigured";
+  byId("provider").textContent = status.live_configured ? (status.live_http_enabled ? "Live provider configured · local only" : "Live provider configured · HTTP disabled") : "Live provider unconfigured";
   loadExample();
 } catch (error) { feedback(`Startup failed: ${error.message}`, true); }

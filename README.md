@@ -1,10 +1,25 @@
 # Veloce
 
+**v1.0 Demo Day 送件版** · [正式提交材料](docs/final_submission/SUBMISSION_MANIFEST.md) · [Linux 安裝與操作](docs/final_submission/03_Product_Access.md) · [本輪證據](results/v1.0/)
+
 **Recover Lost Semantics. Unlock Hardware Performance.**
 
 Veloce 是 AI-assisted semantic compiler 研究原型。它從 Clang 產生的 LLVM IR 復原數值運算的意圖，用結構化 Semantic IR 和實際硬體選擇候選策略，再由獨立差分測試與原生效能量測決定是否採用。若候選未通過，系統保留最合適的編譯器 baseline。
 
-[4:15 Demo 影片](docs/submission/02_Demo_Video.mp4) · [最終報告](FINAL_REPORT.md) · [研究結果](results/experiment_report.md) · [Demo Day 提交材料](docs/submission/submission_manifest.md) · [系統邊界](docs/submission/04_System_Boundary.pdf)
+[4:27 正式 Demo 影片](docs/final_submission/02_Demo_Video.mp4) · [v1.0 技術交付](docs/final_submission/FINAL_TECHNICAL_REPORT.md) · [定點實驗](results/v1.0/experiment_report.md) · [系統邊界](docs/final_submission/04_System_Boundary.pdf)
+
+## v0.2 研究分支
+
+v0.2 加入證據可追溯的 scalar LLVM 分析、型別化 Semantic IR、deterministic autotuning、交錯配對 benchmark 與精確尺寸 adaptive dispatch。v0.1 的提交材料與實驗留在穩定提交 `172757d`。 [技術報告](docs/v0.2_technical_report.md) · [審查回覆](docs/v0.2_review_response.md) · [新版研究結果](results/v0.2/experiment_report.md)
+
+用工作台的 **Structural analysis** 查看 CFG 和 PHI，透過 **Scalar IR evidence** 找到所列行號。展開 **Optimization controls** 可選 Global 或 Adaptive。Adaptive 只會採用經完整派送器複驗的精確尺寸，其餘尺寸回退至 compiler baseline。
+
+重跑 v0.2 研究時，將新資料寫入獨立目錄。
+
+```bash
+source scripts/cloud-env.sh
+.venv/bin/python -m experiments.run_v02 --output /tmp/veloce-v02-study
+```
 
 ## 啟動
 
@@ -37,7 +52,7 @@ Strict 逐位元比較 f32（包含 signed zero 和 NaN 位元），並使用 `-
 
 ## 即時推論
 
-把 `LLM_BASE_URL`、`LLM_MODEL` 與所需的 `LLM_API_KEY` 設為程序環境變數後重啟，再選 Live Inference。可設定 `LLM_TIMEOUT`、`LLM_MAX_RETRIES` 與 `LLM_MAX_TOKENS`。範例請見 [.env.example](.env.example)。腳本使用程序環境變數，管理者可透過服務或 Cloud Secrets 注入。執行 Live 時，匿名 IR 與數值契約會送到指定 provider，候選生成則會另外傳送原始碼與量測回饋。歷史結果來自 Codex 離線審閱與合成。見 [最終報告](FINAL_REPORT.md)。
+把 `LLM_BASE_URL`、`LLM_MODEL` 與所需的 `LLM_API_KEY` 設為私密程序環境變數。若由本機瀏覽器使用，設定 `VELOCE_ENABLE_LIVE_HTTP=1` 後在 loopback 重啟，再選 Live inference，或讓 Hybrid 只在解析未完成時發出請求。可設定 `LLM_TIMEOUT`、`LLM_MAX_RETRIES` 與 `LLM_MAX_TOKENS`。範例請見 [.env.example](.env.example)。腳本使用程序環境變數，管理者可透過服務或 Cloud Secrets 注入。執行 Live 時，匿名 IR 與數值契約會送到指定 provider，候選生成則會另外傳送原始碼與量測回饋。歷史結果來自 Codex 離線審閱與合成。見 [最終報告](FINAL_REPORT.md)。
 
 ## 驗證與重現
 

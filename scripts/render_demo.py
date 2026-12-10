@@ -44,7 +44,7 @@ def clock(value, ass=False):
     sec, fraction = divmod(remaining, scale)
     return f"0:{minutes:02d}:{sec:02d}.{fraction:02d}" if ass else f"00:{minutes:02d}:{sec:02d},{fraction:03d}"
 
-async def synthesize(lines, work):
+async def synthesize(lines, work, rate):
     import edge_tts
     import edge_tts.communicate
     # Use the environment CA store, including its configured proxy CA.
@@ -56,7 +56,7 @@ async def synthesize(lines, work):
         async with limit:
             for attempt in range(3):
                 try:
-                    request = edge_tts.Communicate(line, voice=VOICE, rate=RATE, proxy=os.getenv("HTTPS_PROXY"))
+                    request = edge_tts.Communicate(line, voice=VOICE, rate=rate, proxy=os.getenv("HTTPS_PROXY"))
                     await asyncio.wait_for(request.save(str(audio)), timeout=30)
                     return audio
                 except (OSError, TimeoutError, edge_tts.exceptions.EdgeTTSException):
@@ -173,11 +173,11 @@ def manifest(work, name, files):
     path.write_text("".join(f"file '{item}'\n" for item in files))
     return path
 
-def render(recording, destination, silent):
-    edits = json.loads((SUBMISSION / "demo_edit.json").read_text())
+def render(recording, destination, silent, edit_path, rate):
+    edits = json.loads(edit_path.read_text())
     with TemporaryDirectory(prefix="veloce-demo-") as temporary:
         work = Path(temporary)
-        audio = [] if silent else asyncio.run(synthesize([text for edit in edits for text in edit["lines"]], work))
+        audio = [] if silent else asyncio.run(synthesize([text for edit in edits for text in edit["lines"]], work, rate))
         events, audio_parts, ledger = align(edits, audio, work)
         ass, srt = work / "captions.ass", destination.with_name("02_Demo_Subtitles.srt")
         subtitles(events, ass, srt)
@@ -201,5 +201,7 @@ if __name__ == "__main__":
     parser.add_argument("recording", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--silent", action="store_true")
+    parser.add_argument("--edits", type=Path, default=SUBMISSION / "demo_edit.json")
+    parser.add_argument("--rate", default=RATE)
     args = parser.parse_args()
-    render(args.recording, args.destination, args.silent)
+    render(args.recording, args.destination, args.silent, args.edits, args.rate)

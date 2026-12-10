@@ -43,7 +43,12 @@ def bundle(report):
         "required_isa": selected["isa"] if selected else [], "execution": report["execution"],
         "validation_cases": holdout_cases(Contract.model_validate(contract)), "benchmark_seed": 71357,
         "total_seconds": report["total_seconds"], "provider_requests": report["inference"],
+        "semantic_provenance": report.get("semantic_provenance"),
+        "phase_seconds": report.get("phase_seconds"), "cost": report.get("cost"),
+        "diagnostics": report.get("diagnostics"),
         "selection_reason": report.get("selection_reason"),
+        "selection_mode": report.get("selection_mode", "global"),
+        "dispatch": {k: info for k, info in report.get("dispatch", {}).items() if k in {"routes", "fallback", "reason"}},
     }
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
         archive.writestr("original." + extension, report["original_source"])

@@ -1,0 +1,4 @@
+Media PASS: 267.000000 seconds, H.264 + AAC, full decode, 27 cues contain speech and align with their shots.
+Mobile browser PASS: 390×844 Chromium playback, seven seeks through the ending, HTTP range requests.
+SRT PASS: 27 ordered, non-overlapping cue intervals within 267 seconds.
+Preservation PASS: final MP4, external SRT and script match the approved v0.2 files byte for byte.

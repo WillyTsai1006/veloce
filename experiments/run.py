@@ -95,7 +95,7 @@ def run(destination, mode, case_filter=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument("--output", type=Path, default=Path("results/v0.2/legacy_runner"))
     parser.add_argument("--mode", choices=("recorded", "deterministic", "live"), default="recorded")
     parser.add_argument("--case")
     options = parser.parse_args()

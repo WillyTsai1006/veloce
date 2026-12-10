@@ -39,7 +39,10 @@ def compare(reference, candidate, contract):
 def holdout_cases(contract):
     extra = [n for n in SIZES[contract.layout] if n not in {case[0] for case in HOLDOUT}]
     extra.append(256 if contract.layout == "matrix" else 16384)
-    return HOLDOUT + [(n, 9109 + (len(HOLDOUT) + i) * 31, 0) for i, n in enumerate(extra)]
+    extra_cases = [(n, 9109 + (len(HOLDOUT) + i) * 31, 0) for i, n in enumerate(extra)]
+    adjacencies = [value for size in SIZES[contract.layout] for value in (size-1, size+1)]
+    added = [(n, 17783 + i*53, 4 if i % 3 else 5) for i, n in enumerate([0, 1, 2, 4, 5, 9, *adjacencies])]
+    return HOLDOUT + extra_cases + added
 
 def validate(tool, executable, contract, references):
     cases, errors = [], []
@@ -74,7 +77,7 @@ def benchmark(tool, executable, contract):
                           "stable": max(run_medians) / min(run_medians) <= 1.12}
     return result
 
-def rank(candidates):
+def rank(candidates, paired=False):
     baselines = [c for c in candidates if c["id"] in ("o3", "native") and c.get("benchmark")]
     if not baselines:
         original = next((c for c in candidates if c["id"] == "o0" and c.get("benchmark")), None)
@@ -101,10 +104,18 @@ def rank(candidates):
         wins = all(max(times[n]["run_medians_ns"]) * 1.07 <=
                    min(min(b["benchmark"][n]["run_medians_ns"]) for b in baselines) for n in sizes)
         c["status"] = "REJECTED" if stable else "INCONCLUSIVE"
+        eligible_sizes = c.get("paired", {})
+        if paired:
+            wins = all(eligible_sizes.get(n, {}).get("eligible", False) for n in sizes)
         if len(baselines) == 2 and stable and wins:
             eligible.append(c)
+        elif not stable:
+            c["reason"] = "At least one measured size exceeded the process-median variability gate."
+        elif not wins:
+            c["reason"] = "At least one measured size failed the 7% conservative improvement gate."
     winner = min(eligible, key=score) if eligible else baseline
     winner["status"] = "ACCEPTED"
+    winner.pop("reason", None)
     note = ("Candidate cleared the independent-run margin at every measured size." if eligible else
             "Retained the fastest aggregate validated compiler baseline. No alternative cleared the margin at every size.")
     return winner["id"], note
