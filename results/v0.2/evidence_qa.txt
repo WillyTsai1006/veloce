@@ -1,0 +1,4 @@
+PASS: 20 original cases, 18 separately labeled holdout cases, two relaxed trials, and 41145 complete raw timing samples.
+PASS: original v0.1 results and submission material unchanged.
+PASS: 3-page evidence supplement verified with pdfinfo.
+Recovered runtime: visible zombie process count = 0

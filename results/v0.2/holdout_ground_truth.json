@@ -1,0 +1,74 @@
+{
+  "534c6e7095a38d6c133fa9fb436d4d118d93ec36e10881b02cb2f4d00f51b5c2": {
+    "operation": "elementwise",
+    "expected_expression": "a-b"
+  },
+  "d5c0cfc3f3e67108357ff127f7345fb2c8d57c6a0188f81588f3ec64f7e8cad0": {
+    "operation": "elementwise",
+    "expected_expression": "(a+b)*0.5"
+  },
+  "16d8f7466a1444b71a5a8c02e50df9b14172db867134499cf2d15b15196a519a": {
+    "operation": "elementwise",
+    "expected_expression": "a*b-a"
+  },
+  "5079143a96e6446794d599da321b798c30603417070946688d13796aa56b208f": {
+    "operation": "elementwise",
+    "expected_expression": "a/(b+2.0)"
+  },
+  "1f5890a40a7e5b618c6899508fc6c0ceddbc506408a72c65e8a9f2f7fcdc2a91": {
+    "operation": "stencil",
+    "expected_expression": "l*0.5+c*0.25+r*0.125"
+  },
+  "2d439dee234e86d3e755a2ae774c4e6afb759a30df9fdaf16020efbb4a5b2707": {
+    "operation": "stencil",
+    "expected_expression": "(r-l)*0.5"
+  },
+  "86ea0109522355b359571279882c45306743a871b527f20ea3a0065eb6acfaff": {
+    "operation": "stencil",
+    "expected_expression": "l-r"
+  },
+  "10ef747572679b764094099a86199f0d686361ce6014810567b03a6a85dbc7fa": {
+    "operation": "reduction",
+    "expected_expression": "s+a*a"
+  },
+  "7e9199beca2f7993ab1209b0ccf0a074cdf7ba2cf86d3c097d114ba79b013394": {
+    "operation": "reduction",
+    "expected_expression": "s+(a-b)"
+  },
+  "a9daceec27b9e05c7bff578742d6328567a37a097d853d4a1d23ad8544543332": {
+    "operation": "reduction",
+    "expected_expression": "s+a"
+  },
+  "6145f5a568897307feaee10936d184b72c64e65c58aae1262cfe39c17a7827d3": {
+    "operation": "dot_product",
+    "expected_expression": "s+a*b"
+  },
+  "f7eaea46b63dc7ce1f21e86f321ca546251e11ad3ac897f40c149d28ab69a169": {
+    "operation": "prefix_sum",
+    "expected_expression": "s+(a*0.5)"
+  },
+  "6c580f0535aa6befe615a72883ff0d9e08b2f9f00bd46b137af3cd938f665fd4": {
+    "operation": "prefix_sum",
+    "expected_expression": "s"
+  },
+  "48712010a2b0c7308c564b77acf06283cd697f501a91756ba625929146f14658": {
+    "operation": "matrix_multiplication",
+    "expected_expression": null
+  },
+  "9921444b31a252687b267b14b60401270e45d8b433907cccb817aee78ee45d00": {
+    "operation": "matrix_multiplication",
+    "expected_expression": null
+  },
+  "746b75326b3e357ea4dee6f7a06f6111c9cbf26ce5b6d1a8357fc11a213360d0": {
+    "operation": "unknown",
+    "expected_expression": null
+  },
+  "226f46b9874b2802224961bdd94849e19c43118e899e3e19f2cb2f719ea2bf90": {
+    "operation": "unknown",
+    "expected_expression": null
+  },
+  "f8453a184011e0b7681ff4040ce59e02410240234efe77f813115475d67a22b7": {
+    "operation": "unknown",
+    "expected_expression": null
+  }
+}

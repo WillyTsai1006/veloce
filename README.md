@@ -6,6 +6,19 @@ Veloce 是 AI-assisted semantic compiler 研究原型。它從 Clang 產生的 L
 
 [4:15 Demo 影片](docs/submission/02_Demo_Video.mp4) · [最終報告](FINAL_REPORT.md) · [研究結果](results/experiment_report.md) · [Demo Day 提交材料](docs/submission/submission_manifest.md) · [系統邊界](docs/submission/04_System_Boundary.pdf)
 
+## v0.2 研究分支
+
+v0.2 加入證據可追溯的 scalar LLVM 分析、型別化 Semantic IR、deterministic autotuning、交錯配對 benchmark 與精確尺寸 adaptive dispatch。v0.1 的提交材料與實驗留在穩定提交 `172757d`。 [技術報告](docs/v0.2_technical_report.md) · [審查回覆](docs/v0.2_review_response.md) · [新版研究結果](results/v0.2/experiment_report.md)
+
+用工作台的 **Structural analysis** 查看 CFG 和 PHI，透過 **Scalar IR evidence** 找到所列行號。展開 **Optimization controls** 可選 Global 或 Adaptive。Adaptive 只會採用經完整派送器複驗的精確尺寸，其餘尺寸回退至 compiler baseline。
+
+重跑 v0.2 研究時，將新資料寫入獨立目錄。
+
+```bash
+source scripts/cloud-env.sh
+.venv/bin/python -m experiments.run_v02 --output /tmp/veloce-v02-study
+```
+
 ## 啟動
 
 在 Linux 使用 Python 3.11+、Clang / Clang++、系統 linker 與 C/C++ 開發標頭、bubblewrap、prlimit、libseccomp2。需支援非特權使用者、mount、PID 與 network namespaces，並允許載入 seccomp。Cloud 驗證組合為 Debian 13、Python 3.12、Clang 19.1.7、bubblewrap 0.12.0。以下安裝命令供評審或維護者使用。

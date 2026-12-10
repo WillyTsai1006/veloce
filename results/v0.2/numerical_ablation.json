@@ -1,0 +1,254 @@
+{
+  "reduction": {
+    "expression": "s+a*a",
+    "candidate_parameters": {
+      "family": "multi-accumulator",
+      "lanes": 4
+    },
+    "strict": {
+      "tested": 28,
+      "failed_cases": 13,
+      "failures": [
+        {
+          "n": 7,
+          "seed": 9233,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16,
+          "seed": 9326,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 63,
+          "seed": 9450,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 97,
+          "seed": 9481,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 1024,
+          "seed": 9512,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16381,
+          "seed": 9543,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16384,
+          "seed": 9574,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 9,
+          "seed": 18048,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 62,
+          "seed": 18101,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 1023,
+          "seed": 18207,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 1025,
+          "seed": 18260,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16380,
+          "seed": 18313,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16382,
+          "seed": 18366,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        }
+      ],
+      "max_absolute_error": 4980736.0,
+      "max_relative_error": 1.4917028225907577e-06,
+      "contract": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      }
+    },
+    "relaxed": {
+      "tested": 28,
+      "failed_cases": 0,
+      "failures": [],
+      "max_absolute_error": 4980736.0,
+      "max_relative_error": 1.4917028225907577e-06,
+      "contract": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "relaxed",
+        "atol": 0.0001,
+        "rtol": 0.0001
+      }
+    }
+  },
+  "dot_product": {
+    "expression": "s+a*b",
+    "candidate_parameters": {
+      "family": "multi-accumulator",
+      "lanes": 4
+    },
+    "strict": {
+      "tested": 28,
+      "failed_cases": 17,
+      "failures": [
+        {
+          "n": 8,
+          "seed": 9264,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 15,
+          "seed": 9295,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16,
+          "seed": 9326,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 17,
+          "seed": 9357,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 31,
+          "seed": 9388,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 63,
+          "seed": 9450,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 97,
+          "seed": 9481,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 1024,
+          "seed": 9512,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16381,
+          "seed": 9543,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16384,
+          "seed": 9574,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 9,
+          "seed": 18048,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 62,
+          "seed": 18101,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 64,
+          "seed": 18154,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 1023,
+          "seed": 18207,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 1025,
+          "seed": 18260,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16380,
+          "seed": 18313,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        },
+        {
+          "n": 16382,
+          "seed": 18366,
+          "failed_elements": 1,
+          "nonfinite_mismatches": 0
+        }
+      ],
+      "max_absolute_error": 5.4375,
+      "max_relative_error": 6.6192608185782874e-06,
+      "contract": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "strict",
+        "atol": 1e-06,
+        "rtol": 1e-05
+      }
+    },
+    "relaxed": {
+      "tested": 28,
+      "failed_cases": 0,
+      "failures": [],
+      "max_absolute_error": 5.4375,
+      "max_relative_error": 6.6192608185782874e-06,
+      "contract": {
+        "language": "c",
+        "layout": "vector",
+        "mode": "relaxed",
+        "atol": 0.0001,
+        "rtol": 0.0001
+      }
+    }
+  }
+}

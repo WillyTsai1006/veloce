@@ -98,7 +98,7 @@ def main():
         "", "## Generalization", "",
         f"新合成 holdout 有 {counts['total']} 案。Deterministic operation 分類 {counts['classification_correct']}/{counts['total']}，已知類別 abstention {counts['known_abstentions']} 案，超出子集的案例 false positives {counts['unknown_false_positives']}/{counts['out_of_scope_count']}。",
         f"同一封包上的 v0.1 規則為 {counts['legacy_classification_correct']}/{counts['total']}，超出子集的 false positives 為 {counts['legacy_unknown_false_positives']}/{counts['out_of_scope_count']}。",
-        f"運算式在可評分的 {counts['expression_cases']} 案中符合 oracle {counts['expression_correct']} 案。評分只規範二元加法與乘法的左右順序，原積分順序仍由 native strict 測試限制。原始 oracle 是語法比對用途，沒有作成 optimizer 的輸入。",
+        f"運算式在可評分的 {counts['expression_cases']} 案中符合 oracle {counts['expression_correct']} 案。評分只規範二元加法與乘法的左右順序，原運算分組與累加順序仍由 native strict 測試限制。原始 oracle 是語法比對用途，沒有作成 optimizer 的輸入。",
         "資料設計與評分在同一開發工作階段。匿名 IR packet 使用 hash 排序並和 ground truth 分檔保存。獨立評估尚未完成，Live inference BLOCKED。", "",
         "| Holdout 類別 | 案例 | v0.1 規則 | v0.2 正確 | v0.2 UNKNOWN |",
         "| --- | ---: | ---: | ---: | ---: |",
@@ -127,6 +127,15 @@ def main():
         "", "## 保存資料", "",
         "[comparison.json](comparison.json) · [raw_timings.json](raw_timings.json) · [匿名 IR](holdout_anonymized_ir.json) · [ground truth](holdout_ground_truth.json) · [原 v0.1 證據](../experiment_report.md)",
     ]
+    if (RESULTS/"numerical_ablation.json").is_file():
+        text += ["", "## 數值契約控制對照", "",
+                 "用相同四累加器 binary、相同 reference 及相同 holdout，僅改變差分比較規則。", "",
+                 "| 運算 | Strict 失敗輸入 | Relaxed 失敗輸入 |",
+                 "| --- | ---: | ---: |"]
+        for operation, row in read(RESULTS/"numerical_ablation.json").items():
+            strict, relaxed = row["strict"], row["relaxed"]
+            text.append(f"| {operation} | {strict['failed_cases']}/{strict['tested']} | {relaxed['failed_cases']}/{relaxed['tested']} |")
+        text += ["", "這兩例中，改變累加分組足以讓候選違反 bitwise 契約。顯式 tolerance 下兩個相同實作均通過。這組局部驗證支持契約對可用策略的影響。 [數值控制結果](numerical_ablation.json)"]
     if (RESULTS/"hardware_ablation.json").is_file():
         text += ["", "## ISA 資訊消融", "",
                  "只在 synthesis 隱藏 ISA，將 register microtile 寬度由 8 改為 4。同一嚴格契約、source、編譯旗標和配對輪次控制其餘條件。比值為 masked 的時間除以 observed。", "",
