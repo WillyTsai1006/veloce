@@ -47,6 +47,8 @@ Cloud 使用 Debian 13、AMD EPYC 7763、x86_64、Clang 19.1.7。Affinity 可用
 
 ## 交付
 
+新版 Demo 保留實際操作畫面，改用台灣華語神經語音與同步繁體字幕。影片及手機瀏覽器模擬的測試證據見 [影片驗收](docs/submission/02_Demo_QA.md)。自然度與目標手機的實機體驗待人工確認。
+
 - 產品入口、安裝與驗證：[README.md](README.md)
 - 程式：[core/](core/)、[runtime/](runtime/)、[api/](api/)、[frontend/](frontend/)
 - 七頁簡報：[01_Project_Presentation.pdf](docs/submission/01_Project_Presentation.pdf)

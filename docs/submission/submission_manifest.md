@@ -3,7 +3,8 @@
 | 交付項目 | 檔案 | 核對方式 |
 | --- | --- | --- |
 | 專案簡報 | [01_Project_Presentation.pdf](01_Project_Presentation.pdf) | 七頁繁中簡報，使用實際 UI 和量測證據 |
-| Demo 影片 | [02_Demo_Video.mp4](02_Demo_Video.mp4) | 4:15，H.264 影音檔含 AAC 合成華語旁白與繁中字幕 |
+| Demo 影片 | [02_Demo_Video.mp4](02_Demo_Video.mp4) | 4:15，實際操作錄影、台灣華語神經語音與內嵌繁中字幕 |
+| 字幕與驗收 | [02_Demo_Subtitles.srt](02_Demo_Subtitles.srt)、[02_Demo_QA.md](02_Demo_QA.md) | 可獨立載入字幕，附驗收結果與待確認項目 |
 | 操作稿 | [02_Demo_Script.md](02_Demo_Script.md) | 逐段旁白與實際操作 |
 | 走查清單 | [02_Demo_Checklist.md](02_Demo_Checklist.md) | 分析、語義、候選、benchmark 與匯出 |
 | 產品取得方式 | [03_Product_Access.md](03_Product_Access.md) | 公開 GitHub 工作分支可攜版與啟動命令 |

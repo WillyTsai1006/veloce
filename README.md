@@ -4,7 +4,7 @@
 
 Veloce 是 AI-assisted semantic compiler 研究原型。它從 Clang 產生的 LLVM IR 復原數值運算的意圖，用結構化 Semantic IR 和實際硬體選擇候選策略，再由獨立差分測試與原生效能量測決定是否採用。若候選未通過，系統保留最合適的編譯器 baseline。
 
-[最終報告](FINAL_REPORT.md) · [研究結果](results/experiment_report.md) · [Demo Day 提交材料](docs/submission/submission_manifest.md) · [系統邊界](docs/submission/04_System_Boundary.pdf)
+[4:15 Demo 影片](docs/submission/02_Demo_Video.mp4) · [最終報告](FINAL_REPORT.md) · [研究結果](results/experiment_report.md) · [Demo Day 提交材料](docs/submission/submission_manifest.md) · [系統邊界](docs/submission/04_System_Boundary.pdf)
 
 ## 啟動
 
