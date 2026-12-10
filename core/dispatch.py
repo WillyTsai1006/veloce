@@ -22,7 +22,7 @@ def dispatch_source(baseline, routes, language):
     parts.append(source_code(body, language))
     return "\n\n".join(parts)
 
-def choose_dispatch(tool, request, candidates, report, run, isa_flags):
+def choose_dispatch(tool, request, candidates, report, run):
     sizes = SIZES[request.contract.layout]
     baselines = [c for c in candidates if c["id"] in {"o3", "native"} and c.get("benchmark")]
     prior = report.get("winner")
@@ -36,14 +36,16 @@ def choose_dispatch(tool, request, candidates, report, run, isa_flags):
     fallback["status"] = "ACCEPTED"
     routes = {}
     for n in sizes:
-        eligible = [c for c in candidates if c["id"] not in COMPILERS and c.get("paired", {}).get(str(n), {}).get("eligible")]
+        eligible = [c for c in candidates if c["id"] not in COMPILERS
+                    and (not c.get("isa") or "-march=native" in fallback["flags"])
+                    and c.get("paired", {}).get(str(n), {}).get("eligible")]
         if eligible:
             routes[n] = max(eligible, key=lambda c: c["paired"][str(n)]["minimum_speedup"])
     policy = {"routes": {}, "proposed_routes": {str(n): c["id"] for n,c in routes.items()},
               "fallback": fallback["id"], "holdout_sizes": [n+1 for n in sizes]}
     report["dispatch"] = policy
     if not routes:
-        policy["reason"] = "No exact measured size cleared both optimized compiler baselines."
+        policy["reason"] = "No exact measured size cleared both optimized compiler baselines with compatible target flags."
         report["selection_reason"] = policy["reason"] + " Using the verified compiler fallback for all sizes."
         return
     required = sorted({isa for c in routes.values() for isa in c["isa"]})
@@ -55,7 +57,7 @@ def choose_dispatch(tool, request, candidates, report, run, isa_flags):
     proposal = Proposal(source=source, strategy="Exact-size adaptive dispatcher", isa=required,
                         parameters={"exact_sizes": ",".join(map(str, routes)), "fallback": fallback["id"]},
                         assumptions=["Only listed sizes are routed", "Baseline for all other sizes"])
-    run("dispatch", proposal, [*fallback["flags"], *(isa_flags[x] for x in required)], "adaptive dispatch", 0)
+    run("dispatch", proposal, fallback["flags"].copy(), "adaptive dispatch", 0)
     dispatched = candidates[-1]
     if dispatched["status"] != "VALIDATION_PASSED":
         policy["reason"] = "Combined dispatcher failed compile, differential, or UBSan validation."

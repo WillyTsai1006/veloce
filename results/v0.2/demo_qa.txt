@@ -1,0 +1,2 @@
+Media PASS: 267.000000 seconds, H.264 + AAC, full decode, 27 cues contain speech and align with their shots.
+Mobile browser PASS: 390×844 Chromium playback, seven seeks through the ending, HTTP range requests.

@@ -89,24 +89,25 @@ class PairedTests(TestCase):
 
 class DispatchTests(TestCase):
     def test_standalone_dispatch_source_compiles_and_uses_exact_size(self):
-        fallback = source_code("for(int i=0;i<n;++i)out[i]=10.f;")
-        candidate = {"id":"alt", "source":source_code("for(int i=0;i<n;++i)out[i]=42.f;")}
-        dispatcher = dispatch_source(fallback, {4:candidate}, "cpp")
-        with TemporaryDirectory() as work:
-            tool = Toolchain(work)
-            source = dispatcher + """
-#include <cstring>
+        for language, extension, standard in (("cpp", "cpp", "c++20"), ("c", "c", "c17")):
+            with self.subTest(language=language), TemporaryDirectory() as work:
+                fallback = source_code("for(int i=0;i<n;++i)out[i]=10.f;", language)
+                candidate = {"id":"alt", "source":source_code("for(int i=0;i<n;++i)out[i]=42.f;", language)}
+                dispatcher = dispatch_source(fallback, {4:candidate}, language)
+                tool = Toolchain(work)
+                source = dispatcher + """
 int main(int argc, char** argv) {
-    float a[5]={}, b[5]={}, out[5]={};
+    float a[5]={0}, b[5]={0}, out[5]={0};
     int n = argv[1][0]-'0';
     kernel(a,b,out,n);
     return out[0] == (n==4?42.f:n?10.f:0.f) ? 0 : 1;
 }
 """
-            (Path(work)/"dispatch.cpp").write_text(source)
-            tool.compile(["-std=c++20","-O3","/work/dispatch.cpp","-o","/work/dispatch.bin"])
-            for n in (0,3,4,5):
-                tool.execute("dispatch.bin", n)
+                (Path(work)/f"dispatch.{extension}").write_text(source)
+                tool.compile(["-x", "c" if language=="c" else "c++", f"-std={standard}",
+                              "-O3", f"/work/dispatch.{extension}", "-o", "/work/dispatch.bin"])
+                for n in (0,3,4,5):
+                    tool.execute("dispatch.bin", n)
 
     def test_no_eligible_workload_uses_baseline(self):
         request = Request(source=source_code("out[0]=0.f;"), selection="adaptive")
@@ -115,7 +116,7 @@ int main(int argc, char** argv) {
         rows = [{"id": name, "benchmark": benchmark, "status": "BENCHMARK_COMPLETED"} for name in ("o3","native")]
         rows.append({"id":"alternative-1","status":"CORRECTNESS_FAILED"})
         report={"winner":"o3"}
-        choose_dispatch(None,request,rows,report,lambda *args: self.fail("Dispatcher was emitted"),{})
+        choose_dispatch(None,request,rows,report,lambda *args: self.fail("Dispatcher was emitted"))
         self.assertEqual(report["winner"],"o3")
         self.assertEqual(report["dispatch"]["routes"],{})
 
@@ -138,7 +139,7 @@ int main(int argc, char** argv) {
                               for n in sizes} for r in trial_rows}
             return result,{},{}
         with patch("core.dispatch.interleave", trial):
-            choose_dispatch(None,request,rows,report,runner,{})
+            choose_dispatch(None,request,rows,report,runner)
         self.assertEqual(report["winner"],"dispatch")
         self.assertEqual(report["dispatch"]["routes"],{"63":"alt"})
         self.assertEqual(report["dispatch"]["measurements"]["64"]["paired_delta_ns"],0)

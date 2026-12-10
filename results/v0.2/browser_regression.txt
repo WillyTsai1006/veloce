@@ -1,0 +1,1 @@
+Browser PASS: examples, LLVM/assembly/features, recorded semantics, hardware, optimize, negative control, benchmark, ZIP, history, invalid source, missing live settings, and mobile layout.

@@ -1,0 +1,1 @@
+Browser v0.2 PASS: structural evidence, typed computation, adaptive fallback, bounded search, paired uncertainty and validated source export.

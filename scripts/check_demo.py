@@ -111,14 +111,17 @@ def mobile(video, screenshot):
                 }""")
                 page.wait_for_function("document.querySelector('video').currentTime > 0.5")
                 page.evaluate("document.querySelector('video').pause()")
-                for instant in (42, 74, 139, 185, 211, 245, 254):
+                duration = page.evaluate("document.querySelector('video').duration")
+                checkpoints = (42, 74, 139, 185, 211, 245, 254)
+                for index, fraction in enumerate(x/255 for x in checkpoints):
+                    instant = round(fraction*duration, 2)
                     page.evaluate("(t) => { document.querySelector('video').currentTime=t; }", instant)
                     page.wait_for_function("""t => {
                         const v = document.querySelector('video');
                         return !v.seeking && !v.error && v.readyState >= 2 &&
                                Math.abs(v.currentTime-t) < 0.05 && v.getBoundingClientRect().width <= innerWidth;
                     }""", arg=instant)
-                    if screenshot and instant == 211:
+                    if screenshot and index == 4:
                         page.locator("video").screenshot(path=screenshot)
                 assert 206 in responses
                 browser.close()

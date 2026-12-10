@@ -207,4 +207,4 @@ def optimize_pipeline(tool, req, report, semantic, hardware, analysis, provider,
 
     report["winner"], report["selection_reason"] = rank(candidates, paired=True)
     if req.selection == "adaptive":
-        choose_dispatch(tool, req, candidates, report, run, ISA_FLAGS)
+        choose_dispatch(tool, req, candidates, report, run)

@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from core.hardware import discover
 from core.lift import polynomial
 from core.schema import Accumulator, Arithmetic, Constant, Load, Request, SemanticIRV2
+from core.semantics import heuristic
 from examples.dataset import dataset
 from experiments.holdout_v02 import cases
 from runtime.pipeline import pipeline
@@ -137,7 +138,9 @@ def main(environment):
                                oracle(ast.parse(expression, mode="eval").body)
                                if semantic.computation and expression is not None and operation == semantic.operation else False)
         raw[f"holdout/{digest}"] = raw_record(report)
+        legacy = heuristic(analysis, contract).operation
         comparison["holdout"][digest] = {**record(report), "expected_operation": operation,
+                                         "legacy_operation": legacy, "legacy_class_correct": legacy == operation,
                                          "class_correct": semantic.operation == operation,
                                          "expression_correct": matching_expression if expression is not None else None}
         print("holdout", digest[:10], operation, semantic.operation, report["winner"], flush=True)
@@ -154,6 +157,8 @@ def main(environment):
     expressions = [c for c in obs if c["expression_correct"] is not None]
     comparison["holdout_summary"] = {
         "total": len(obs), "classification_correct": sum(x["class_correct"] for x in obs),
+        "legacy_classification_correct": sum(x["legacy_class_correct"] for x in obs),
+        "legacy_unknown_false_positives": sum(x["expected_operation"]=="unknown" and x["legacy_operation"]!="unknown" for x in obs),
         "typed_count": sum(x["typed"] for x in obs), "known_abstentions": sum(x["operation"]=="unknown" for x in typed),
         "unknown_false_positives": sum(x["expected_operation"]=="unknown" and x["operation"]!="unknown" for x in obs),
         "out_of_scope_count": len(obs)-len(typed),
