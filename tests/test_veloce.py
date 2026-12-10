@@ -15,11 +15,12 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from api.app import app
-from core.analyzer import anonymize
+from core.analyzer import analyze, anonymize
+from core.lift import lift
 from core.evaluate import compare, rank
 from core.hardware import discover
-from core.schema import Contract, Proposal, Request
-from core.semantics import build_ir, heuristic
+from core.schema import Contract, Proposal, Request, TypedHypothesis
+from core.semantics import heuristic
 from examples.dataset import dataset, source_code
 from runtime.export import bundle
 from runtime.llm_client import OpenAIProvider, ProviderError
@@ -160,7 +161,10 @@ class ProviderTests(unittest.TestCase):
     def test_mock_service_exercises_full_refinement_protocol(self):
         example = dataset()["elementwise-1"]
         contract = Contract.model_validate(example["contract"])
-        semantic = build_ir("elementwise", contract, ["fixture evidence"], [], "contiguous")
+        with TemporaryDirectory() as folder:
+            analysis = analyze(Toolchain(Path(folder)), example["source"], contract)
+        operation, computation = lift(analysis, contract)
+        semantic = TypedHypothesis(operation=operation, contract=contract, computation=computation.model_copy(update={"unresolved": []}), unresolved=[])
         incorrect = Proposal(source=source_code("out[0] = 16.f;"), strategy="fixture mismatch")
         corrected = Proposal(source=source_code("for(int i=0;i<n;++i)out[i]=b[i]+a[i]*b[i];"),
                              strategy="fixture correction")

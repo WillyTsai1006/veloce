@@ -1,11 +1,12 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import threading
 import time
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request as HTTPRequest
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
@@ -29,7 +30,7 @@ def examples():
 
 @app.get("/api/status")
 def status():
-    return {"live_configured": configured(), "runtime": "Linux bubblewrap + seccomp", "hardware": discover()}
+    return {"live_configured": configured(), "live_http_enabled": os.getenv("VELOCE_ENABLE_LIVE_HTTP") == "1", "runtime": "Linux bubblewrap + seccomp", "hardware": discover()}
 
 @app.get("/api/research")
 def research():
@@ -50,7 +51,10 @@ def execute(job, req, optimize):
         jobs[job].update(state)
 
 @app.post("/api/run", status_code=202)
-def run(req: Request, optimize: bool = True):
+def run(req: Request, request: HTTPRequest, optimize: bool = True):
+    if req.mode in {"live", "hybrid"} and configured():
+        if os.getenv("VELOCE_ENABLE_LIVE_HTTP") != "1" or not request.client or request.client.host not in {"127.0.0.1", "::1"}:
+            raise HTTPException(403, "Configured Live and Hybrid inference require local opt-in on loopback.")
     with lock:
         stale = [job for job, data in jobs.items() if data["status"] != "running" and time.monotonic() - data["started"] > 900]
         for job in stale:

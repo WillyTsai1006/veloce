@@ -2,8 +2,10 @@ import json
 from pathlib import Path
 import re
 
-from core.schema import SemanticIR, SemanticIRV2, Proposal
-from core.lift import lift
+from core.evidence import check_hypothesis
+from core.schema import SemanticIR, SemanticIRV2, Proposal, TypedHypothesis
+from core.lift import lift_with_reason
+from runtime.llm_client import ProviderError
 from examples.dataset import source_code
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,28 +48,74 @@ def heuristic(analysis, contract):
             return build_ir("elementwise", contract, ["Indexed stores, multiply of two SSA operands and float additions"], [], "potential contiguous")
     return build_ir("unknown", contract, ["Heuristics did not find a sufficiently specific pattern"], [])
 
-def recover(analysis, req, provider):
-    operation, model = lift(analysis, req.contract)
-    legacy, artifact = recover_legacy(analysis, req, provider) if req.mode != "deterministic" else (None, None)
+def recover(analysis, req, provider, provenance=None):
+    meta = provenance if provenance is not None else {}
+    operation, model, reason = lift_with_reason(analysis, req.contract)
+    artifact = None
+    meta.update(source="deterministic", inference="not requested", evidence_check="deterministic trace", lift_abstention=reason)
+    legacy = None
+    if req.mode == "recorded":
+        legacy, artifact = recover_legacy(analysis, req, None)
+        meta.update(source="recorded artifact", evidence_check="Recorded classification; typed fields use independent deterministic trace")
+        if operation != legacy.operation:
+            model = None
+    elif req.mode == "hybrid" and model:
+        meta["inference"] = "Skipped: deterministic computation resolved."
+    elif req.mode in {"hybrid", "live"}:
+        if provider is None:
+            meta.update(inference="BLOCKED", reason="No authorized endpoint and model configured.")
+        else:
+            meta.update(inference="requested", reason=reason or "Explicit Live request for typed evidence.")
+            try:
+                hypothesis = provider.infer(
+                    "Propose a typed computation only when scalar LLVM supports it. Preserve the exact contract. "
+                    "Use zero-based i32/i64 forward inductions with positive unit steps; cite actual integer PHI, "
+                    "latch comparison, relevant FP operations and each load/store by one-based scalar IR line number. "
+                    "Use only ABI inputs a and b and output out. For matrix, order axis objects row, column, reduction. "
+                    "Return null computation and explicit unresolved concerns when unsupported. "
+                    "Use finite exact f32 hexadecimal constants. Do not provide code or free-form expressions.",
+                    {"abi": ABI, "contract": req.contract.model_dump(), "features": analysis["features"],
+                     "llvm_ir": analysis["anonymized_ir"][:16000],
+                     "scalar_llvm": "\n".join(f"{i}: {s}" for i,s in
+                                              enumerate(analysis["structural_ir"].splitlines(),1))[:26000],
+                     "cfg_edges": analysis["structure"]["edges"][:180],
+                     "loop_carried": analysis["structure"]["loop_carried"][:80]}, TypedHypothesis)
+                # Record only fixed vocabulary and sanitized structural details in provenance.
+                meta["proposed_operation"] = hypothesis.operation
+                meta["unresolved_count"] = len(hypothesis.unresolved) + (len(hypothesis.computation.unresolved) if hypothesis.computation else 0)
+                check_hypothesis(hypothesis, analysis, req.contract)
+                if hypothesis.computation is None:
+                    meta.update(inference="unresolved hypothesis", evidence_check="No typed computation proposed")
+                else:
+                    if model and (operation != hypothesis.operation or
+                                  model.model_dump(exclude={"evidence_lines","legality","unresolved"}) !=
+                                  hypothesis.computation.model_dump(exclude={"evidence_lines","legality","unresolved"})):
+                        raise ValueError("Hypothesis differs from an independently resolved typed computation.")
+                    operation, model = hypothesis.operation, hypothesis.computation
+                    meta.update(source="AI-proposed typed hypothesis", inference="structured response",
+                                evidence_check="Structural checks passed; equivalence remains unproved",
+                                accepted_for_testing=True)
+            except ProviderError:
+                meta.update(inference="failed", evidence_check="Provider response unavailable")
+            except ValueError as error:
+                meta.update(inference="hypothesis rejected", evidence_check="Structural checks failed", check_detail=str(error)[:240])
+            except (OverflowError, IndexError):
+                meta.update(inference="hypothesis rejected", evidence_check="Structural bounds exceeded")
+
     if legacy is None:
         legacy = build_ir(operation, req.contract,
-                          ["Scalar LLVM evidence is in computation.evidence_lines"] if model else ["Scalar LLVM subset did not resolve this program"],
+                          ["Scalar LLVM evidence is in computation.evidence_lines"] if model else
+                          ["Scalar LLVM subset did not resolve this program"],
                           ["Ordered floating recurrence"] if model and model.reduction_axes else [])
     data = legacy.model_dump()
     data["schema_version"] = "2.0"
-    data["computation"] = model if operation == legacy.operation else None
-    if data["computation"] is None:
-        data["unknowns"] = [*data["unknowns"], "No compatible structured expression recovered from scalar LLVM."]
+    data["computation"] = model
+    if model is None:
+        data["unknowns"] = [*data["unknowns"], reason or "No compatible structured expression recovered from scalar LLVM."]
     return SemanticIRV2.model_validate(data), artifact
 
+
 def recover_legacy(analysis, req, provider):
-    if req.mode == "live":
-        ir = provider.infer("Recover operation and constraints from normalized LLVM IR. Cite SSA symbols in evidence. Keep supplied contract exactly.",
-                            {"abi": ABI, "contract": req.contract.model_dump(), "features": analysis["features"],
-                             "llvm_ir": analysis["anonymized_ir"][:32000]}, SemanticIR)
-        if ir.constraints != req.contract:
-            raise ValueError("Provider changed the declared contract.")
-        return ir, None
     if req.mode == "recorded":
         artifact_path = ROOT / "experiments" / "recorded.json"
         artifacts = json.loads(artifact_path.read_text()) if artifact_path.exists() else {}

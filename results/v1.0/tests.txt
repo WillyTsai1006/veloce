@@ -1,0 +1,44 @@
+test_cost_needs_adopted_paired_evidence (test_final.DecisionEvidenceTests.test_cost_needs_adopted_paired_evidence) ... ok
+test_diagnostics_separate_measured_failure_and_unknown_cause (test_final.DecisionEvidenceTests.test_diagnostics_separate_measured_failure_and_unknown_cause) ... ok
+test_anchored_typed_hypothesis (test_final.TypedRecoveryTests.test_anchored_typed_hypothesis) ... ok
+test_hybrid_can_adopt_checked_hypothesis_after_lift_abstains (test_final.TypedRecoveryTests.test_hybrid_can_adopt_checked_hypothesis_after_lift_abstains) ... ok
+test_hybrid_skips_known_and_keeps_unknown_on_provider_failure (test_final.TypedRecoveryTests.test_hybrid_skips_known_and_keeps_unknown_on_provider_failure) ... ok
+test_paid_web_inference_requires_opt_in_and_loopback (test_final.TypedRecoveryTests.test_paid_web_inference_requires_opt_in_and_loopback) ... ok
+test_reject_axis_evidence_contract_and_pointer (test_final.TypedRecoveryTests.test_reject_axis_evidence_contract_and_pointer) ... ok
+test_reject_expression_with_swapped_nonidentical_ssa_tree (test_final.TypedRecoveryTests.test_reject_expression_with_swapped_nonidentical_ssa_tree) ... ok
+test_no_eligible_workload_uses_baseline (test_v02.DispatchTests.test_no_eligible_workload_uses_baseline) ... ok
+test_retested_exact_route_and_independent_fallback_sizes (test_v02.DispatchTests.test_retested_exact_route_and_independent_fallback_sizes) ... ok
+test_standalone_dispatch_source_compiles_and_uses_exact_size (test_v02.DispatchTests.test_standalone_dispatch_source_compiles_and_uses_exact_size) ... ok
+test_one_slow_round_cannot_be_masked_by_good_median (test_v02.PairedTests.test_one_slow_round_cannot_be_masked_by_good_median) ... ok
+test_rounds_use_identical_payload_and_shuffle (test_v02.PairedTests.test_rounds_use_identical_payload_and_shuffle) ... ok
+test_supervisor_reaps_adopted_descendant (test_v02.ProcessLifecycleTests.test_supervisor_reaps_adopted_descendant) ... ok
+test_graph_tracks_phi_and_pointer_line (test_v02.StructureTests.test_graph_tracks_phi_and_pointer_line) ... ok
+test_index_rejects_untyped_or_unsafe_operand (test_v02.StructureTests.test_index_rejects_untyped_or_unsafe_operand) ... ok
+test_lift_preserves_expression_and_rejects_gather (test_v02.StructureTests.test_lift_preserves_expression_and_rejects_gather) ... ok
+test_api_async_job_and_export (test_veloce.NativeIntegrationTests.test_api_async_job_and_export) ... ok
+test_c_abi_and_unknown (test_veloce.NativeIntegrationTests.test_c_abi_and_unknown) ... ok
+test_clang_output_and_candidate_validation (test_veloce.NativeIntegrationTests.test_clang_output_and_candidate_validation) ... ok
+test_exported_kernel_compiles (test_veloce.NativeIntegrationTests.test_exported_kernel_compiles) ... ok
+test_invalid_source_and_wrong_abi (test_veloce.NativeIntegrationTests.test_invalid_source_and_wrong_abi) ... ok
+test_missing_recorded_artifact (test_veloce.NativeIntegrationTests.test_missing_recorded_artifact) ... ok
+test_relaxed_custom_kernel (test_veloce.NativeIntegrationTests.test_relaxed_custom_kernel) ... ok
+test_runtime_timeout_and_environment (test_veloce.NativeIntegrationTests.test_runtime_timeout_and_environment) ... ok
+test_sandbox_fails_closed (test_veloce.NativeIntegrationTests.test_sandbox_fails_closed) ... ok
+test_invalid_response_and_budget (test_veloce.ProviderTests.test_invalid_response_and_budget) ... ok
+test_mock_service_exercises_full_refinement_protocol (test_veloce.ProviderTests.test_mock_service_exercises_full_refinement_protocol) ... ok
+test_provider_timeout (test_veloce.ProviderTests.test_provider_timeout) ... ok
+test_retry_and_structured_usage (test_veloce.ProviderTests.test_retry_and_structured_usage) ... ok
+test_anonymization (test_veloce.SchemaTests.test_anonymization) ... ok
+test_contract_bounds (test_veloce.SchemaTests.test_contract_bounds) ... ok
+test_hardware_schema_values (test_veloce.SchemaTests.test_hardware_schema_values) ... ok
+test_proposal_rejects_unknown_flags (test_veloce.SchemaTests.test_proposal_rejects_unknown_flags) ... ok
+test_relaxed_nonfinite (test_veloce.SchemaTests.test_relaxed_nonfinite) ... ok
+test_selection_requires_repeatable_margin (test_veloce.SchemaTests.test_selection_requires_repeatable_margin) ... ok
+test_semantic_unknown (test_veloce.SchemaTests.test_semantic_unknown) ... ok
+test_strict_signed_zero_and_relaxed_tolerance (test_veloce.SchemaTests.test_strict_signed_zero_and_relaxed_tolerance) ... ok
+test_unoptimized_reference_is_last_fallback (test_veloce.SchemaTests.test_unoptimized_reference_is_last_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 106.570s
+
+OK

@@ -4,7 +4,8 @@ const tabs = byId("tabs");
 const modeLabels = {
   recorded: "RECORDED AI ARTIFACT",
   deterministic: "DETERMINISTIC BASELINE",
-  live: "LIVE INFERENCE",
+  live: "LIVE REQUEST",
+  hybrid: "HYBRID RECOVERY",
 };
 const operationName = (name) => name.replaceAll("_", " ");
 const round = (x, places = 2) => Number(x).toLocaleString("en-US", { maximumFractionDigits: places });
@@ -126,10 +127,20 @@ function semanticPanel() {
     keyValues([
       ["Memory", semantic.memory_pattern],
       ["Dependencies", semantic.dependencies.join(", ") || "None identified"],
-      ["Numerical policy", semantic.constraints.mode === "strict" ? "Strict f32 comparison · contraction off" : "Explicit f32 tolerances"],
+      ["Numerical policy", semantic.constraints.mode === "strict" ? "Strict f32 comparison · contraction off" : `Relaxed f32 · atol=${report.contract.atol}, rtol=${report.contract.rtol}`],
       ["Side effects", semantic.side_effects],
       ["Unknowns", semantic.unknowns.join(" ") || "None reported"],
     ]));
+  const provenance = report.semantic_provenance;
+  if (provenance) {
+    output.append(keyValues([
+      ["Semantic provenance", provenance.source],
+      ["Live inference", provenance.inference],
+      ["Evidence checker", provenance.evidence_check],
+      ...(provenance.check_detail ? [["Rejected hypothesis", provenance.check_detail]] : []),
+      ["Invocation / fallback", provenance.reason || provenance.lift_abstention || "Deterministic trace resolved"],
+    ]));
+  }
   if (report.recorded_provenance) output.append(note(report.recorded_provenance.method));
   if (semantic.schema_version === "2.0") {
     const c = semantic.computation;
@@ -174,6 +185,10 @@ function candidatePanel() {
     return;
   }
   output.append(note(report.selection_reason));
+  const contract = report.contract;
+  output.append(note(contract.mode === "strict"
+    ? "Strict f32 uses bitwise comparison and keeps reduction order. Ordered alternatives are eligible."
+    : `Relaxed f32 uses atol=${contract.atol} and rtol=${contract.rtol}. Reordered accumulators must pass these tolerances.`));
   if (report.search) {
     const search = node("details");
     search.append(node("summary", "Bounded search space and decisions"), code(json(report.search)));
@@ -265,7 +280,30 @@ function chart(canvas, rows) {
   });
 }
 
+function engineeringEvidence() {
+  if (!report.diagnostics) return;
+  const details = node("details");
+  details.append(node("summary", "Optimization diagnostics"),
+    table(["Evidence level", "Finding", "Basis"], report.diagnostics.map(row =>
+      [row.level, row.detail, row.evidence])));
+  const cost = node("details");
+  cost.append(node("summary", "Optimization cost and break-even calls"),
+    note("Online phase times are seconds. Estimates require paired evidence and an accepted implementation."),
+    keyValues(Object.entries(report.phase_seconds).map(([name, seconds]) =>
+      [operationName(name), seconds == null ? "Unknown" : `${round(seconds, 4)} s`])),
+    note(report.cost.reason));
+  const sizes = Object.entries(report.cost.sizes);
+  if (sizes.length) {
+    cost.append(table(["n", "Median saved ns per call", "Estimated calls", "Calls at minimum observed savings"],
+      sizes.map(([n, result]) => [n, round(result.median_saved_ns_per_call), result.estimated_calls,
+        result.calls_at_minimum_observed_savings])));
+  }
+  if (report.cost.excluded?.length) cost.append(note(`Excluded costs · ${report.cost.excluded.join(", ")}`));
+  output.append(details, cost);
+}
+
 function benchmarkPanel() {
+  engineeringEvidence();
   const evaluated = report.candidates.filter((c) => c.benchmark);
   if (!evaluated.length) {
     output.append(note("No completed native benchmark for this run."));
@@ -291,7 +329,7 @@ function benchmarkPanel() {
     label.style.color = seriesColors[index % seriesColors.length];
   });
   output.append(legend);
-  output.append(table(["Candidate", "n", "Median ns", "P95 ns", "Faster ×", "Runs"], evaluated.flatMap((c) =>
+  output.append(table(["Candidate", "n", "Median ns", "P95 ns", "Observed ×", "Runs"], evaluated.flatMap((c) =>
     Object.entries(c.benchmark).map(([n, t]) => [
       c.id, n, round(t.median_ns), round(t.p95_ns), c.speedup?.[n] ? round(c.speedup[n]) : "—",
       t.stable ? t.runs_ns.length : `${t.runs_ns.length} · variable`,
@@ -407,6 +445,6 @@ try {
     byId("example").append(opt);
   }
   byId("example").value = "matrix_multiplication-1";
-  byId("provider").textContent = status.live_configured ? "Live provider configured" : "Live provider unconfigured";
+  byId("provider").textContent = status.live_configured ? (status.live_http_enabled ? "Live provider configured · local only" : "Live provider configured · HTTP disabled") : "Live provider unconfigured";
   loadExample();
 } catch (error) { feedback(`Startup failed: ${error.message}`, true); }

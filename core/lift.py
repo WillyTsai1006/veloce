@@ -12,6 +12,9 @@ ALLOWED = {"add", "sub", "mul", "phi", "icmp", "zext", "sext", "trunc", "br", "r
            "getelementptr", "load", "store", "fadd", "fmul", "fsub", "fdiv"}
 OP = {"fadd": "add", "fsub": "subtract", "fmul": "multiply", "fdiv": "divide"}
 
+def float_literal(value):
+    return struct.unpack(">d", bytes.fromhex(value[2:]))[0] if value.startswith("0x") else float(value)
+
 def literal(value):
     return Index(kind="constant", value=value)
 
@@ -39,11 +42,19 @@ def polynomial(value):
                 result[key] = result.get(key, 0) + a_factor*b_factor
     return {k: v for k, v in result.items() if v}
 
-def lift(analysis, contract):
+def lift_with_reason(analysis, contract):
     try:
-        return _lift(analysis, contract)
-    except (KeyError, StopIteration, TypeError, ValueError, OverflowError):
-        return "unknown", None
+        operation, computation = _lift(analysis, contract)
+        return operation, computation, None
+    except ValueError as error:
+        return "unknown", None, str(error)
+    except (KeyError, StopIteration, TypeError, IndexError, OverflowError):
+        return "unknown", None, "Unsupported or incomplete scalar instruction pattern"
+
+
+def lift(analysis, contract):
+    operation, computation, _ = lift_with_reason(analysis, contract)
+    return operation, computation
 
 def _lift(analysis, contract):
     ir = analysis["structural_ir"]
@@ -176,8 +187,7 @@ def _lift(analysis, contract):
         if carry and value == carry["phi"]:
             return Accumulator()
         if not value.startswith("%"):
-            number = struct.unpack(">d", bytes.fromhex(value[2:]))[0] if value.startswith("0x") else float(value)
-            return Constant(hexadecimal_f32=number.hex())
+            return Constant(hexadecimal_f32=float_literal(value).hex())
         row = defs[value]
         evidence.add(row["line"])
         arithmetic = FLOAT_OP.fullmatch(row["ir"])
@@ -199,9 +209,11 @@ def _lift(analysis, contract):
     if buffer != "out":
         raise ValueError("Store to input")
     evidence.add(store["line"])
+    exclusive = False
     if carry:
         update_value = carry["incoming"]["value"]
-        if stored != update_value:
+        exclusive = stored == carry["phi"] and contract.layout == "vector" and bool(polynomial(output))
+        if stored != update_value and not exclusive:
             if (stored not in phis or {p["value"] for p in phis[stored]["incoming"]} != {update_value, "0.000000e+00"}
                     or polynomial(output)):
                 raise ValueError("Unproved carry exit")
@@ -250,8 +262,10 @@ def _lift(analysis, contract):
         j = next(key[0] for key, factor in output_terms.items() if len(key) == 1 and factor == 1)
         k = next(x.name for x in axes if x.name not in {i,j})
         by_buffer = {item.buffer: polynomial(item.index) for item in (term.lhs, term.rhs)}
-        if output_terms != {("n", i): 1, (j,): 1} or by_buffer != {
-                "a": {("n", i): 1, (k,): 1}, "b": {("n", k): 1, (j,): 1}}:
+        b_layouts = ({("n", k): 1, (j,): 1}, {("n", j): 1, (k,): 1})
+        if (output_terms != {("n", i): 1, (j,): 1}
+                or by_buffer.get("a") != {("n", i): 1, (k,): 1}
+                or by_buffer.get("b") not in b_layouts):
             raise ValueError("Matrix access mismatch")
         # Attach semantic roles independent of the original outer-loop ordering.
         axes = [next(x for x in axes if x.name == name) for name in (i,j,k)]
@@ -272,6 +286,7 @@ def _lift(analysis, contract):
             access.strides[it.name] = stride
     return operation, Computation(expression=expression, iteration_domain=axes, output_index=output,
                                   reduction_axes=reduction, reduction_order="preserve" if reduction else "none",
+                                  store_before_update=exclusive,
                                   accesses=accesses, evidence_lines=sorted(evidence),
                                   legality=["Disjoint ABI buffers", "No FP reassociation assumed", "Finite validation required"],
                                   unresolved=["Whole-program equivalence", "Microarchitectural locality and aliasing beyond the ABI"])
