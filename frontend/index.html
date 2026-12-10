@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111316">
+  <title>Veloce · Semantic Compiler</title>
+  <link rel="stylesheet" href="/assets/workspace.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Veloce workspace"><span class="mark">V</span><strong>Veloce</strong></a>
+    <span class="brand-caption">Semantic Compiler</span>
+    <span class="spacer"></span>
+    <span class="status-pill" id="provider" role="status">Checking provider</span>
+    <button id="research" class="ghost">Research results</button>
+  </header>
+  <main>
+    <section class="workspace-title">
+      <div>
+        <p class="eyebrow">CPU OPTIMIZATION WORKSPACE</p>
+        <h1>Kernel workspace</h1>
+      </div>
+      <div class="actions">
+        <button id="analyze" class="secondary">Analyze</button>
+        <button id="optimize" class="primary">Optimize</button>
+        <a class="button secondary" id="export" hidden>Export evidence</a>
+      </div>
+    </section>
+    <aside class="boundary"><span class="dot"></span><b>Restricted execution</b><span>Linux namespaces · seccomp · single-thread native runner</span></aside>
+    <div id="feedback" class="feedback" role="status" hidden></div>
+    <div class="panels">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="panel-head"><h2 id="input-title">Program input</h2><span class="meta" id="source-lang">C++20</span></div>
+        <div class="example-field"><label for="example">Example kernel</label><select id="example"></select></div>
+        <div class="editor">
+          <pre id="numbers" aria-hidden="true"></pre>
+          <textarea id="source" aria-label="Kernel source" spellcheck="false" autocomplete="off" wrap="off"></textarea>
+        </div>
+        <details open>
+          <summary>ABI &amp; numerical contract</summary>
+          <code class="abi">void kernel(const float* a, const float* b, float* out, int n)</code>
+          <p class="help">Disjoint f32 buffers. C++ uses <code>extern "C"</code>.</p>
+          <div class="form-grid">
+            <label>Language<select id="language"><option value="cpp">C++20</option><option value="c">C17</option></select></label>
+            <label>Buffer shape<select id="layout"><option value="vector">n · vector</option><option value="matrix">n × n · matrix</option></select></label>
+            <label>Numerical mode<select id="numerical"><option value="strict">Strict · bitwise</option><option value="relaxed">Relaxed · tolerance</option></select></label>
+            <label>Recovery mode<select id="mode"><option value="recorded">Recorded AI artifact</option><option value="deterministic">Deterministic baseline</option><option value="hybrid">Hybrid · deterministic first</option><option value="live">Live inference</option></select></label>
+          </div>
+          <div id="tolerances" class="form-grid" hidden>
+            <label>Absolute tolerance<input id="atol" type="number" min="0" max="1" step="any" value="0.000001"></label>
+            <label>Relative tolerance<input id="rtol" type="number" min="0" max="1" step="any" value="0.00001"></label>
+          </div>
+        </details>
+        <details>
+          <summary>Optimization controls</summary>
+          <div class="form-grid">
+            <label>Selection policy<select id="selection"><option value="global">Global · every measured size</option><option value="adaptive">Adaptive · retested exact sizes</option></select></label>
+            <label>Alternative candidate budget<input id="budget" type="number" min="0" max="8" value="3"></label>
+            <label>Refinement rounds<input id="rounds" type="number" min="0" max="3" value="3"></label>
+            <label>Inference attempt budget<input id="inferences" type="number" min="1" max="9" value="5"></label>
+            <label>Subprocess timeout (s)<input id="timeout" type="number" min="2" max="20" value="8"></label>
+          </div>
+          <label class="checkbox"><input id="negative" type="checkbox" checked> Include intentionally incorrect control</label>
+        </details>
+      </section>
+      <section class="panel output-panel" aria-labelledby="output-title">
+        <div class="panel-head"><h2 id="output-title">Execution evidence</h2><span class="meta" id="run-time">Ready</span></div>
+        <nav id="tabs" aria-label="Evidence views">
+          <button data-view="analysis" aria-pressed="true">Analysis</button>
+          <button data-view="semantic" aria-pressed="false">Semantic IR</button>
+          <button data-view="hardware" aria-pressed="false">Hardware</button>
+          <button data-view="candidates" aria-pressed="false">Candidates</button>
+          <button data-view="benchmark" aria-pressed="false">Benchmark</button>
+        </nav>
+        <div id="output" class="output" aria-live="polite">
+          <div class="empty"><span class="empty-icon">›_</span><h3>Inspect a lowered kernel</h3>
+            <p>Analyze to generate compiler output and recover semantics. Optimize to compile, validate, and time candidate kernels.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Veloce <span> / </span> Recover Lost Semantics. Unlock Hardware Performance.</footer>
+  <script type="module" src="/assets/workspace.js"></script>
+</body>
+</html>

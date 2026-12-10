@@ -1,0 +1,14 @@
+test_no_eligible_workload_uses_baseline (test_v02.DispatchTests.test_no_eligible_workload_uses_baseline) ... ok
+test_retested_exact_route_and_independent_fallback_sizes (test_v02.DispatchTests.test_retested_exact_route_and_independent_fallback_sizes) ... ok
+test_standalone_dispatch_source_compiles_and_uses_exact_size (test_v02.DispatchTests.test_standalone_dispatch_source_compiles_and_uses_exact_size) ... ok
+test_one_slow_round_cannot_be_masked_by_good_median (test_v02.PairedTests.test_one_slow_round_cannot_be_masked_by_good_median) ... ok
+test_rounds_use_identical_payload_and_shuffle (test_v02.PairedTests.test_rounds_use_identical_payload_and_shuffle) ... ok
+test_supervisor_reaps_adopted_descendant (test_v02.ProcessLifecycleTests.test_supervisor_reaps_adopted_descendant) ... ok
+test_graph_tracks_phi_and_pointer_line (test_v02.StructureTests.test_graph_tracks_phi_and_pointer_line) ... ok
+test_index_rejects_untyped_or_unsafe_operand (test_v02.StructureTests.test_index_rejects_untyped_or_unsafe_operand) ... ok
+test_lift_preserves_expression_and_rejects_gather (test_v02.StructureTests.test_lift_preserves_expression_and_rejects_gather) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.049s
+
+OK

@@ -1,0 +1,7 @@
+Presentation: 8 pages, 960 × 540 pt, PDF rendered and text extracted.
+System boundary: 1 page, 960 × 540 pt, PDF rendered and text extracted.
+Chromium PDF build asserted that every page's content ended above its footer.
+Media and content QA: see demo_qa.txt, browser.txt and browser_adaptive.txt.
+Dependency smoke: fresh venv in an extracted Git ZIP, installed pinned wheels, pip check successful.
+Public publishing review: no secret-bearing configuration or credential-pattern match identified in final changes.
+Historical artifacts: no changes to tracked v0.1/v0.2 results and docs in the final diff.
